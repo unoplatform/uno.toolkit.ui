@@ -45,6 +45,7 @@ These styles ship in `Uno.Toolkit.UI` itself and are always available by key. Th
 |---------------------|-------------------------------|------------------|
 | `utu:Chip`          | `DefaultChipStyle`            | True             |
 | `utu:ChipGroup`     | `DefaultChipGroupStyle`       | True             |
+| `utu:Divider`       | `DefaultDividerStyle`         | True             |
 | `utu:TabBar`        | `DefaultTabBarStyle`          | True             |
 | `utu:TabBar`        | `DefaultBottomTabBarStyle`    |                  |
 | `utu:TabBar`        | `DefaultTopTabBarStyle`       |                  |
