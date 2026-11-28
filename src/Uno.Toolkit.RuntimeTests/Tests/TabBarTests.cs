@@ -7,6 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Uno.Toolkit.RuntimeTests.Extensions;
 using Uno.Toolkit.RuntimeTests.Helpers;
 using Uno.Toolkit.UI;
+using Uno.Toolkit.UI.Simple;
 using Uno.UI.RuntimeTests;
 using Uno.UI.Extensions;
 using Windows.Foundation;
@@ -101,6 +102,33 @@ public partial class TabBarTests // test cases
 		Assert.IsNotNull(badge);
 		Assert.AreEqual(-1, badge.Value);
 		Assert.AreEqual(value, (badge.IconSource as FontIconSource)?.Glyph);
+	}
+
+	[TestMethod]
+	[DataRow("SimpleTopTabBarStyle")]
+	[DataRow("SimpleBottomTabBarStyle")]
+	[DataRow("SimpleVerticalTabBarStyle")]
+	public async Task SimpleTabBarItemRendersAndClearsInfoBadge(string styleKey)
+	{
+		var theme = new SimpleToolkitTheme();
+		var root = new Grid();
+		root.Resources.MergedDictionaries.Add(theme);
+		var item = new TabBarItem { Content = "Mail", Icon = new SymbolIcon(Symbol.Mail) };
+		var tabBar = new TabBar { Style = (Style)theme[styleKey], Items = { item } };
+		root.Children.Add(tabBar);
+		await UnitTestUIContentHelperEx.SetContentAndWait(root);
+
+		var badge = new InfoBadge { Value = 8 };
+		item.InfoBadge = badge;
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		Assert.IsTrue(item.GetDescendants().Contains(badge), "The Simple item template should host the supplied badge.");
+		Assert.IsTrue(badge.ActualWidth > 0 && badge.ActualHeight > 0, "The badge should participate in layout.");
+
+		item.InfoBadge = null;
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		Assert.IsFalse(item.GetDescendants().Contains(badge), "Clearing InfoBadge should remove the badge from the item.");
 	}
 
 	[TestMethod]

@@ -15,3 +15,14 @@ the same assertion on both branches.
 
 The presenter owns the shared badge margin. The Material badge styles supply size and color.
 The existing contributor license check identifies an unlinked author email in the PR history.
+
+## Simple Theme follow-up
+
+- [x] Confirm the requested scope and identify the template shared by the Simple styles.
+- [x] Verify that the current template fails to render a badge.
+- [x] Add the presenter, verify the shared sample, and document Simple support.
+- [x] Run the Simple Release publish and the desktop TabBar runtime tests.
+
+All three Simple cases failed before the presenter was added and passed afterward. The TabBar
+filter passed all 110 cases. The macOS Simple sample published with the same warnings as main and
+started on its TabBar sample page.

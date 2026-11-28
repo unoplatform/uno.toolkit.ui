@@ -243,6 +243,13 @@
 								TextWrapping="NoWrap" />
 						</Grid>
 
+						<ContentPresenter
+							x:Name="InfoBadgePresenter"
+							HorizontalAlignment="Right"
+							VerticalAlignment="Top"
+							Content="{TemplateBinding InfoBadge}"
+							Visibility="{Binding InfoBadge, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource EmptyOrNullToCollapsedConverter}}" />
+
 						<VisualStateManager.VisualStateGroups>
 							<VisualStateGroup x:Name="CommonStates">
 								<VisualState x:Name="Normal" />

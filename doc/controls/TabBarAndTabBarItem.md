@@ -50,14 +50,16 @@ xmlns:utu="using:Uno.Toolkit.UI"
 
 | Property                        | Type          | Description                                                                                                                                                                                                                                                                                    |
 |---------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `BadgeValue` (deprecated)*      | `string`      | Gets or sets the value to be displayed in the badge of the `TabBarItem`. If a value is set the large badge will be displayed otherwise it will be the small badge. (Supported by Material v2 with `BottomTabBarItemStyle` and `VerticalTabBarItemStyle`) |
-| `BadgeVisibility` (deprecated)* | `Visibility`  | Gets or sets the badge visibility of the `TabBarItem`. (Supported by Material v2 with `BottomTabBarItemStyle` and `VerticalTabBarItemStyle`)                                                                                                             |
+| `BadgeValue` (deprecated)*      | `string`      | Gets or sets the value to be displayed in the badge of the `TabBarItem`. A badge with no value appears as a dot. |
+| `BadgeVisibility` (deprecated)* | `Visibility`  | Gets or sets the badge visibility of the `TabBarItem`.                                                                                                             |
 | `Command`                       | `ICommand`    | Gets or sets the command to invoke when the `TabBarItem` is pressed.                                                                                                                                                                                                                           |
 | `CommandParameter`              | `object`      | Gets or sets the parameter to pass to the `Command` property.                                                                                                                                                                                                                                  |
 | `Flyout`                        | `double`      | Gets or sets the flyout associated with this `TabBarItem`.                                                                                                                                                                                                                                     |
 | `Icon`                          | `IconElement` | Gets or sets the icon of the `TabBarItem`.                                                                                                                                                                                                                                                     |
-| `InfoBadge`                     | `Control`     | Gets or sets the `InfoBadge` control placed on the top right corner of the `TabBarItem`. (Supported by Material v2 with `BottomTabBarItemStyle` and `VerticalTabBarItemStyle`)                                                                           |
+| `InfoBadge`                     | `Control`     | Gets or sets the badge control displayed by the item template.                                                                           |
 | `IsSelectable`                  | `bool`        | Gets or sets whether the `TabBarItem` can be selected.                                                                                                                                                                                                                                         |
+
+The [Material v2](#infobadge-usage-for-the-material-tabbar-styles) and [Simple](#infobadge-usage-for-the-simple-tabbar-styles) sections list the styles that display badges.
 
 > [!NOTE]
 > *The properties `BadgeVisibility` and `BadgeValue` have been deprecated. They were previously used to control the badge visibility and value on the `TabBarItem`. If you need similar functionality, consider using the `InfoBadge` property.
@@ -565,7 +567,7 @@ Icons in `TabBar` items can display `InfoBadge`s in their upper right corners.
 
 `InfoBadge` can contain dynamic information, such as the number of new messages. See the [Uno Platform InfoBadge documentation](https://platform.uno/docs/articles/implemented/microsoft-ui-xaml-controls-infobadge.html).
 
-The Material v2 `BottomTabBarItemStyle` and `VerticalTabBarItemStyle` display the badge.
+The Material v2 `BottomTabBarItemStyle` and `VerticalTabBarItemStyle` display the badge. The [Simple TabBarItem styles](#infobadge-usage-for-the-simple-tabbar-styles) also support badges.
 
 `BadgeVisibility` and `BadgeValue` remain available for compatibility, but new code should use `InfoBadge`. Their removal in the next major Toolkit release is tracked by [issue #1626](https://github.com/unoplatform/uno.toolkit.ui/issues/1626).
 
@@ -573,7 +575,7 @@ The Material v2 `BottomTabBarItemStyle` and `VerticalTabBarItemStyle` display th
 
 ##### Small `InfoBadge`
 
-A small `InfoBadge` uses only shape to indicate a status change or new notification.
+A small `InfoBadge` uses only shape to indicate a status change or new notification. Apply `MaterialSmallInfoBadgeBottomTabBarItemStyle` for Material dot styling.
 
 ![TabBar with small Badge](../assets/tabbaritem-winui-material-smallbadge.png)
 
@@ -596,7 +598,7 @@ xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 
 ##### Large `InfoBadge`
 
-A large `InfoBadge` displays a number within a container to indicate a quantifiable status change related to a destination.
+A large `InfoBadge` displays a number. Apply `MaterialLargeInfoBadgeBottomTabBarItemStyle` for Material count styling.
 
 ![TabBar with large `InfoBadge`](../assets/tabbaritem-winui-material-largebadge.png)
 
@@ -636,6 +638,30 @@ xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
         <utu:TabBarItem.InfoBadge>
             <muxc:InfoBadge Value="42"
                             Style="{StaticResource CriticalIconInfoBadgeStyle}" />
+        </utu:TabBarItem.InfoBadge>
+    </utu:TabBarItem>
+</utu:TabBar>
+```
+
+#### `InfoBadge` usage for the Simple `TabBar` styles
+
+The Simple item template displays the badge in the upper corner of the tab. Set
+`TabBarItem.InfoBadge` on items in a `SimpleTopTabBarStyle`, `SimpleBottomTabBarStyle`,
+or `SimpleVerticalTabBarStyle` bar. The existing `BadgeValue` and `BadgeVisibility`
+properties also work with these styles.
+
+```xml
+xmlns:utu="using:Uno.Toolkit.UI"
+xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+...
+
+<utu:TabBar Style="{StaticResource SimpleTopTabBarStyle}">
+    <utu:TabBarItem Content="Mail">
+        <utu:TabBarItem.Icon>
+            <SymbolIcon Symbol="Mail" />
+        </utu:TabBarItem.Icon>
+        <utu:TabBarItem.InfoBadge>
+            <muxc:InfoBadge Value="8" />
         </utu:TabBarItem.InfoBadge>
     </utu:TabBarItem>
 </utu:TabBar>

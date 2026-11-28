@@ -506,7 +506,7 @@
 										<FontIcon Glyph="&#xE113;" />
 									</utu:TabBarItem.Icon>
 									<utu:TabBarItem.InfoBadge>
-										<muxc:InfoBadge Style="{StaticResource MaterialSmallInfoBadgeBottomTabBarItemStyle}" />
+										<muxc:InfoBadge />
 									</utu:TabBarItem.InfoBadge>
 								</utu:TabBarItem>
 								<utu:TabBarItem Content="Mail">
@@ -514,8 +514,7 @@
 										<FontIcon Glyph="&#xE119;" />
 									</utu:TabBarItem.Icon>
 									<utu:TabBarItem.InfoBadge>
-										<muxc:InfoBadge Value="8"
-											Style="{StaticResource MaterialLargeInfoBadgeBottomTabBarItemStyle}" />
+										<muxc:InfoBadge Value="8" />
 									</utu:TabBarItem.InfoBadge>
 								</utu:TabBarItem>
 								<utu:TabBarItem Content="About">
