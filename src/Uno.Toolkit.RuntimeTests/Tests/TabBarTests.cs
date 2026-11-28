@@ -89,6 +89,21 @@ public partial class TabBarTests // test cases
 	}
 
 	[TestMethod]
+	[DataRow("-1")]
+	[DataRow("-2")]
+	public void NegativeLegacyBadgeValuesRemainText(string value)
+	{
+		var item = new TabBarItem { BadgeVisibility = Visibility.Visible };
+
+		item.BadgeValue = value;
+
+		var badge = (InfoBadge?)item.InfoBadge;
+		Assert.IsNotNull(badge);
+		Assert.AreEqual(-1, badge.Value);
+		Assert.AreEqual(value, (badge.IconSource as FontIconSource)?.Glyph);
+	}
+
+	[TestMethod]
 	[DataRow(new int[0], null)]
 	[DataRow(new[] { 1 }, 1)]
 	[DataRow(new[] { 1, 1 }, 1)]

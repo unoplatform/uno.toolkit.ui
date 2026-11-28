@@ -18,11 +18,9 @@
 			<!-- Small InfoBadge-->
 			<x:Double x:Key="MaterialSmallInfoBadgeBottomTabBarItemHeight">6</x:Double>
 			<x:Double x:Key="MaterialSmallInfoBadgeBottomTabBarItemWidth">6</x:Double>
-			<Thickness x:Key="MaterialSmallInfoBadgeBottomTabBarItemMargin">0,4,20,0</Thickness>
 
 			<!-- Large InfoBadge-->
 			<x:Double x:Key="MaterialLargeInfoBadgeBottomTabBarItemHeight">16</x:Double>
-			<Thickness x:Key="MaterialLargeInfoBadgeBottomTabBarItemMargin">32,4,0,0</Thickness>
 			<CornerRadius x:Key="MaterialLargeInfoBadgeBottomTabBarItemCornerRadius">8</CornerRadius>
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
@@ -39,8 +37,6 @@
 				Value="{ThemeResource MaterialSmallInfoBadgeBottomTabBarItemHeight}" />
 		<Setter Property="Width"
 				Value="{ThemeResource MaterialSmallInfoBadgeBottomTabBarItemWidth}" />
-		<Setter Property="Margin"
-				Value="{ThemeResource MaterialSmallInfoBadgeBottomTabBarItemMargin}" />
 	</Style>
 
 	<Style x:Key="MaterialLargeInfoBadgeBottomTabBarItemStyle"
@@ -57,8 +53,6 @@
 				Value="Center" />
 		<Setter Property="Height"
 				Value="{ThemeResource MaterialLargeInfoBadgeBottomTabBarItemHeight}" />
-		<Setter Property="Margin"
-				Value="{ThemeResource MaterialLargeInfoBadgeBottomTabBarItemMargin}" />
 		<Setter Property="CornerRadius"
 				Value="{ThemeResource MaterialLargeInfoBadgeBottomTabBarItemCornerRadius}" />
 		<!--  Label ExtraSmall  -->

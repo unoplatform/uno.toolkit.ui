@@ -59,12 +59,16 @@ namespace Uno.Toolkit.UI
 		#endregion
 
 		#region InfoBadge
-		public Control InfoBadge
+		/// <summary>
+		/// Gets or sets the badge control displayed next to the tab icon by templates that support badges.
+		/// </summary>
+		public Control? InfoBadge
 		{
-			get => (Control)GetValue(InfoBadgeProperty);
+			get => (Control?)GetValue(InfoBadgeProperty);
 			set => SetValue(InfoBadgeProperty, value);
 		}
 
+		/// <summary>Identifies the <see cref="InfoBadge"/> dependency property.</summary>
 		public static readonly DependencyProperty InfoBadgeProperty =
 			DependencyProperty.Register(nameof(InfoBadge), typeof(Control), typeof(TabBarItem), new PropertyMetadata(null, OnPropertyChanged));
 		#endregion
@@ -124,8 +128,8 @@ namespace Uno.Toolkit.UI
 		private static void OnBadgeVisibilityChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
 		{
 			var owner = (TabBarItem)sender;
-			owner.InfoBadge ??= new MUXC.InfoBadge();
-			owner.InfoBadge.Visibility = (Visibility)args.NewValue;
+			var badge = owner.InfoBadge ??= new MUXC.InfoBadge();
+			badge.Visibility = (Visibility)args.NewValue;
 		}
 
 		private static void OnBadgeValueChanged(DependencyObject sender, DependencyPropertyChangedEventArgs args)
@@ -142,7 +146,7 @@ namespace Uno.Toolkit.UI
 			}
 
 			var value = (string?)args.NewValue;
-			if (int.TryParse(value, out int intValue))
+			if (int.TryParse(value, out var intValue) && intValue >= 0)
 			{
 				infoBadge.IconSource = null;
 				infoBadge.Value = intValue;
