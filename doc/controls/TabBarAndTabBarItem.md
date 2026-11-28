@@ -48,15 +48,21 @@ xmlns:utu="using:Uno.Toolkit.UI"
 
 ### Properties
 
-| Property           | Type          | Description                                                                                                                                                                                                                                                                                    |
-|--------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `BadgeValue`       | `string`      | Gets or sets the value to be displayed in the badge of the `TabBarItem`. If a value is set the large badge will be displayed otherwise it will be the small badge. (Currently only supported by the Material Theme Toolkit Library with `BottomTabBarItemStyle` and `VerticalTabBarItemStyle`) |
-| `BadgeVisibility`  | `Visibility`  | Gets or sets the badge visibility of the `TabBarItem`. (Currently only supported by the Material Theme Toolkit Library with `BottomTabBarItemStyle` and `VerticalTabBarItemStyle`)                                                                                                             |
-| `Command`          | `ICommand`    | Gets or sets the command to invoke when the `TabBarItem` is pressed.                                                                                                                                                                                                                           |
-| `CommandParameter` | `object`      | Gets or sets the parameter to pass to the `Command` property.                                                                                                                                                                                                                                  |
-| `Flyout`           | `double`      | Gets or sets the flyout associated with this `TabBarItem`.                                                                                                                                                                                                                                     |
-| `Icon`             | `IconElement` | Gets or sets the icon of the `TabBarItem`.                                                                                                                                                                                                                                                     |
-| `IsSelectable`     | `bool`        | Gets or sets whether the `TabBarItem` can be selected.                                                                                                                                                                                                                                         |
+| Property                        | Type          | Description                                                                                                                                                                                                                                                                                    |
+|---------------------------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `BadgeValue` (deprecated)*      | `string`      | Gets or sets the value to be displayed in the badge of the `TabBarItem`. A badge with no value appears as a dot. |
+| `BadgeVisibility` (deprecated)* | `Visibility`  | Gets or sets the badge visibility of the `TabBarItem`.                                                                                                             |
+| `Command`                       | `ICommand`    | Gets or sets the command to invoke when the `TabBarItem` is pressed.                                                                                                                                                                                                                           |
+| `CommandParameter`              | `object`      | Gets or sets the parameter to pass to the `Command` property.                                                                                                                                                                                                                                  |
+| `Flyout`                        | `double`      | Gets or sets the flyout associated with this `TabBarItem`.                                                                                                                                                                                                                                     |
+| `Icon`                          | `IconElement` | Gets or sets the icon of the `TabBarItem`.                                                                                                                                                                                                                                                     |
+| `InfoBadge`                     | `Control`     | Gets or sets the badge control displayed by the item template.                                                                           |
+| `IsSelectable`                  | `bool`        | Gets or sets whether the `TabBarItem` can be selected.                                                                                                                                                                                                                                         |
+
+The [Material v2](#infobadge-usage-for-the-material-tabbar-styles) and [Simple](#infobadge-usage-for-the-simple-tabbar-styles) sections list the styles that display badges.
+
+> [!NOTE]
+> *The properties `BadgeVisibility` and `BadgeValue` have been deprecated. They were previously used to control the badge visibility and value on the `TabBarItem`. If you need similar functionality, consider using the `InfoBadge` property.
 
 ### Events
 
@@ -487,7 +493,7 @@ The default styles use `DefaultTabBarItemStyle` (icon above label), and `Default
 >
 > ```xml
 > <utu:TabBar Style="{StaticResource BottomTabBarStyle}">
->     <utu:TabBarItem Content="Home" BadgeVisibility="Visible">
+>     <utu:TabBarItem Content="Home">
 >         <utu:TabBarItem.Icon><SymbolIcon Symbol="Home"/></utu:TabBarItem.Icon>
 >     </utu:TabBarItem>
 > </utu:TabBar>
@@ -555,53 +561,108 @@ xmlns:utu="using:Uno.Toolkit.UI"
 ![TabBar on Android using the BottomFabTabBarItemStyle](../assets/tabbar-android-material-bottom-fab.png)
 ![TabBar on Android using the BottomFabTabBarItemStyle with flyout opened](../assets/tabbar-android-material-bottom-fab-flyout.png)
 
-#### Badge usage for the Material `TabBar` styles
+#### `InfoBadge` usage for the Material `TabBar` styles
 
-Icons in `TabBar` items can display badges in their upper right corners.
+Icons in `TabBar` items can display `InfoBadge`s in their upper right corners.
 
-Badges can contain dynamic information, such as the number of new messages.
+`InfoBadge` can contain dynamic information, such as the number of new messages. See the [Uno Platform InfoBadge documentation](https://platform.uno/docs/articles/implemented/microsoft-ui-xaml-controls-infobadge.html).
 
-Currently, only the Material Theme Toolkit Library contains a `BottomTabBarItemStyle` or `VerticalTabBarItemStyle` that you can use to display a badge (which is optional).
+The Material v2 `BottomTabBarItemStyle` and `VerticalTabBarItemStyle` display the badge. The [Simple TabBarItem styles](#infobadge-usage-for-the-simple-tabbar-styles) also support badges.
 
-![TabBar with Badge usage](../assets/tabbaritem-winui-material-badges.png)
+`BadgeVisibility` and `BadgeValue` remain available for compatibility, but new code should use `InfoBadge`. Their removal in the next major Toolkit release is tracked by [issue #1626](https://github.com/unoplatform/uno.toolkit.ui/issues/1626).
 
-##### Small Badge
+![TabBar with `InfoBadge` usage](../assets/tabbaritem-winui-material-badges.png)
 
-A small badge uses only shape to indicate a status change or new notification.
+##### Small `InfoBadge`
+
+A small `InfoBadge` uses only shape to indicate a status change or new notification. Apply `MaterialSmallInfoBadgeBottomTabBarItemStyle` for Material dot styling.
 
 ![TabBar with small Badge](../assets/tabbaritem-winui-material-smallbadge.png)
 
 ```xml
 xmlns:utu="using:Uno.Toolkit.UI"
+xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 ...
 
 <utu:TabBar Style="{StaticResource BottomTabBarStyle}">
-    <utu:TabBarItem Content="Favorites"
-                    BadgeVisibility="Visible">
+    <utu:TabBarItem Content="Favorites">
         <utu:TabBarItem.Icon>
             <FontIcon Glyph="&#xE113;" />
         </utu:TabBarItem.Icon>
+        <utu:TabBarItem.InfoBadge>
+            <muxc:InfoBadge />
+        </utu:TabBarItem.InfoBadge>
     </utu:TabBarItem>
 </utu:TabBar>
 ```
 
-##### Large Badge
+##### Large `InfoBadge`
 
-A large badge displays a number within a container to indicate a quantifiable status change related to a destination.
+A large `InfoBadge` displays a number. Apply `MaterialLargeInfoBadgeBottomTabBarItemStyle` for Material count styling.
 
-![TabBar with large Badge](../assets/tabbaritem-winui-material-largebadge.png)
+![TabBar with large `InfoBadge`](../assets/tabbaritem-winui-material-largebadge.png)
 
 ```xml
 xmlns:utu="using:Uno.Toolkit.UI"
+xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 ...
 
 <utu:TabBar Style="{StaticResource BottomTabBarStyle}">
-    <utu:TabBarItem Content="Mail"
-                    BadgeValue="8"
-                    BadgeVisibility="Visible">
+    <utu:TabBarItem Content="Mail">
         <utu:TabBarItem.Icon>
             <FontIcon Glyph="&#xE119;" />
         </utu:TabBarItem.Icon>
+        <utu:TabBarItem.InfoBadge>
+            <muxc:InfoBadge Value="8" />
+        </utu:TabBarItem.InfoBadge>
+    </utu:TabBarItem>
+</utu:TabBar>
+```
+
+##### Stylized `InfoBadge`
+
+The `InfoBadge` can utilize a wide variety of styles to effectively convey the desired message to the user.
+
+![TabBar with large `InfoBadge`](../assets/tabbaritem-winui-material-stylizedbadge.png)
+
+```xml
+xmlns:utu="using:Uno.Toolkit.UI"
+xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+...
+
+<utu:TabBar Style="{StaticResource BottomTabBarStyle}">
+    <utu:TabBarItem Content="About">
+        <utu:TabBarItem.Icon>
+            <FontIcon Glyph="&#xE946;" />
+        </utu:TabBarItem.Icon>
+        <utu:TabBarItem.InfoBadge>
+            <muxc:InfoBadge Value="42"
+                            Style="{StaticResource CriticalIconInfoBadgeStyle}" />
+        </utu:TabBarItem.InfoBadge>
+    </utu:TabBarItem>
+</utu:TabBar>
+```
+
+#### `InfoBadge` usage for the Simple `TabBar` styles
+
+The Simple item template displays the badge in the upper corner of the tab. Set
+`TabBarItem.InfoBadge` on items in a `SimpleTopTabBarStyle`, `SimpleBottomTabBarStyle`,
+or `SimpleVerticalTabBarStyle` bar. The existing `BadgeValue` and `BadgeVisibility`
+properties also work with these styles.
+
+```xml
+xmlns:utu="using:Uno.Toolkit.UI"
+xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
+...
+
+<utu:TabBar Style="{StaticResource SimpleTopTabBarStyle}">
+    <utu:TabBarItem Content="Mail">
+        <utu:TabBarItem.Icon>
+            <SymbolIcon Symbol="Mail" />
+        </utu:TabBarItem.Icon>
+        <utu:TabBarItem.InfoBadge>
+            <muxc:InfoBadge Value="8" />
+        </utu:TabBarItem.InfoBadge>
     </utu:TabBarItem>
 </utu:TabBar>
 ```
@@ -700,315 +761,6 @@ All brushes are defined for the Light, Dark, and High Contrast themes. The keys 
 
 ### Material
 
-![TabBar on Android using the Material Bottom Style](../assets/tabbar-android-material-bottom.png)
-
-#### Cupertino
-
-![TabBar on iOS using the Cupertino Bottom Style](../assets/tabbar-ios-cupertino-bottom.png)
-
-### "Vertical" `TabBar` Style
-
-Along with using the "Bottom" `TabBar`, Toolkit also provides a "Vertical" `TabBar` to use as an application's primary navigation component.  In this case, we want a component that would provide lateral navigation to all **top-level** destinations.
-
-The Material Theme Toolkit Library contains a `VerticalTabBarStyle`. Without a design system, use `DefaultVerticalTabBarStyle`.
-
-```xml
-xmlns:utu="using:Uno.Toolkit.UI"
-...
-
-<utu:TabBar SelectedIndex="1"
-            Style="{StaticResource VerticalTabBarStyle}">
-    <utu:TabBarItem>
-        <utu:TabBarItem.Icon>
-            <SymbolIcon Symbol="Home" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-    <utu:TabBarItem>
-        <utu:TabBarItem.Icon>
-            <SymbolIcon Symbol="Find" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-    <utu:TabBarItem>
-        <utu:TabBarItem.Icon>
-            <SymbolIcon Symbol="Help" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-    <utu:TabBarItem>
-        <utu:TabBarItem.Icon>
-            <SymbolIcon Symbol="Flag" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-</utu:TabBar>
-```
-
-#### Material
-
-![TabBar on Android using the Material Vertical Style](../assets/tabbar-android-material-vertical.png)
-
-There are some styles that are built specifically for the Cupertino theme. These styles are used to emulate a [`UISegmentedControl`](https://developer.apple.com/documentation/uikit/uisegmentedcontrol)
-
-```xml
-xmlns:utu="using:Uno.Toolkit.UI"
-...
-
-<utu:TabBar Style="{StaticResource CupertinoSegmentedStyle}">
-    <utu:TabBar.Items>
-        <utu:TabBarItem Content="ORANGE" />
-        <utu:TabBarItem Content="PURPLE" />
-        <utu:TabBarItem Content="BLUE" />
-    </utu:TabBar.Items>
-</utu:TabBar>
-
-<utu:TabBar Style="{StaticResource CupertinoSlidingSegmentedStyle}">
-    <utu:TabBar.Items>
-        <utu:TabBarItem Content="ORANGE" />
-        <utu:TabBarItem Content="PURPLE" />
-        <utu:TabBarItem Content="BLUE" />
-    </utu:TabBar.Items>
-</utu:TabBar>
-```
-
-![TabBar on Android using the CupertinoSegmentedStyle](../assets/tabbar-android-segmented.png)
-![TabBar on Android using the CupertinoSlidingSegmentedStyle](../assets/tabbar-android-sliding-segmented.png)
-
-### `TabBarItem` Style
-
-The default styles use `DefaultTabBarItemStyle` (icon above label), and `DefaultVerticalTabBarItemStyle`, `DefaultTopTabBarItemStyle` and `DefaultSegmentedTabBarItemStyle` (icon beside label). The Uno Toolkit also provides several styles of `TabBarItem` for both Material and Cupertino themes.
-
-| Style Key                            | Default  | Material | Cupertino |
-|--------------------------------------|----------|----------|-----------|
-| `BottomFabTabBarItemStyle`           |          | &check;  |           |
-| `BottomTabBarItemStyle`              |          | &check;  |           |
-| `ColoredTopTabBarItemStyle`          |          | &check;  |           |
-| `CupertinoBottomTabBarItemStyle`     |          |          | &check;   |
-| `CupertinoSegmentedItemStyle`        |          |          | &check;   |
-| `CupertinoSlidingSegmentedItemStyle` |          |          | &check;   |
-| `DefaultSegmentedTabBarItemStyle`    | &check;  |          |           |
-| `DefaultTabBarItemStyle`             | &check;  |          |           |
-| `DefaultTopTabBarItemStyle`          | &check;  |          |           |
-| `DefaultVerticalTabBarItemStyle`     | &check;  |          |           |
-| `TopTabBarItemStyle`                 |          | &check;  |           |
-| `VerticalTabBarItemStyle`            |          | &check;  |           |
-
-> [!IMPORTANT]
-> **Styling Pattern for TabBar in Material Toolkit v2:**
->
-> Apply styles to the **`TabBar` container**, not to individual `TabBarItem` elements. The TabBar's style (e.g., `BottomTabBarStyle`, `VerticalTabBarStyle`, `TopTabBarStyle`) automatically applies the correct item styling to its children.
->
-> ```xml
-> <utu:TabBar Style="{StaticResource BottomTabBarStyle}">
->     <utu:TabBarItem Content="Home" BadgeVisibility="Visible">
->         <utu:TabBarItem.Icon><SymbolIcon Symbol="Home"/></utu:TabBarItem.Icon>
->     </utu:TabBarItem>
-> </utu:TabBar>
-> ```
->
-> **Exception:** The `BottomFabTabBarItemStyle` is designed to be applied directly to specific TabBarItem elements when you want to create a Floating Action Button within a TabBar (see example below).
-
-These pre-built styles can be used for more complex `TabBar` scenarios. For example, using the BottomFabTabBarItemStyle, we can embed Floating Action Buttons into the `TabBar`.
-
-```xml
-xmlns:utu="using:Uno.Toolkit.UI"
-...
-
-<utu:TabBar SelectedIndex="1"
-            Style="{StaticResource BottomTabBarStyle}">
-    <utu:TabBar.Items>
-        <utu:TabBarItem Content="Home">
-            <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE80F;" />
-            </utu:TabBarItem.Icon>
-        </utu:TabBarItem>
-        <utu:TabBarItem Content="Search">
-            <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xe721;" />
-            </utu:TabBarItem.Icon>
-        </utu:TabBarItem>
-        <utu:TabBarItem Style="{StaticResource BottomFabTabBarItemStyle}">
-            <utu:TabBarItem.Flyout>
-                <MenuFlyout MenuFlyoutPresenterStyle="{StaticResource MenuFlyoutPresenterStyle}"
-                            Placement="Top">
-
-                    <MenuFlyoutItem Style="{StaticResource MenuFlyoutItemStyle}"
-                                    Text="Like">
-                        <MenuFlyoutItem.Icon>
-                            <SymbolIcon Symbol="Like" />
-                        </MenuFlyoutItem.Icon>
-                    </MenuFlyoutItem>
-
-                    <MenuFlyoutItem Style="{StaticResource MenuFlyoutItemStyle}"
-                                    Text="Dislike">
-                        <MenuFlyoutItem.Icon>
-                            <SymbolIcon Symbol="Dislike" />
-                        </MenuFlyoutItem.Icon>
-                    </MenuFlyoutItem>
-                </MenuFlyout>
-            </utu:TabBarItem.Flyout>
-            <utu:TabBarItem.Icon>
-                <SymbolIcon Symbol="Add" />
-            </utu:TabBarItem.Icon>
-        </utu:TabBarItem>
-        <utu:TabBarItem Content="Support">
-            <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE8F2;" />
-            </utu:TabBarItem.Icon>
-        </utu:TabBarItem>
-        <utu:TabBarItem Content="About">
-            <utu:TabBarItem.Icon>
-                <FontIcon Glyph="&#xE946;" />
-            </utu:TabBarItem.Icon>
-        </utu:TabBarItem>
-    </utu:TabBar.Items>
-</utu:TabBar>
-```
-
-![TabBar on Android using the BottomFabTabBarItemStyle](../assets/tabbar-android-material-bottom-fab.png)
-![TabBar on Android using the BottomFabTabBarItemStyle with flyout opened](../assets/tabbar-android-material-bottom-fab-flyout.png)
-
-#### Badge usage for the Material `TabBar` styles
-
-Icons in `TabBar` items can display badges in their upper right corners.
-
-Badges can contain dynamic information, such as the number of new messages.
-
-Currently, only the Material Theme Toolkit Library contains a `BottomTabBarItemStyle` or `VerticalTabBarItemStyle` that you can use to display a badge (which is optional).
-
-![TabBar with Badge usage](../assets/tabbaritem-winui-material-badges.png)
-
-##### Small Badge
-
-A small badge uses only shape to indicate a status change or new notification.
-
-![TabBar with small Badge](../assets/tabbaritem-winui-material-smallbadge.png)
-
-```xml
-xmlns:utu="using:Uno.Toolkit.UI"
-...
-
-<utu:TabBar Style="{StaticResource BottomTabBarStyle}">
-    <utu:TabBarItem Content="Favorites"
-                    BadgeVisibility="Visible">
-        <utu:TabBarItem.Icon>
-            <FontIcon Glyph="&#xE113;" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-</utu:TabBar>
-```
-
-##### Large Badge
-
-A large badge displays a number within a container to indicate a quantifiable status change related to a destination.
-
-![TabBar with large Badge](../assets/tabbaritem-winui-material-largebadge.png)
-
-```xml
-xmlns:utu="using:Uno.Toolkit.UI"
-...
-
-<utu:TabBar Style="{StaticResource BottomTabBarStyle}">
-    <utu:TabBarItem Content="Mail"
-                    BadgeValue="8"
-                    BadgeVisibility="Visible">
-        <utu:TabBarItem.Icon>
-            <FontIcon Glyph="&#xE119;" />
-        </utu:TabBarItem.Icon>
-    </utu:TabBarItem>
-</utu:TabBar>
-```
-
-## Lightweight Styling
-
-### Default (Fluent)
-
-All brushes are defined for the Light, Dark, and High Contrast themes. The keys are grouped by the style that uses them:
-
-- `TabBarItem*`, `TabBarSelectionIndicator*`, and `DefaultBottomTabBar*`: the bottom navigation items and bar. The `TabBarItem*` brush keys keep the names they had before the Fluent styles.
-- `DefaultVerticalTabBar*`: the vertical bar, its items, and its selection pill.
-- `DefaultTopTabBar*` and `TabBarSelectionIndicator*`: the top tabs and their pill.
-- `DefaultSegmentedTabBar*`: the segmented bar.
-
-| Key                                                      | Type         | Value                                   |
-|----------------------------------------------------------|--------------|-----------------------------------------|
-| `TabBarHeightOrWidth`                                    | Double       | `64`                                    |
-| `TabBarItemIconHeight`                                   | Double       | `24`                                    |
-| `TabBarItemIconWidth`                                    | Double       | `24`                                    |
-| `TabBarItemContentMargin`                                | Thickness    | `0,4,0,0`                               |
-| `TabBarItemContentOnlyMargin`                            | Thickness    | `12,0`                                  |
-| `TabBarItemFontSize`                                     | Double       | `12`                                    |
-| `DefaultBottomTabBarBorderThickness`                     | Thickness    | `0,1,0,0`                               |
-| `TabBarItemPlateMargin`                                  | Thickness    | `4`                                     |
-| `TabBarItemPlateCornerRadius`                            | CornerRadius | `4`                                     |
-| `TabBarSelectionIndicatorLength`                         | Double       | `16`                                    |
-| `TabBarSelectionIndicatorThickness`                      | Double       | `3`                                     |
-| `TabBarSelectionIndicatorCornerRadius`                   | CornerRadius | `1.5`                                   |
-| `TabBarSelectionIndicatorVerticalMargin`                 | Thickness    | `4,0,0,0`                               |
-| `DefaultVerticalTabBarMinWidth`                          | Double       | `48`                                    |
-| `DefaultVerticalTabBarItemHeight`                        | Double       | `40`                                    |
-| `DefaultVerticalTabBarItemIconSize`                      | Double       | `16`                                    |
-| `DefaultVerticalTabBarItemIconSpacing`                   | Double       | `12`                                    |
-| `DefaultVerticalTabBarItemPadding`                       | Thickness    | `12,0`                                  |
-| `DefaultVerticalTabBarItemPlateMargin`                   | Thickness    | `4,2`                                   |
-| `DefaultTopTabBarHeight`                                 | Double       | `40`                                    |
-| `DefaultTopTabBarItemIconSize`                           | Double       | `16`                                    |
-| `DefaultTopTabBarItemIconSpacing`                        | Double       | `8`                                     |
-| `DefaultTopTabBarItemPadding`                            | Thickness    | `12,0`                                  |
-| `DefaultTopTabBarSelectionIndicatorMargin`               | Thickness    | `0`                                     |
-| `DefaultSegmentedTabBarHeight`                           | Double       | `40`                                    |
-| `DefaultSegmentedTabBarBorderThickness`                  | Thickness    | `1`                                     |
-| `DefaultSegmentedTabBarItemPlateMargin`                  | Thickness    | `3`                                     |
-| `DefaultSegmentedTabBarItemPlateCornerRadius`            | CornerRadius | `3`                                     |
-| `TabBarItemBackground`                                   | Brush        | `SubtleFillColorTransparentBrush`       |
-| `TabBarItemBackgroundPointerOver`                        | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `TabBarItemBackgroundPressed`                            | Brush        | `SubtleFillColorTertiaryBrush`          |
-| `TabBarItemBackgroundSelected`                           | Brush        | `SubtleFillColorTransparentBrush`       |
-| `TabBarItemBackgroundSelectedPointerOver`                | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `TabBarItemBackgroundSelectedPressed`                    | Brush        | `SubtleFillColorTertiaryBrush`          |
-| `TabBarItemForeground`                                   | Brush        | `TextFillColorSecondaryBrush`           |
-| `TabBarItemForegroundPointerOver`                        | Brush        | `TextFillColorPrimaryBrush`             |
-| `TabBarItemForegroundPressed`                            | Brush        | `TextFillColorTertiaryBrush`            |
-| `TabBarItemForegroundSelected`                           | Brush        | `AccentTextFillColorPrimaryBrush`       |
-| `TabBarItemForegroundSelectedPointerOver`                | Brush        | `AccentTextFillColorSecondaryBrush`     |
-| `TabBarItemForegroundSelectedPressed`                    | Brush        | `AccentTextFillColorTertiaryBrush`      |
-| `TabBarItemForegroundDisabled`                           | Brush        | `TextFillColorDisabledBrush`            |
-| `TabBarItemBorderBrush`                                  | Brush        | `SubtleFillColorTransparentBrush`       |
-| `TabBarSelectionIndicatorFill`                           | Brush        | `AccentFillColorDefaultBrush`           |
-| `TabBarSelectionIndicatorFillDisabled`                   | Brush        | `AccentFillColorDisabledBrush`          |
-| `DefaultVerticalTabBarSelectionIndicatorFill`            | Brush        | `AccentFillColorDefaultBrush`           |
-| `DefaultBottomTabBarBackground`                          | Brush        | `SolidBackgroundFillColorTertiaryBrush` |
-| `DefaultBottomTabBarBorderBrush`                         | Brush        | `DividerStrokeColorDefaultBrush`        |
-| `DefaultVerticalTabBarItemBackground`                    | Brush        | `SubtleFillColorTransparentBrush`       |
-| `DefaultVerticalTabBarItemBackgroundPointerOver`         | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `DefaultVerticalTabBarItemBackgroundPressed`             | Brush        | `SubtleFillColorTertiaryBrush`          |
-| `DefaultVerticalTabBarItemBackgroundSelected`            | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `DefaultVerticalTabBarItemBackgroundSelectedPointerOver` | Brush        | `SubtleFillColorTertiaryBrush`          |
-| `DefaultVerticalTabBarItemBackgroundSelectedPressed`     | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `DefaultVerticalTabBarItemForeground`                    | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultVerticalTabBarItemForegroundPointerOver`         | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultVerticalTabBarItemForegroundPressed`             | Brush        | `TextFillColorSecondaryBrush`           |
-| `DefaultVerticalTabBarItemForegroundSelected`            | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultVerticalTabBarItemForegroundSelectedPointerOver` | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultVerticalTabBarItemForegroundSelectedPressed`     | Brush        | `TextFillColorSecondaryBrush`           |
-| `DefaultVerticalTabBarItemForegroundDisabled`            | Brush        | `TextFillColorDisabledBrush`            |
-| `DefaultTopTabBarItemBackground`                         | Brush        | `SubtleFillColorTransparentBrush`       |
-| `DefaultTopTabBarItemForeground`                         | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultTopTabBarItemForegroundPointerOver`              | Brush        | `TextFillColorSecondaryBrush`           |
-| `DefaultTopTabBarItemForegroundPressed`                  | Brush        | `TextFillColorTertiaryBrush`            |
-| `DefaultTopTabBarItemForegroundSelected`                 | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultTopTabBarItemForegroundDisabled`                 | Brush        | `TextFillColorDisabledBrush`            |
-| `DefaultSegmentedTabBarBackground`                       | Brush        | `ControlAltFillColorSecondaryBrush`     |
-| `DefaultSegmentedTabBarBorderBrush`                      | Brush        | `ControlStrokeColorDefaultBrush`        |
-| `DefaultSegmentedTabBarItemBackground`                   | Brush        | `SubtleFillColorTransparentBrush`       |
-| `DefaultSegmentedTabBarItemBackgroundPointerOver`        | Brush        | `SubtleFillColorSecondaryBrush`         |
-| `DefaultSegmentedTabBarItemBackgroundPressed`            | Brush        | `SubtleFillColorTertiaryBrush`          |
-| `DefaultSegmentedTabBarItemForeground`                   | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultSegmentedTabBarItemForegroundPointerOver`        | Brush        | `TextFillColorPrimaryBrush`             |
-| `DefaultSegmentedTabBarItemForegroundPressed`            | Brush        | `TextFillColorSecondaryBrush`           |
-| `DefaultSegmentedTabBarItemForegroundDisabled`           | Brush        | `TextFillColorDisabledBrush`            |
-| `DefaultSegmentedTabBarSelectedItemBackground`           | Brush        | `ControlFillColorDefaultBrush`          |
-| `DefaultSegmentedTabBarSelectedItemBorderBrush`          | Brush        | `ControlElevationBorderBrush`           |
-
-### Material
-
 | Key                                                                  | Type            | Value                                        |
 |----------------------------------------------------------------------|-----------------|----------------------------------------------|
 | `NavigationTabBarWidthOrHeight`                                    | `Double`          | 80                                           |
@@ -1026,14 +778,20 @@ All brushes are defined for the Light, Dark, and High Contrast themes. The keys 
 | `FabTabBarItemIconTextPadding`                                     | `Double`          | 12                                           |
 | `FabTabBarItemCornerRadius`                                        | `CornerRadius`    | 16                                           |
 | `FabTabBarItemPadding`                                             | `Thickness`       | 20                                           |
-| `NavigationTabBarItemSmallBadgeHeight`                             | `Double`          | 6                                            |
-| `NavigationTabBarItemSmallBadgeWidth`                              | `Double`          | 6                                            |
-| `NavigationTabBarItemSmallBadgeMargin`                             | `Thickness`       | 0,4,20,0                                     |
-| `NavigationTabBarItemLargeBadgeHeight`                             | `Double`          | 16                                           |
-| `NavigationTabBarItemLargeBadgeMinWidth`                           | `Double`          | 16                                           |
-| `NavigationTabBarItemLargeBadgeMargin`                             | `Thickness`       | 32,2,0,0                                     |
-| `NavigationTabBarItemLargeBadgePadding`                            | `Thickness`       | 4,0                                          |
-| `NavigationTabBarItemLargeBadgeCornerRadius`                       | `CornerRadius`    | 8                                            |
+| `NavigationTabBarItemSmallBadgeHeight` (deprecated)                | `Double`          | 6                                            |
+| `NavigationTabBarItemSmallBadgeWidth` (deprecated)                 | `Double`          | 6                                            |
+| `NavigationTabBarItemSmallBadgeMargin` (deprecated)                | `Thickness`       | 0,4,20,0                                     |
+| `NavigationTabBarItemLargeBadgeHeight` (deprecated)                | `Double`          | 16                                           |
+| `NavigationTabBarItemLargeBadgeMinWidth` (deprecated)              | `Double`          | 16                                           |
+| `NavigationTabBarItemLargeBadgeMargin`                             | `Thickness`       | 0,3,13,0                                     |
+| `NavigationTabBarItemLargeBadgePadding` (deprecated)               | `Thickness`       | 4,0                                          |
+| `NavigationTabBarItemLargeBadgeCornerRadius` (deprecated)          | `CornerRadius`    | 8                                            |
+| `MaterialInfoBadgeBottomTabBarItemBackground`                      | `SolidColorBrush` | ErrorBrush                                   |
+| `MaterialInfoBadgeBottomTabBarItemForeground`                      | `SolidColorBrush` | OnErrorBrush                                 |
+| `MaterialSmallInfoBadgeBottomTabBarItemHeight`                     | `Double`          | 6                                            |
+| `MaterialSmallInfoBadgeBottomTabBarItemWidth`                      | `Double`          | 6                                            |
+| `MaterialLargeInfoBadgeBottomTabBarItemHeight`                     | `Double`          | 16                                           |
+| `MaterialLargeInfoBadgeBottomTabBarItemCornerRadius`               | `CornerRadius`    | 8                                            |
 | `VerticalTabBarBackground`                                         | `SolidColorBrush` | SurfaceBrush                                 |
 | `BottomTabBarBackground`                                           | `SolidColorBrush` | SurfaceBrush                                 |
 | `TopTabBarBackground`                                              | `SolidColorBrush` | BackgroundBrush                              |
