@@ -362,7 +362,7 @@ partial class ZoomContentControl
 				? KeyboardZoomChange
 				: -KeyboardZoomChange;
 			ZoomLevel = Math.Clamp(ZoomLevel + change, MinZoomLevel, MaxZoomLevel);
-			e.Handled = ZoomLevel != oldZoomLevel;
+			e.Handled = !ZoomLevel.Equals(oldZoomLevel);
 			return;
 		}
 
@@ -395,8 +395,8 @@ partial class ZoomContentControl
 		var oldScrollValue = ScrollValue;
 		SetScrollValue(oldScrollValue.Add(delta));
 		e.Handled =
-			HorizontalScrollValue != oldScrollValue.X ||
-			VerticalScrollValue != oldScrollValue.Y;
+			!HorizontalScrollValue.Equals(oldScrollValue.X) ||
+			!VerticalScrollValue.Equals(oldScrollValue.Y);
 	}
 
 	// dp changed handlers

@@ -203,20 +203,19 @@ public partial class ZoomContentControlAutomationPeer : FrameworkElementAutomati
 	{
 		EnsureEnabled();
 
+		if (zoomUnit == ZoomUnit.NoAmount)
+		{
+			return;
+		}
+
 		var change = zoomUnit switch
 		{
-			ZoomUnit.NoAmount => 0d,
 			ZoomUnit.SmallDecrement => -SmallZoomChange,
 			ZoomUnit.LargeDecrement => -LargeZoomChange,
 			ZoomUnit.SmallIncrement => SmallZoomChange,
 			ZoomUnit.LargeIncrement => LargeZoomChange,
 			_ => throw new ArgumentOutOfRangeException(nameof(zoomUnit)),
 		};
-
-		if (change == 0)
-		{
-			return;
-		}
 
 		EnsureCanZoom();
 		Zoom(ZoomLevel + change);
@@ -273,7 +272,7 @@ public partial class ZoomContentControlAutomationPeer : FrameworkElementAutomati
 
 	private static double GetScrollPercent(bool scrollable, double value, double minimum, double range)
 	{
-		if (!scrollable || range == 0)
+		if (!scrollable || range <= 0)
 		{
 			return ScrollPatternIdentifiers.NoScroll;
 		}
@@ -286,7 +285,7 @@ public partial class ZoomContentControlAutomationPeer : FrameworkElementAutomati
 
 	private static double GetViewSize(double range, double viewport)
 	{
-		if (range == 0)
+		if (range <= 0)
 		{
 			return MaximumPercent;
 		}
@@ -371,7 +370,7 @@ public partial class ZoomContentControlAutomationPeer : FrameworkElementAutomati
 
 	private void UpdateProperty(AutomationProperty property, ref double currentValue, double newValue)
 	{
-		if (currentValue == newValue)
+		if (currentValue.Equals(newValue))
 		{
 			return;
 		}

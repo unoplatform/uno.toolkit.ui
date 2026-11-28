@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 #if IS_WINUI
 using Microsoft.UI.Xaml.Automation.Peers;
@@ -49,10 +50,9 @@ namespace Uno.Toolkit.UI
 			}
 
 			var selection = new List<IRawElementProviderSimple>();
-			foreach (var chip in chipGroup.GetItemContainers<Chip>())
+			foreach (var chip in chipGroup.GetItemContainers<Chip>().Where(chip => chip.IsChecked == true))
 			{
-				if (chip.IsChecked == true &&
-					FrameworkElementAutomationPeer.CreatePeerForElement(chip) is { } peer &&
+				if (FrameworkElementAutomationPeer.CreatePeerForElement(chip) is { } peer &&
 					ProviderFromPeer(peer) is { } provider)
 				{
 					selection.Add(provider);

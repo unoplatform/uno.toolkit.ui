@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 #if IS_WINUI
 using Microsoft.UI.Xaml;
@@ -137,12 +138,10 @@ namespace Uno.Toolkit.UI
 
 			if (chipGroup.SelectionMode == ChipSelectionMode.Multiple)
 			{
-				foreach (var container in chipGroup.GetItemContainers<Chip>())
+				foreach (var container in chipGroup.GetItemContainers<Chip>()
+					.Where(container => !ReferenceEquals(container, chip) && container.IsChecked == true))
 				{
-					if (!ReferenceEquals(container, chip) && container.IsChecked == true)
-					{
-						container.IsChecked = false;
-					}
+					container.IsChecked = false;
 				}
 			}
 
@@ -238,12 +237,15 @@ namespace Uno.Toolkit.UI
 			throw new InvalidOperationException("The Chip is not in a selectable ChipGroup.");
 		}
 
-		private static ToggleState ConvertToToggleState(bool? value) => value switch
+		private static ToggleState ConvertToToggleState(bool? value)
 		{
-			true => ToggleState.On,
-			false => ToggleState.Off,
-			_ => ToggleState.Indeterminate,
-		};
+			if (value is not bool isChecked)
+			{
+				return ToggleState.Indeterminate;
+			}
+
+			return isChecked ? ToggleState.On : ToggleState.Off;
+		}
 
 		private static string GetContentName(UIElement element)
 		{
