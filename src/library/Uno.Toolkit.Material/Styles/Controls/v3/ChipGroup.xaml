@@ -1,0 +1,119 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+					xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+					xmlns:utu="using:Uno.Toolkit.UI">
+
+	<ItemsPanelTemplate x:Key="MaterialHorizontalChipGroupItemsPanel">
+		<StackPanel Orientation="Horizontal"
+					Spacing="8" />
+	</ItemsPanelTemplate>
+
+	<Style x:Key="MaterialBaseChipGroupStyle"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemsPanel"
+				Value="{StaticResource MaterialHorizontalChipGroupItemsPanel}" />
+	</Style>
+
+	<!--#region Input Chip Group Style -->
+	<Style x:Key="MaterialInputChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialInputChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="True" />
+		<Setter Property="SelectionMode"
+				Value="Multiple" />
+	</Style>
+	<!--#endregion -->
+
+	<!--#region Suggestion Chip Group Style -->
+	<Style x:Key="MaterialElevatedSuggestionChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialElevatedSuggestionChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="Single" />
+	</Style>
+
+	<Style x:Key="MaterialSuggestionChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialSuggestionChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="Single" />
+	</Style>
+	<!--#endregion-->
+
+	<!--#region Filter Chip Group Style -->
+	<Style x:Key="MaterialElevatedFilterChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialElevatedFilterChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="Multiple" />
+	</Style>
+
+	<Style x:Key="MaterialFilterChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialFilterChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="Multiple" />
+	</Style>
+	<!--#endregion-->
+
+	<!-- #region Assist Chip Group Style -->
+	<Style x:Key="MaterialElevatedAssistChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialElevatedAssistChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="None" />
+	</Style>
+
+	<Style x:Key="MaterialAssistChipGroupStyle"
+		   BasedOn="{StaticResource MaterialBaseChipGroupStyle}"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialAssistChipStyle}" />
+		<Setter Property="CanRemove"
+				Value="False" />
+		<Setter Property="SelectionMode"
+				Value="None" />
+	</Style>
+	<!--#endregion-->
+
+	<!--
+		ItemsWrapGrid is not working inside an ItemsControl.
+		Issue (WASM) https://github.com/unoplatform/uno/issues/468
+		(All platforms) https://github.com/unoplatform/uno/issues/4023
+	-->
+	<!--<ItemsPanelTemplate x:Key="MaterialWrapChipGroupItemsPanel">
+		<ItemsWrapGrid Orientation="Horizontal" />
+	</ItemsPanelTemplate>
+
+	
+	<Style x:Key="MaterialWrapChipGroupStyle"
+		   TargetType="utu:ChipGroup">
+		<Setter Property="ItemsPanel"
+				Value="{StaticResource MaterialWrapChipGroupItemsPanel}" />
+		<Setter Property="ItemContainerStyle"
+				Value="{StaticResource MaterialChipStyle}" />
+	</Style>-->
+
+</ResourceDictionary>

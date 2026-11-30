@@ -31,6 +31,17 @@ Initialization of the Material Toolkit resources is handled by the specialized `
 
 `MaterialToolkitTheme` inherits its configuration from Uno Themes. Refer to [Uno Material customization](xref:Uno.Themes.Material.GetStarted#customization) and the [shared theme property reference](xref:Uno.Themes.DesignTokens#properties-reference).
 
+### Opting into Material v3 (preview)
+
+`MaterialExpressiveToolkitTheme` is the Toolkit counterpart of Uno Material's `MaterialExpressiveTheme`: it loads the Material v3 style set, which tracks the latest Material 3 design, for both the Uno Material and the Toolkit controls. It has the same constructors and properties as `MaterialToolkitTheme` and keeps every style and lightweight-styling key, so opting in is a one-line change:
+
+```xml
+<MaterialExpressiveToolkitTheme xmlns="using:Uno.Toolkit.UI.Material" />
+```
+
+> [!NOTE]
+> The v3 style set is in preview. It currently renders the same as v2 and will change between releases until it is complete. `MaterialToolkitTheme` keeps the v2 styles.
+
 ## Installation
 
 > [!NOTE]

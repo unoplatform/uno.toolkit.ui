@@ -3,9 +3,11 @@
 	<ItemGroup>
 		<XamlMergeOutputFiles Include="Generated\mergedpages.v1.xaml" />
 		<XamlMergeOutputFiles Include="Generated\mergedpages.v2.xaml" />
+		<XamlMergeOutputFiles Include="Generated\mergedpages.v3.xaml" />
 
 		<XamlMergeInput Include="Styles\Controls\v1\**\*.xaml" MergeFile="mergedpages.v1.xaml" />
 		<XamlMergeInput Include="Styles\Controls\v2\**\*.xaml" MergeFile="mergedpages.v2.xaml" />
+		<XamlMergeInput Include="Styles\Controls\v3\**\*.xaml" MergeFile="mergedpages.v3.xaml" />
 	</ItemGroup>
 	<Import Project="..\..\xamlmerge.props" />
 </Project>
