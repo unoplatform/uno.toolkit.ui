@@ -7,7 +7,7 @@
 		<!-- Card Brushes Theme Resources -->
 		<ResourceDictionary x:Key="Default">
 			<!-- Filled -->
-			<StaticResource x:Key="FilledCardContentBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="FilledCardContentBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
@@ -18,7 +18,7 @@
 			<StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="OutlineBrush" />
 
 			<!-- Elevated -->
-			<StaticResource x:Key="ElevatedCardContentBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="ElevatedCardContentBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
@@ -27,7 +27,7 @@
 
 		<ResourceDictionary x:Key="Light">
 			<!-- Filled -->
-			<StaticResource x:Key="FilledCardContentBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="FilledCardContentBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="FilledCardContentBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
@@ -38,7 +38,7 @@
 			<StaticResource x:Key="OutlinedCardContentBorderBrush" ResourceKey="OutlineBrush" />
 
 			<!-- Elevated -->
-			<StaticResource x:Key="ElevatedCardContentBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="ElevatedCardContentBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="ElevatedCardContentBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />

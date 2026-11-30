@@ -137,7 +137,7 @@
 							ResourceKey="OnSurfaceFocusedBrush" />
 
 			<StaticResource x:Key="ElevatedChipBackground"
-							ResourceKey="SurfaceBrush" />
+							ResourceKey="SurfaceContainerLowBrush" />
 		</ResourceDictionary>
 
 		<ResourceDictionary x:Key="Light">
@@ -272,7 +272,7 @@
 							ResourceKey="OnSurfaceFocusedBrush" />
 
 			<StaticResource x:Key="ElevatedChipBackground"
-							ResourceKey="SurfaceBrush" />
+							ResourceKey="SurfaceContainerLowBrush" />
 		</ResourceDictionary>
 	</ResourceDictionary.ThemeDictionaries>
 
