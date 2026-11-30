@@ -58,3 +58,18 @@ Windows 11, desktop head, Uno.Themes packed locally from `dev/doti/temp-material
 - **Runtime (toggle):** with a temporary hook, the head started on v2 and on v3, then flipped the toggle twice. Each step logged the expected theme type, a rebuilt shell, the open sample kept and the toggle state; the pane shows "Material v3" next to the switch.
 - **Not run:** WASM, WinAppSDK, Android, iOS; CI (blocked on the Uno.Themes package, above).
 - XAML formatting: this repo's XAML is not XamlStyler-clean (an untouched `Shell.xaml` and `MaterialToolkitStyles.xaml` fail `--passive` too) and no CI gate checks it; the edits follow the surrounding style.
+
+## Phase S — spike (Toolkit)
+
+Built against Uno.Themes `dev/doti/temp-material-v3` packed locally as `9.1.0-local.mv3.2` (foundations, palette layers, buttons, text fields).
+
+- [x] **Card** (`md.comp.{elevated,filled,outlined}-card`): filled on `SurfaceContainerHighest`, elevated on `SurfaceContainerLow` with `CardElevation` 1 (level 1; v2 used 6), outlined border `OutlineVariant`; the Avatar and SmallMedia variants follow. Radius 12 and padding 16 already matched.
+- [x] **NavigationBar** (top app bar): `MaterialNavigationBarElevation` 4 → 0; M3's top app bar is flat (scroll elevation uses `SurfaceContainer`, deferred). Height 64 and Title Large already matched.
+- [x] **TabBar, bottom** (`md.comp.nav-bar`, the Expressive flexible navigation bar): height 80 → 64 through a new `BottomTabBarMinHeight` key (the vertical TabBar keeps `NavigationTabBarWidthOrHeight`, 80); container `SurfaceContainer`; active indicator 64 → 56 wide; icon 18 → 24; item padding `0,6,0,6`; selected label `OnSurface` → `Secondary`. The item changes also apply to the vertical TabBar, whose Expressive rail uses the same item metrics.
+- [x] Docs: v3 notes in `doc/material-getting-started.md`.
+- Deferred: the top TabBar (`md.comp.primary-navigation-tab`), the horizontal nav-bar item layout for wide windows, the scroll-elevation color of the NavigationBar, chips.
+
+Validation:
+
+- **Compile:** `samples/Uno.Toolkit.Samples.Material` (Debug, `net10.0-desktop`) builds against `9.1.0-local.mv3.2`, 0 errors.
+- **Runtime: pending.** New `MaterialExpressiveToolkitControlsTests` (card colors and the bottom TabBar height and container, version-aware against the app theme) are written but not yet run; the full-suite run was stopped at the user's request, to be done later. Runner note: the runtime-test engine relaunches the head in child processes, so a launcher can exit with 0 before results are written; wait for the result file, not the first process.
