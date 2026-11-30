@@ -73,3 +73,10 @@ Validation:
 
 - **Compile:** `samples/Uno.Toolkit.Samples.Material` (Debug, `net10.0-desktop`) builds against `9.1.0-local.mv3.2`, 0 errors.
 - **Runtime: pending.** New `MaterialExpressiveToolkitControlsTests` (card colors and the bottom TabBar height and container, version-aware against the app theme) are written but not yet run; the full-suite run was stopped at the user's request, to be done later. Runner note: the runtime-test engine relaunches the head in child processes, so a launcher can exit with 0 before results are written; wait for the result file, not the first process.
+
+## Phase 2 — container roles (started)
+
+- [x] `CardContentControl`: filled → `SurfaceContainerHighest`, elevated → `SurfaceContainerLow`, matching `Card`.
+- [x] Elevated `Chip` → `SurfaceContainerLow` (`md.comp.{assist,suggestion}-chip.elevated.container.color`).
+- Uno.Themes v3 now puts `Surface` and the page at one tone (98 / 6). Toolkit surfaces that stay on `Surface` (NavigationBar, outlined cards) are where Material 3 puts them.
+- Runtime validation pending, with the spike controls.
