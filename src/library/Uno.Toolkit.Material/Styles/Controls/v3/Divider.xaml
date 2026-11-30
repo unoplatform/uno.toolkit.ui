@@ -6,7 +6,7 @@
 	<ResourceDictionary.ThemeDictionaries>
 		<ResourceDictionary x:Key="Default">
 			<StaticResource x:Key="DividerForeground" ResourceKey="OutlineVariantBrush" />
-			<StaticResource x:Key="DividerSubHeaderForeground" ResourceKey="OnSurfaceLowBrush" />
+			<StaticResource x:Key="DividerSubHeaderForeground" ResourceKey="OnSurfaceVariantBrush" />
 
 			<StaticResource x:Key="DividerSubHeaderFontFamily" ResourceKey="BodySmallFontFamily" />
 			<StaticResource x:Key="DividerSubHeaderFontWeight" ResourceKey="BodySmallFontWeight" />
@@ -18,7 +18,7 @@
 		</ResourceDictionary>
 		<ResourceDictionary x:Key="Light">
 			<StaticResource x:Key="DividerForeground" ResourceKey="OutlineVariantBrush" />
-			<StaticResource x:Key="DividerSubHeaderForeground" ResourceKey="OnSurfaceLowBrush" />
+			<StaticResource x:Key="DividerSubHeaderForeground" ResourceKey="OnSurfaceVariantBrush" />
 
 			<StaticResource x:Key="DividerSubHeaderFontFamily" ResourceKey="BodySmallFontFamily" />
 			<StaticResource x:Key="DividerSubHeaderFontWeight" ResourceKey="BodySmallFontWeight" />
