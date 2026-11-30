@@ -12,10 +12,11 @@
 		<ResourceDictionary x:Key="Default">
 			<!--  Base Navigation-style TabBar Resources  -->
 			<x:Double x:Key="NavigationTabBarWidthOrHeight">80</x:Double>
-			<x:Double x:Key="NavigationTabBarItemIconHeight">18</x:Double>
-			<x:Double x:Key="NavigationTabBarItemActiveIndicatorWidth">64</x:Double>
+			<x:Double x:Key="BottomTabBarMinHeight">64</x:Double>
+			<x:Double x:Key="NavigationTabBarItemIconHeight">24</x:Double>
+			<x:Double x:Key="NavigationTabBarItemActiveIndicatorWidth">56</x:Double>
 			<x:Double x:Key="NavigationTabBarItemActiveIndicatorHeight">32</x:Double>
-			<Thickness x:Key="NavigationTabBarItemPadding">0,12,0,16</Thickness>
+			<Thickness x:Key="NavigationTabBarItemPadding">0,6,0,6</Thickness>
 			<CornerRadius x:Key="NavigationTabBarItemActiveIndicatorCornerRadius">16</CornerRadius>
 			<x:Double x:Key="NavigationTabBarTintOpacity">0.08</x:Double>
 
@@ -45,9 +46,9 @@
 			<CornerRadius x:Key="NavigationTabBarItemLargeBadgeCornerRadius">8</CornerRadius>
 
 			<!--  Brushes  -->
-			<StaticResource x:Key="VerticalTabBarBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="VerticalTabBarBackground" ResourceKey="SurfaceContainerBrush" />
 
-			<StaticResource x:Key="BottomTabBarBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="BottomTabBarBackground" ResourceKey="SurfaceContainerBrush" />
 
 			<StaticResource x:Key="TopTabBarBackground" ResourceKey="BackgroundBrush" />
 			<StaticResource x:Key="TopTabBarBottomBorderBrush" ResourceKey="PrimaryBrush" />
@@ -196,9 +197,9 @@
 			<StaticResource x:Key="NavigationTabBarForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush" />
 			<StaticResource x:Key="NavigationTabBarForegroundPressed" ResourceKey="OnSurfaceVariantBrush" />
 			<StaticResource x:Key="NavigationTabBarForegroundDisabled" ResourceKey="SystemControlDisabledBaseMediumLowBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="OnSurfaceBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="OnSurfaceBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="SecondaryBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="SecondaryBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="SecondaryBrush" />
 
 			<StaticResource x:Key="NavigationTabBarBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 
@@ -208,10 +209,11 @@
 		<ResourceDictionary x:Key="Light">
 			<!--  Base Navigation-style TabBar Resources  -->
 			<x:Double x:Key="NavigationTabBarWidthOrHeight">80</x:Double>
-			<x:Double x:Key="NavigationTabBarItemIconHeight">18</x:Double>
-			<x:Double x:Key="NavigationTabBarItemActiveIndicatorWidth">64</x:Double>
+			<x:Double x:Key="BottomTabBarMinHeight">64</x:Double>
+			<x:Double x:Key="NavigationTabBarItemIconHeight">24</x:Double>
+			<x:Double x:Key="NavigationTabBarItemActiveIndicatorWidth">56</x:Double>
 			<x:Double x:Key="NavigationTabBarItemActiveIndicatorHeight">32</x:Double>
-			<Thickness x:Key="NavigationTabBarItemPadding">0,12,0,16</Thickness>
+			<Thickness x:Key="NavigationTabBarItemPadding">0,6,0,6</Thickness>
 			<CornerRadius x:Key="NavigationTabBarItemActiveIndicatorCornerRadius">16</CornerRadius>
 			<x:Double x:Key="NavigationTabBarTintOpacity">0.08</x:Double>
 
@@ -241,9 +243,9 @@
 			<CornerRadius x:Key="NavigationTabBarItemLargeBadgeCornerRadius">8</CornerRadius>
 
 			<!--  Brushes  -->
-			<StaticResource x:Key="VerticalTabBarBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="VerticalTabBarBackground" ResourceKey="SurfaceContainerBrush" />
 
-			<StaticResource x:Key="BottomTabBarBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="BottomTabBarBackground" ResourceKey="SurfaceContainerBrush" />
 
 			<StaticResource x:Key="TopTabBarBackground" ResourceKey="BackgroundBrush" />
 			<StaticResource x:Key="TopTabBarBottomBorderBrush" ResourceKey="PrimaryBrush" />
@@ -392,9 +394,9 @@
 			<StaticResource x:Key="NavigationTabBarForegroundPointerOver" ResourceKey="OnSurfaceVariantBrush" />
 			<StaticResource x:Key="NavigationTabBarForegroundPressed" ResourceKey="OnSurfaceVariantBrush" />
 			<StaticResource x:Key="NavigationTabBarForegroundDisabled" ResourceKey="SystemControlDisabledBaseMediumLowBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="OnSurfaceBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="OnSurfaceBrush" />
-			<StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="OnSurfaceBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelected" ResourceKey="SecondaryBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelectedPointerOver" ResourceKey="SecondaryBrush" />
+			<StaticResource x:Key="NavigationTabBarForegroundSelectedPressed" ResourceKey="SecondaryBrush" />
 
 			<StaticResource x:Key="NavigationTabBarBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 
@@ -576,7 +578,7 @@
         TargetType="utu:TabBar">
 		<Setter Property="Background" Value="{ThemeResource BottomTabBarBackground}" />
         <Setter Property="VerticalAlignment" Value="Bottom" />
-        <Setter Property="MinHeight" Value="{ThemeResource NavigationTabBarWidthOrHeight}" />
+        <Setter Property="MinHeight" Value="{ThemeResource BottomTabBarMinHeight}" />
         <Setter Property="utu:SafeArea.Insets" Value="Bottom" />
         <Setter Property="ItemContainerStyle" Value="{StaticResource MaterialBottomTabBarItemStyle}" />
     </Style>

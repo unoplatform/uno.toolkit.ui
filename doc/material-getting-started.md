@@ -40,7 +40,15 @@ Initialization of the Material Toolkit resources is handled by the specialized `
 ```
 
 > [!NOTE]
-> The v3 style set is in preview. It currently renders the same as v2 and will change between releases until it is complete. `MaterialToolkitTheme` keeps the v2 styles.
+> The v3 style set is in preview and will change between releases until it is complete. `MaterialToolkitTheme` keeps the v2 styles.
+
+So far the Toolkit v3 styles differ from v2 in:
+
+- **Card:** filled cards on `SurfaceContainerHighestBrush`, elevated cards on `SurfaceContainerLowBrush` at elevation 1, outlined cards with an `OutlineVariantBrush` border.
+- **NavigationBar:** flat (elevation 0), as the Material 3 top app bar.
+- **Bottom TabBar:** the Material 3 Expressive navigation bar: 64px tall (`BottomTabBarMinHeight`), `SurfaceContainerBrush` container, 56 × 32 active indicator, 24px icons and the selected label in `SecondaryBrush`. The vertical TabBar shares the item changes and the container color.
+
+Uno Material's v3 changes (colors, buttons, text fields, …) are listed in its [getting started](xref:Uno.Themes.Material.GetStarted) page.
 
 ## Installation
 

@@ -12,37 +12,37 @@
 			<StaticResource x:Key="ContentTemplateBorderBrush" ResourceKey="OnSurfaceMediumBrush" />
 
 			<!--  Filled  -->
-			<StaticResource x:Key="FilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="FilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="FilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="FilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="FilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="AvatarFilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="AvatarFilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="SmallMediaFilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="SmallMediaFilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
 
 			<!--  Outlined  -->
 			<StaticResource x:Key="OutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="OutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="OutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 			<StaticResource x:Key="AvatarOutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="AvatarOutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="AvatarOutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 			<StaticResource x:Key="SmallMediaOutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="SmallMediaOutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="SmallMediaOutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 
 			<!--  Elevated  -->
-			<StaticResource x:Key="ElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="ElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="AvatarElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="AvatarElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="SmallMediaElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="SmallMediaElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
@@ -53,37 +53,37 @@
 			<StaticResource x:Key="ContentTemplateBorderBrush" ResourceKey="OnSurfaceMediumBrush" />
 
 			<!--  Filled  -->
-			<StaticResource x:Key="FilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="FilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="FilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="FilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="FilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="AvatarFilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="AvatarFilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="AvatarFilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="SmallMediaFilledCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="SmallMediaFilledCardBackground" ResourceKey="SurfaceContainerHighestBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="SmallMediaFilledCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
 
 			<!--  Outlined  -->
 			<StaticResource x:Key="OutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="OutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="OutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 			<StaticResource x:Key="AvatarOutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="AvatarOutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="AvatarOutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 			<StaticResource x:Key="SmallMediaOutlinedCardBackground" ResourceKey="SurfaceBrush" />
-			<StaticResource x:Key="SmallMediaOutlinedCardBorderBrush" ResourceKey="OutlineBrush" />
+			<StaticResource x:Key="SmallMediaOutlinedCardBorderBrush" ResourceKey="OutlineVariantBrush" />
 
 			<!--  Elevated  -->
-			<StaticResource x:Key="ElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="ElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="ElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="AvatarElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="AvatarElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="AvatarElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
-			<StaticResource x:Key="SmallMediaElevatedCardBackground" ResourceKey="SurfaceBrush" />
+			<StaticResource x:Key="SmallMediaElevatedCardBackground" ResourceKey="SurfaceContainerLowBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrush" ResourceKey="SystemControlTransparentBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrushPointerOver" ResourceKey="OnSurfaceHoverBrush" />
 			<StaticResource x:Key="SmallMediaElevatedCardBorderBrushFocused" ResourceKey="OnSurfaceFocusedBrush" />
@@ -103,7 +103,7 @@
 	<CornerRadius x:Key="CardCornerRadius">12</CornerRadius>
 
 	<!--  Card Elevation Variables  -->
-	<x:Double x:Key="CardElevation">6</x:Double>
+	<x:Double x:Key="CardElevation">1</x:Double>
 	<Thickness x:Key="CardElevationMargin">6</Thickness>
 	<!--#endregion-->
 
