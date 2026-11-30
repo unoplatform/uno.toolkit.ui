@@ -343,7 +343,7 @@ public sealed class ChipDefaultStyleTests
 	[DataRow("Simple", "SimpleDefaultChipStyle")]
 	public async Task When_DesignSystemLoaded_ItsImplicitStyleWins(string designSystem, string defaultStyleKey)
 	{
-		ResourceDictionary theme = designSystem == "Material" ? new MaterialToolkitTheme() : new SimpleToolkitTheme();
+		ResourceDictionary theme = designSystem == "Material" ? MaterialThemeVersion.CreateToolkitTheme() : new SimpleToolkitTheme();
 		var implicitChip = new Chip { Content = "Chip" };
 		var explicitChip = new Chip { Content = "Chip", Style = (Style)theme[defaultStyleKey] };
 		var root = new Grid { HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };

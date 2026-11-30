@@ -7,6 +7,17 @@ jobs:
     pool:
       vmImage: ubuntu-latest
 
+    # The same Material head and tests, on the default v2 and on the opt-in Material v3 style set
+    # (MaterialExpressiveToolkitTheme, selected by UNO_THEMES_MATERIAL_VERSION=3).
+    strategy:
+      matrix:
+        Material:
+          MaterialVersion: ''
+          RunName: Desktop Runtime Tests
+        MaterialV3:
+          MaterialVersion: '3'
+          RunName: Desktop Runtime Tests (Material v3)
+
     variables:
       SAMPLE_CSPROJ: MaterialSampleApp
       SamplesAppArtifactName: desktop-material
@@ -36,11 +47,12 @@ jobs:
           SamplesAppArtifactPath: $(SamplesAppArtifactPath)
           SAMPLES_APP_DLL: $(SAMPLE_CSPROJ).dll
           UNO_RUNTIME_TESTS_RUN_TESTS: '{}'
+          UNO_THEMES_MATERIAL_VERSION: $(MaterialVersion)
 
       - task: PublishTestResults@2
         condition: always()
         inputs:
-          testRunTitle: 'Desktop Runtime Tests'
+          testRunTitle: '$(RunName)'
           testResultsFormat: 'NUnit'
           testResultsFiles: '$(Build.SourcesDirectory)/build/desktop-runtime-tests-results.xml'
           failTaskOnFailedTests: true

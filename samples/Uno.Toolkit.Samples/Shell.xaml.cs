@@ -40,11 +40,39 @@ namespace Uno.Toolkit.Samples
 
 		public MUXC.NavigationView NavigationView => NavigationViewControl;
 
+		/// <summary>
+		/// Gets or sets the switch between two variants of the head's theme, or <c>null</c> when the head
+		/// has a single variant. Per-head (and per-ALC when hosted), like <see cref="App.Instance"/>.
+		/// </summary>
+		public static SampleThemeVariantSwitch? VariantSwitch { get; set; }
+
 		private void OnLoaded(object sender, RoutedEventArgs e)
 		{
 #if DEBUG && false
 			ActivateDebugPanel();
 #endif
+			SetThemeVariantToggleInitialState();
+		}
+
+		private void SetThemeVariantToggleInitialState()
+		{
+			if (VariantSwitch is not { } variantSwitch)
+			{
+				return;
+			}
+
+			ThemeVariantLabel.Text = variantSwitch.Label;
+			AutomationProperties.SetName(ThemeVariantToggle, variantSwitch.Label);
+			ThemeVariantToggle.IsOn = variantSwitch.IsOn();
+			ThemeVariantPanel.Visibility = Visibility.Visible;
+		}
+
+		private void ThemeVariantToggle_Toggled(object sender, RoutedEventArgs e)
+		{
+			if (VariantSwitch is { } variantSwitch && variantSwitch.IsOn() != ThemeVariantToggle.IsOn)
+			{
+				variantSwitch.Apply(ThemeVariantToggle.IsOn);
+			}
 		}
 
 		internal void ActivateDebugPanel()

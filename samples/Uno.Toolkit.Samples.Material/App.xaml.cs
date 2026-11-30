@@ -1,3 +1,4 @@
+using Uno.Toolkit.RuntimeTests.Helpers;
 using Uno.Toolkit.Samples.RuntimeTesting;
 
 namespace Uno.Toolkit.Samples;
@@ -15,6 +16,18 @@ public partial class App : Application
 		_instance = this;
 		SamplePageLayout.ActiveDesign = Design.Material;
 		this.InitializeComponent();
+
+		MaterialThemeVersion.Apply(Resources);
+		Shell.VariantSwitch = new(
+			"Material v3",
+			() => MaterialThemeVersion.IsExpressive,
+			isExpressive =>
+			{
+				MaterialThemeVersion.IsExpressive = isExpressive;
+				MaterialThemeVersion.Apply(Resources);
+				// Deferred: the toggle raising this is part of the shell being replaced.
+				MainWindow?.DispatcherQueue.TryEnqueue(RebuildShell);
+			});
 	}
 
 	public Window? MainWindow { get; private set; }
@@ -46,6 +59,26 @@ public partial class App : Application
 			// Finish launch synchronously so a hosted app cannot resume after it is unloaded.
 			splash.Content = _shell = BuildShell();
 			loadable.IsExecuting = false;
+		}
+	}
+
+	/// <summary>
+	/// Rebuilds the shell so every element re-resolves its implicit style against the current theme,
+	/// keeping the open sample. The light/dark choice lives on the splash screen root and is kept as is.
+	/// </summary>
+	private void RebuildShell()
+	{
+		if (MainWindow?.Content is not ExtendedSplashScreen splash)
+		{
+			return;
+		}
+
+		var openSample = _shell?.NavigationView.Content?.GetType();
+		splash.Content = _shell = BuildShell();
+
+		if (GetSamples().FirstOrDefault(sample => sample.ViewType == openSample) is { } sample)
+		{
+			ShellNavigateTo(sample, trySynchronizeCurrentItem: true);
 		}
 	}
 

@@ -82,8 +82,12 @@ public sealed class ThemeCompatibilityTests
 	[DataRow(Density.Comfy)]
 	public async Task When_MaterialDefaultSpacingSet_InheritsMaterialThemeTokens(Density density)
 	{
-		var theme = new MaterialToolkitTheme { DefaultSpacing = 6, DefaultDensity = density };
-		var referenceTheme = new MaterialTheme { DefaultSpacing = 6, DefaultDensity = density };
+		var theme = MaterialThemeVersion.CreateToolkitTheme();
+		theme.DefaultSpacing = 6;
+		theme.DefaultDensity = density;
+		var referenceTheme = MaterialThemeVersion.CreateMaterialTheme();
+		referenceTheme.DefaultSpacing = 6;
+		referenceTheme.DefaultDensity = density;
 		var root = CreateRoot(theme, ElementTheme.Light);
 		var referenceRoot = CreateRoot(referenceTheme, ElementTheme.Light);
 		const string probeXaml = """

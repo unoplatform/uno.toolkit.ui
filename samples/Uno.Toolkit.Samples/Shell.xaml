@@ -36,6 +36,18 @@
 								  Click="ToggleButton_Click"
 								  HorizontalAlignment="Left"
 								  Margin="16,0,0,8" />
+
+					<!-- Shown only when the head registers a Shell.VariantSwitch (e.g. Material v2 / v3). -->
+					<StackPanel x:Name="ThemeVariantPanel"
+								Orientation="Horizontal"
+								Spacing="8"
+								Margin="16,0,0,8"
+								Visibility="Collapsed">
+						<TextBlock x:Name="ThemeVariantLabel"
+								   VerticalAlignment="Center" />
+						<ToggleSwitch x:Name="ThemeVariantToggle"
+									  Toggled="ThemeVariantToggle_Toggled" />
+					</StackPanel>
 				</StackPanel>
 			</muxc:NavigationView.PaneHeader>
 		</muxc:NavigationView>

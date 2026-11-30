@@ -4,6 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Uno.Toolkit.RuntimeTests.Helpers;
 using Uno.Toolkit.UI.Material;
 using Uno.Toolkit.UI.Simple;
 using Uno.UI.RuntimeTests;
@@ -34,7 +35,7 @@ public class MarkupThemeKeyTests
 	{
 		ResourceDictionary theme = themeName switch
 		{
-			"Material" => new MaterialToolkitTheme(),
+			"Material" => MaterialThemeVersion.CreateToolkitTheme(),
 			"Simple" => new SimpleToolkitTheme(),
 			_ => throw new ArgumentOutOfRangeException(nameof(themeName), themeName, null),
 		};
