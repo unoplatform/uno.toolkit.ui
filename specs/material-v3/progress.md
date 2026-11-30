@@ -1,0 +1,60 @@
+# Material v3 (Toolkit) — progress
+
+The plan lives in Uno.Themes: `specs/15-material-v3/plan.md` (branch `dev/doti/temp-material-v3` of
+unoplatform/Uno.Themes until it merges). This file tracks the Toolkit half of each phase.
+
+Branch: `dev/doti/temp-material-v3` (temporary; it carries working notes like this file).
+
+## Dependency on Uno.Themes
+
+`MaterialExpressiveToolkitTheme` derives from Uno.Material's `MaterialExpressiveTheme`, which no
+published Uno.Themes package contains yet. Until a Uno.Themes dev build with it exists and
+`UnoThemesVersion` is bumped (`src/Directory.Packages.props`, `samples/Directory.Packages.props`),
+**this branch does not compile against the pinned 9.1.0-dev.8**, so CI on it fails at build.
+
+Local recipe used for validation:
+
+```pwsh
+# In an Uno.Themes checkout of dev/doti/temp-material-v3
+dotnet pack Uno.Themes-packages.slnf -c Release -p:TargetFrameworkOverride=desktop -p:PackageVersion=9.1.0-local.mv3.1 -o <feed>
+# (pack the two *.Markup projects and Uno.Cupertino one at a time if the solution pack races)
+
+# In this repo
+dotnet build samples/Uno.Toolkit.Samples.Material/MaterialSampleApp.csproj -c Debug -f net10.0-desktop `
+  -p:TargetFrameworkOverride=desktop -p:UnoThemesVersion=9.1.0-local.mv3.1 -p:RestoreAdditionalProjectSources=<feed>
+```
+
+## Phase 0 — v3 scaffolding
+
+- [x] `Styles/Controls/v3/`: copies of v2
+- [x] `xamlmerge-material.props`: `mergedpages.v3.xaml`
+- [x] `Themes/MaterialExpressiveToolkitStyles.xaml`: Material v3 → Toolkit base → Toolkit Material v3, like `MaterialToolkitStyles.xaml` for v2
+- [x] `MaterialExpressiveToolkitTheme : MaterialExpressiveTheme`, so it inherits the v3 semantic aliases and stays a `MaterialTheme`
+- [x] `MaterialThemeVersion` (`src/Uno.Toolkit.RuntimeTests/Helpers/`): reads `UNO_THEMES_MATERIAL_VERSION` (`3` = v3), the variable Uno.Themes uses; creates the toolkit / Material theme of the selected version and swaps the app's toolkit theme
+- [x] Material sample head: applies the selected version at startup; a "Material v3" toggle in the shell pane (`Shell.VariantSwitch`, hidden in the other heads) swaps the theme and rebuilds the shell inside the splash screen, keeping the open sample and the light/dark choice
+- [x] Runtime tests: the three tests that scoped their own Material theme use `MaterialThemeVersion`; new `MaterialExpressiveToolkitThemeTests` (version wiring, and a guard that the app theme matches the selected version)
+- [x] CI: `RuntimeTests_Desktop` is a `Material` / `MaterialV3` matrix (`UNO_THEMES_MATERIAL_VERSION`)
+- [x] Docs: preview section in `doc/material-getting-started.md`; `AGENTS.md` testing note
+- [ ] C# Markup (`Uno.Toolkit.WinUI.Material.Markup`): no v3 entry point yet (follow-up)
+
+## Validation
+
+Windows 11, desktop head, Uno.Themes packed locally from `dev/doti/temp-material-v3` (`9.1.0-local.mv3.1`).
+
+- **Compile:**
+  - `src/Uno.Toolkit.sln`, Release, `TargetFrameworkOverride=desktop`: succeeded.
+  - No warning comes from a new or changed line. The sample-head warnings are pre-existing nullable warnings, re-numbered by the inserted lines.
+- **Runtime** (`MaterialSampleApp`, Debug, filter `!_HotReload`):
+
+  | Run | Cases | Passed | Failed |
+  |---|---|---|---|
+  | Baseline: `main` + local Themes package | 1241 | 1181 | 3 |
+  | Branch, v2 | 1244 | 1184 | 3 |
+  | Branch, v3 | 1244 | 1184 | 3 |
+
+  - The rest of each run is ignored tests.
+  - The same 3 fail everywhere: `SplashScreen_IsCollectible_AfterUnloaded`, `Reset_TearsDown_DefaultProvider` and `DefaultProvider_IsCollectible_WhileXamlRootAlive`. They are collectibility checks and `Border loaded` timeouts, unrelated to themes.
+  - The new tests and the three changed ones pass on both legs; the app-theme guard passing on v3 shows the leg really runs v3.
+- **Runtime (toggle):** with a temporary hook, the head started on v2 and on v3, then flipped the toggle twice. Each step logged the expected theme type, a rebuilt shell, the open sample kept and the toggle state; the pane shows "Material v3" next to the switch.
+- **Not run:** WASM, WinAppSDK, Android, iOS; CI (blocked on the Uno.Themes package, above).
+- XAML formatting: this repo's XAML is not XamlStyler-clean (an untouched `Shell.xaml` and `MaterialToolkitStyles.xaml` fail `--passive` too) and no CI gate checks it; the edits follow the surrounding style.
