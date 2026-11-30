@@ -80,3 +80,7 @@ Validation:
 - [x] Elevated `Chip` → `SurfaceContainerLow` (`md.comp.{assist,suggestion}-chip.elevated.container.color`).
 - Uno.Themes v3 now puts `Surface` and the page at one tone (98 / 6). Toolkit surfaces that stay on `Surface` (NavigationBar, outlined cards) are where Material 3 puts them.
 - Runtime validation pending, with the spike controls.
+
+## Handoff — how to verify (for the next agent)
+
+All toolkit v3 changes on `dev/doti/temp-material-v3` (Card, CardContentControl, Chip, NavigationBar, TabBar, `MaterialExpressiveToolkitControlsTests`) are **compile-checked only** against Uno.Themes `9.1.0-local.mv3.2`. Uno.Themes has moved on since (see its `specs/15-material-v3/progress.md`, "Handoff"): repack it (e.g. `9.1.0-local.mv3.3`, add `-p:PackageIcon=uno.png` if the logo download fails), build `samples/Uno.Toolkit.Samples.Material` with `-p:UnoThemesVersion=<that version> -p:RestoreAdditionalProjectSources=<feed>`, then run the head's runtime tests headless on v2 and with `UNO_THEMES_MATERIAL_VERSION=3`. Baseline: 1241 cases, 3 known unrelated failures. The engine spawns child processes; wait for the result XML rather than the first process exit, and `git checkout -- src/Uno.Toolkit.RuntimeTests/Tests/TestPages` if a run is interrupted.
