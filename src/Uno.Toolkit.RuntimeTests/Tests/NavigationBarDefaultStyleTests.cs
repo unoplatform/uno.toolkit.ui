@@ -241,6 +241,31 @@ public sealed class NavigationBarDefaultStyleTests
 	}
 
 	[TestMethod]
+	public async Task When_PrimaryCommandHasIconAndLabel_InnerCommandBarKeepsLabelsCollapsed()
+	{
+		var navBar = new NavigationBar { Content = Title };
+		navBar.PrimaryCommands.Add(new AppBarButton { Icon = new SymbolIcon(Symbol.Add), Label = "Add" });
+
+		await Load(navBar);
+
+		var commandBar = navBar.GetDescendants().OfType<CommandBar>().FirstOrDefault();
+		Assert.IsNotNull(commandBar, "The inner CommandBar was not found.");
+		Assert.AreEqual(CommandBarDefaultLabelPosition.Collapsed, commandBar.DefaultLabelPosition);
+	}
+
+	[TestMethod]
+	public async Task When_DefaultLabelPositionIsSet_InnerCommandBarFollows()
+	{
+		var navBar = new NavigationBar { Content = Title, DefaultLabelPosition = NavigationBarDefaultLabelPosition.Right };
+
+		await Load(navBar);
+
+		var commandBar = navBar.GetDescendants().OfType<CommandBar>().FirstOrDefault();
+		Assert.IsNotNull(commandBar, "The inner CommandBar was not found.");
+		Assert.AreEqual(CommandBarDefaultLabelPosition.Right, commandBar.DefaultLabelPosition);
+	}
+
+	[TestMethod]
 	public async Task When_PrimaryCommandHasOnlyALabel_TheLabelIsNotShown()
 	{
 		// Documents the icon-only convention of the primary commands: a command needs an Icon to be visible.
@@ -275,6 +300,7 @@ public sealed class NavigationBarDefaultStyleTests
 		// before the Fluent style. The second is new: Material v1 sets the title and glyph fonts on its own template parts and
 		// its command bar sets its own alignment, and Material v2 defines its own implicit style, so none of them reach a
 		// design-system bar. A property outside both groups would, so it has to go in the template instead.
+		// DefaultLabelPosition is the exception: it does reach design-system bars, but their command templates have no label states.
 		var setBeforeFluent = new[]
 		{
 			Control.BackgroundProperty, Control.ForegroundProperty, FrameworkElement.HorizontalAlignmentProperty, FrameworkElement.VerticalAlignmentProperty,
@@ -284,6 +310,7 @@ public sealed class NavigationBarDefaultStyleTests
 		var addedByFluent = new[]
 		{
 			Control.HorizontalContentAlignmentProperty, Control.VerticalContentAlignmentProperty, Control.FontFamilyProperty, Control.FontSizeProperty,
+			NavigationBar.DefaultLabelPositionProperty,
 		};
 		var resources = new ToolkitResources();
 		Assert.IsTrue(resources.TryGetValue(typeof(NavigationBar), out var value) && value is Style, "ToolkitResources must define an implicit NavigationBar style.");

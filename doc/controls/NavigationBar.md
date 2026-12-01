@@ -84,7 +84,9 @@ To use a design system's look, set the style it provides. `NavigationBarStyle` i
 | Property                     | Comments                                                                                                                            |
 |------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|
 | `Background`                 |                                                                                                                                     |
+| `ClosedDisplayMode`          | Forwarded to the inner `CommandBar`.                                                                                                |
 | `Content`                    | Please refer to the `Content` section.                                                                                              |
+| `DefaultLabelPosition`       | Forwarded to the inner `CommandBar`. The default (Fluent) style sets it to `Collapsed`, since primary commands are icon buttons.    |
 | `Foreground`                 |                                                                                                                                     |
 | `Height`                     |                                                                                                                                     |
 | `HorizontalAlignment`        |                                                                                                                                     |
@@ -94,6 +96,7 @@ To use a design system's look, set the style it provides. `NavigationBarStyle` i
 | `MainCommandMode`            | Please refer to the `MainCommandMode` section.                                                                                      |
 | `MainCommandStyle`           |                                                                                                                                     |
 | `Opacity`                    |                                                                                                                                     |
+| `OverflowButtonVisibility`   | Forwarded to the inner `CommandBar`. The built-in styles set it to `Collapsed`.                                                     |
 | `Padding`                    |                                                                                                                                     |
 | `PrimaryCommands`            |                                                                                                                                     |
 | `SecondaryCommands`          |                                                                                                                                     |
