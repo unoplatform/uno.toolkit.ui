@@ -167,11 +167,6 @@
 		<Setter Property="HorizontalContentAlignment" Value="Left" />
 		<Setter Property="VerticalContentAlignment" Value="Top" />
 		<Setter Property="ClosedDisplayMode" Value="Compact" />
-		<!--
-			Primary commands are icon buttons in a 48 high bar. With labels shown, the buttons stay 64 high and are clipped.
-			This is a setter, not a binding, because NavigationBar.DefaultLabelPosition does not reach the CommandBar.
-		-->
-		<Setter Property="DefaultLabelPosition" Value="Collapsed" />
 		<Setter Property="ExitDisplayModeOnAccessKeyInvoked" Value="False" />
 		<Setter Property="CornerRadius" Value="{ThemeResource ControlCornerRadius}" />
 
@@ -1543,6 +1538,8 @@
 		<!-- The font is set here, not in the template, so that FontFamily and FontSize set on a NavigationBar still apply. -->
 		<Setter Property="FontFamily" Value="{ThemeResource NavigationBarFontFamily}" />
 		<Setter Property="FontSize" Value="{ThemeResource NavigationBarFontSize}" />
+		<!-- Primary commands are icon buttons in a 48 high bar. With labels shown, the buttons stay 64 high and are clipped. -->
+		<Setter Property="DefaultLabelPosition" Value="Collapsed" />
 		<Setter Property="OverflowButtonVisibility" Value="Collapsed" />
 		<Setter Property="IsDynamicOverflowEnabled" Value="False" />
 		<Setter Property="MainCommandStyle" Value="{StaticResource DefaultMainCommandStyle}" />

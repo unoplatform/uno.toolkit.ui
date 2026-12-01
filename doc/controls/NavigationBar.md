@@ -86,7 +86,7 @@ To use a design system's look, set the style it provides. `NavigationBarStyle` i
 | `Background`                 |                                                                                                                                     |
 | `ClosedDisplayMode`          | Forwarded to the inner `CommandBar`.                                                                                                |
 | `Content`                    | Please refer to the `Content` section.                                                                                              |
-| `DefaultLabelPosition`       | Forwarded to the inner `CommandBar`.                                                                                                |
+| `DefaultLabelPosition`       | Forwarded to the inner `CommandBar`. The default (Fluent) style sets it to `Collapsed`, since primary commands are icon buttons.    |
 | `Foreground`                 |                                                                                                                                     |
 | `Height`                     |                                                                                                                                     |
 | `HorizontalAlignment`        |                                                                                                                                     |
