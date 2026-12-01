@@ -137,18 +137,27 @@ namespace Uno.Toolkit.UI
 
 			public object Convert(object value, Type targetType, object parameter, string language) => value switch
 			{
-				NavigationBarClosedDisplayMode.Compact => AppBarClosedDisplayMode.Compact,
-				NavigationBarClosedDisplayMode.Minimal => AppBarClosedDisplayMode.Minimal,
-				NavigationBarClosedDisplayMode.Hidden => AppBarClosedDisplayMode.Hidden,
-
-				NavigationBarDefaultLabelPosition.Bottom => CommandBarDefaultLabelPosition.Bottom,
-				NavigationBarDefaultLabelPosition.Right => CommandBarDefaultLabelPosition.Right,
-				NavigationBarDefaultLabelPosition.Collapsed => CommandBarDefaultLabelPosition.Collapsed,
-
-				NavigationBarOverflowButtonVisibility.Auto => CommandBarOverflowButtonVisibility.Auto,
-				NavigationBarOverflowButtonVisibility.Visible => CommandBarOverflowButtonVisibility.Visible,
-				NavigationBarOverflowButtonVisibility.Collapsed => CommandBarOverflowButtonVisibility.Collapsed,
-
+				NavigationBarClosedDisplayMode mode => mode switch
+				{
+					NavigationBarClosedDisplayMode.Compact => AppBarClosedDisplayMode.Compact,
+					NavigationBarClosedDisplayMode.Minimal => AppBarClosedDisplayMode.Minimal,
+					NavigationBarClosedDisplayMode.Hidden => AppBarClosedDisplayMode.Hidden,
+					_ => DependencyProperty.UnsetValue,
+				},
+				NavigationBarDefaultLabelPosition position => position switch
+				{
+					NavigationBarDefaultLabelPosition.Bottom => CommandBarDefaultLabelPosition.Bottom,
+					NavigationBarDefaultLabelPosition.Right => CommandBarDefaultLabelPosition.Right,
+					NavigationBarDefaultLabelPosition.Collapsed => CommandBarDefaultLabelPosition.Collapsed,
+					_ => DependencyProperty.UnsetValue,
+				},
+				NavigationBarOverflowButtonVisibility visibility => visibility switch
+				{
+					NavigationBarOverflowButtonVisibility.Auto => CommandBarOverflowButtonVisibility.Auto,
+					NavigationBarOverflowButtonVisibility.Visible => CommandBarOverflowButtonVisibility.Visible,
+					NavigationBarOverflowButtonVisibility.Collapsed => CommandBarOverflowButtonVisibility.Collapsed,
+					_ => DependencyProperty.UnsetValue,
+				},
 				_ => DependencyProperty.UnsetValue,
 			};
 
