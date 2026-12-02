@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+	<!--
+		Razor components shown by the BlazorWebView sample page. The sample heads use the Razor SDK and package these
+		components' static web assets with the app (see Uno.Toolkit.WinUI.BlazorWebView's build/Package.targets).
+	-->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<SupportedPlatform Include="browser" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+	</ItemGroup>
+
+	<!-- The host page is linked into each sample head as wwwroot/index.html; it is not a static web asset of this library. -->
+	<ItemGroup>
+		<Content Remove="HostPage\**" />
+		<None Include="HostPage\**" />
+	</ItemGroup>
+</Project>

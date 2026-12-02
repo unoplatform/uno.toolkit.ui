@@ -1,0 +1,18 @@
+<Project>
+	<!--
+		BlazorWebView sample support, imported by the Material, Cupertino and Simple heads (which also add
+		<Sdk Name="Microsoft.NET.Sdk.Razor" /> and the WebView Uno feature).
+	-->
+	<ItemGroup>
+		<ProjectReference Include="$(MSBuildThisFileDirectory)..\src\library\Uno.Toolkit.WinUI.BlazorWebView\Uno.Toolkit.WinUI.BlazorWebView.csproj" />
+		<ProjectReference Include="$(MSBuildThisFileDirectory)Uno.Toolkit.Samples.Blazor\Uno.Toolkit.Samples.Blazor.csproj" />
+	</ItemGroup>
+
+	<!-- The host page of the sample, at the default BlazorWebView.HostPage. Not on WebAssembly, where the app is itself a website. -->
+	<ItemGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) != 'browserwasm'">
+		<Content Include="$(MSBuildThisFileDirectory)Uno.Toolkit.Samples.Blazor\HostPage\index.html" Link="wwwroot\index.html" />
+	</ItemGroup>
+
+	<!-- Comes with the Uno.Toolkit.WinUI.BlazorWebView package (buildTransitive); imported explicitly for the project reference. -->
+	<Import Project="$(MSBuildThisFileDirectory)..\src\library\Uno.Toolkit.WinUI.BlazorWebView\build\Package.targets" />
+</Project>

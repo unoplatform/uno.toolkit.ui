@@ -1,0 +1,48 @@
+:root {
+	color-scheme: light dark;
+	--accent: #5c2d91;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--accent: #b388ff;
+	}
+}
+
+body {
+	margin: 0;
+	padding: 16px;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.links {
+	display: flex;
+	gap: 16px;
+	margin-bottom: 16px;
+}
+
+.links a {
+	color: var(--accent);
+}
+
+.links a.active {
+	font-weight: 600;
+}
+
+.btn {
+	background: var(--accent);
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 8px 14px;
+	font-size: 1rem;
+}
+
+.hint {
+	opacity: 0.75;
+}
+
+th {
+	text-align: left;
+	padding-right: 16px;
+}
