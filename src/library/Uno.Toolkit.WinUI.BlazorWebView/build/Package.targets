@@ -1,0 +1,214 @@
+<Project>
+  <!--
+    MSBuild integration for Uno.Toolkit.WinUI.BlazorWebView, imported by the app head (packed as buildTransitive).
+
+    The app head is expected to use the Razor SDK on top of Uno.Sdk, like a .NET MAUI Blazor app:
+
+      <Project Sdk="Uno.Sdk">
+        <Sdk Name="Microsoft.NET.Sdk.Razor" />
+
+    The Razor SDK compiles .razor files and runs the static web assets pipeline, which gathers the host page
+    and files under wwwroot, the static web assets of referenced Razor class libraries (_content/{Library}/...),
+    the scoped CSS bundle ({App}.styles.css) and _framework/blazor.webview.js. These targets package the
+    result with the app for each platform (Android assets, iOS bundle resources, desktop output folder),
+    which is what .NET MAUI's ConvertStaticWebAssetsToMauiAssets does.
+  -->
+
+  <PropertyGroup>
+    <!-- Folder, relative to the app package, that static web assets are packaged into. Matches BlazorWebView.HostPage. -->
+    <UnoBlazorWebViewContentRoot Condition="'$(UnoBlazorWebViewContentRoot)' == ''">wwwroot</UnoBlazorWebViewContentRoot>
+    <_UnoBlazorWebViewPlatform>$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)'))</_UnoBlazorWebViewPlatform>
+    <_UnoBlazorWebViewIsHybridPlatform Condition="'$(_UnoBlazorWebViewPlatform)' != 'browserwasm' and '$(TargetFramework)' != ''">true</_UnoBlazorWebViewIsHybridPlatform>
+    <!-- Content items must not be hidden before the static web assets pipeline has discovered wwwroot. -->
+    <_UnoBlazorWebViewDiscoverStaticWebAssetsTarget Condition="'$(StaticWebAssetsEnabled)' != 'false' and '$(_OuterIntermediateOutputPath)' == ''">ResolveProjectStaticWebAssets</_UnoBlazorWebViewDiscoverStaticWebAssetsTarget>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(_OuterIntermediateOutputPath)' != ''">
+    <!--
+      Android builds once per runtime identifier inside the outer build. Static web assets are computed (and
+      packaged) by the outer build only, as in .NET MAUI.
+    -->
+    <StaticWebAssetsEnabled>false</StaticWebAssetsEnabled>
+    <_UnoBlazorWebViewIsHybridPlatform>false</_UnoBlazorWebViewIsHybridPlatform>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(_UnoBlazorWebViewIsHybridPlatform)' == 'true'">
+    <!-- Assets are read from the app package, precompressed copies are of no use. -->
+    <CompressionEnabled Condition="'$(CompressionEnabled)' == ''">false</CompressionEnabled>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'">
+    <!-- Serve the app's own wwwroot at the root of the origin, like an ASP.NET Core / MAUI Blazor app. -->
+    <StaticWebAssetBasePath Condition="'$(StaticWebAssetBasePath)' == ''">/</StaticWebAssetBasePath>
+    <StaticWebAssetProjectMode Condition="'$(StaticWebAssetProjectMode)' == ''">Root</StaticWebAssetProjectMode>
+  </PropertyGroup>
+
+  <!--
+    Razor components: Uno moves Content items into platform assets before the Razor SDK collects .razor files,
+    so declare them explicitly, as .NET MAUI does.
+  -->
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'">
+    <AvailableItemName Include="RazorComponent" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Content Remove="**\*.razor" />
+    <RazorComponent Include="**\*.razor" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+  </ItemGroup>
+
+  <!--
+    On WebAssembly the app is itself a website: keep the Blazor Hybrid host page out of it.
+    BlazorWebView loads its FallbackSource there instead.
+  -->
+  <ItemGroup Condition="'$(_UnoBlazorWebViewPlatform)' == 'browserwasm'">
+    <Content Remove="$(UnoBlazorWebViewContentRoot)\**" />
+  </ItemGroup>
+
+  <Target Name="_UnoBlazorWebViewComputeAssets"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(_UnoBlazorWebViewIsHybridPlatform)' == 'true'"
+          DependsOnTargets="ResolveProjectReferences;StaticWebAssetsPrepareForRun;StaticWebAssetsPrepareForPublish;LoadStaticWebAssetsPublishManifest">
+
+    <ComputeStaticWebAssetsTargetPaths Assets="@(StaticWebAsset)" PathPrefix="$(UnoBlazorWebViewContentRoot)">
+      <Output TaskParameter="AssetsWithTargetPath" ItemName="_UnoBlazorWebViewAssetCandidate" />
+    </ComputeStaticWebAssetsTargetPaths>
+
+    <ItemGroup>
+      <!-- Skip precompressed alternatives (.gz/.br) of assets coming from referenced libraries. -->
+      <UnoBlazorWebViewAsset Include="@(_UnoBlazorWebViewAssetCandidate)"
+                             Condition="'%(_UnoBlazorWebViewAssetCandidate.AssetRole)' != 'Alternative'" />
+      <_UnoBlazorWebViewAssetCandidate Remove="@(_UnoBlazorWebViewAssetCandidate)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- Android: package as APK assets (file:///android_asset/wwwroot/...). -->
+  <Target Name="_UnoBlazorWebViewAddAndroidAssets"
+          Condition="'$(_UnoBlazorWebViewPlatform)' == 'android'"
+          BeforeTargets="_ComputeAndroidAssetsPaths"
+          DependsOnTargets="_UnoBlazorWebViewComputeAssets">
+    <ItemGroup>
+      <AndroidAsset Include="@(UnoBlazorWebViewAsset)" Link="$(MonoAndroidAssetsPrefix)\%(UnoBlazorWebViewAsset.TargetPath)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- iOS / Mac Catalyst: package as bundle resources. -->
+  <Target Name="_UnoBlazorWebViewAddBundleResources"
+          Condition="'$(_UnoBlazorWebViewPlatform)' == 'ios' or '$(_UnoBlazorWebViewPlatform)' == 'maccatalyst'"
+          BeforeTargets="_CollectBundleResources;_CollectHotRestartBundleResources"
+          DependsOnTargets="_UnoBlazorWebViewComputeAssets">
+    <ItemGroup>
+      <BundleResource Include="@(UnoBlazorWebViewAsset)" LogicalName="%(UnoBlazorWebViewAsset.TargetPath)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Desktop: copy next to the app. Publishing is handled by the static web assets pipeline itself, which writes
+    the same wwwroot folder to the publish directory.
+  -->
+  <Target Name="_UnoBlazorWebViewCopyToOutput"
+          Condition="'$(_UnoBlazorWebViewPlatform)' != 'android' and '$(_UnoBlazorWebViewPlatform)' != 'ios' and '$(_UnoBlazorWebViewPlatform)' != 'maccatalyst' and '$(_UnoBlazorWebViewIsHybridPlatform)' == 'true'"
+          AfterTargets="CopyFilesToOutputDirectory"
+          DependsOnTargets="_UnoBlazorWebViewComputeAssets">
+    <Copy SourceFiles="@(UnoBlazorWebViewAsset)"
+          DestinationFiles="@(UnoBlazorWebViewAsset->'$(OutDir)%(TargetPath)')"
+          SkipUnchangedFiles="true"
+          Retries="$(CopyRetryCount)"
+          RetryDelayMilliseconds="$(CopyRetryDelayMilliseconds)">
+      <Output TaskParameter="CopiedFiles" ItemName="FileWrites" />
+    </Copy>
+  </Target>
+
+  <!--
+    The development manifest points at source folders and is not used by BlazorWebView. (WebAssembly keeps it:
+    the dev server serves the app from it.)
+  -->
+  <Target Name="_UnoBlazorWebViewRemoveDevelopmentManifest"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(_UnoBlazorWebViewIsHybridPlatform)' == 'true'"
+          BeforeTargets="GetCopyToOutputDirectoryItems">
+    <ItemGroup>
+      <ContentWithTargetPath Remove="$(StaticWebAssetDevelopmentManifestPath)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Referenced Razor class libraries copy their own {Library}.staticwebassets.runtime.json / .endpoints.json
+    next to the app. The WebAssembly dev server (WasmAppHost - -use-staticwebassets) can then load the library's
+    manifest instead of the app's and answer 404 for the app's _framework files. Only the app's manifests are
+    meaningful in the output folder.
+  -->
+  <Target Name="_UnoBlazorWebViewRemoveReferencedStaticWebAssetsManifests"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          AfterTargets="GetCopyToOutputDirectoryItems">
+    <ItemGroup>
+      <_UnoBlazorWebViewForeignManifest Include="@(_SourceItemsToCopyToOutputDirectory);@(_SourceItemsToCopyToOutputDirectoryAlways);@(AllItemsFullPathWithTargetPath)"
+                                        Condition="($([System.String]::Copy('%(TargetPath)').EndsWith('.staticwebassets.runtime.json')) or $([System.String]::Copy('%(TargetPath)').EndsWith('.staticwebassets.endpoints.json'))) and !$([System.String]::Copy('%(TargetPath)').StartsWith('$(TargetName).staticwebassets.'))" />
+      <_SourceItemsToCopyToOutputDirectory Remove="@(_UnoBlazorWebViewForeignManifest)" />
+      <_SourceItemsToCopyToOutputDirectoryAlways Remove="@(_UnoBlazorWebViewForeignManifest)" />
+      <AllItemsFullPathWithTargetPath Remove="@(_UnoBlazorWebViewForeignManifest)" />
+      <_UnoBlazorWebViewForeignManifest Remove="@(_UnoBlazorWebViewForeignManifest)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    The platform SDKs pick up Content items on their own (iOS turns them into bundle resources, Android warns
+    about them). Static web assets are packaged above, so hide the Razor-managed Content items from them while
+    they run, as .NET MAUI does.
+  -->
+  <Target Name="_UnoBlazorWebViewHideContentFromiOS"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          BeforeTargets="_CollectBundleResources;_CollectHotRestartBundleResources"
+          DependsOnTargets="$(_UnoBlazorWebViewDiscoverStaticWebAssetsTarget)">
+    <ItemGroup>
+      <_UnoBlazorWebViewNonContentRoot Include="@(Content)" Exclude="$(UnoBlazorWebViewContentRoot)/**/*" />
+      <_UnoBlazorWebViewHiddenContent Include="@(Content)" Exclude="@(_UnoBlazorWebViewNonContentRoot)" />
+      <_UnoBlazorWebViewHiddenContent Include="@(Content)" Condition="$([System.String]::Copy('%(Identity)').EndsWith('.razor.css'))" />
+      <Content Remove="@(_UnoBlazorWebViewHiddenContent)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_UnoBlazorWebViewRestoreiOSContent"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          AfterTargets="_CollectBundleResources;_CollectHotRestartBundleResources">
+    <ItemGroup>
+      <Content Include="@(_UnoBlazorWebViewHiddenContent)" />
+      <_UnoBlazorWebViewHiddenContent Remove="@(_UnoBlazorWebViewHiddenContent)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Uno retargets Content items as Uno assets (and removes them from Content), which would take the host page
+    and other wwwroot files away from the static web assets pipeline. Keep them out of Uno's way.
+  -->
+  <Target Name="_UnoBlazorWebViewHideContentFromUnoAssets"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          BeforeTargets="_UnoAddLibraryAssets">
+    <ItemGroup>
+      <_UnoBlazorWebViewUnoHiddenContent Include="@(Content)" Condition="$([System.String]::Copy('%(Identity)').Replace('\', '/').StartsWith('$(UnoBlazorWebViewContentRoot)/'))" />
+      <Content Remove="@(_UnoBlazorWebViewUnoHiddenContent)" />
+      <ContentWithTargetPath Remove="@(_UnoBlazorWebViewUnoHiddenContent)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_UnoBlazorWebViewRestoreContentAfterUnoAssets"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          AfterTargets="_UnoAddLibraryAssets">
+    <ItemGroup>
+      <Content Include="@(_UnoBlazorWebViewUnoHiddenContent)" />
+      <_UnoBlazorWebViewUnoHiddenContent Remove="@(_UnoBlazorWebViewUnoHiddenContent)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_UnoBlazorWebViewHideContentFromAndroid"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          BeforeTargets="_CheckForContent"
+          DependsOnTargets="$(_UnoBlazorWebViewDiscoverStaticWebAssetsTarget)">
+    <ItemGroup>
+      <_UnoBlazorWebViewAndroidHiddenContent Include="@(Content)" />
+      <Content Remove="@(Content)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_UnoBlazorWebViewRestoreAndroidContent"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          AfterTargets="_CheckForContent">
+    <ItemGroup>
+      <Content Include="@(_UnoBlazorWebViewAndroidHiddenContent)" />
+    </ItemGroup>
+  </Target>
+</Project>
