@@ -16,9 +16,9 @@ mkdir -p "$BUILD_ARTIFACT_ROOT"
 
 cd "$SamplesAppArtifactPath"
 
-# Install xvfb and fluxbox for headless X11
+# Install xvfb and fluxbox for headless X11, and WebKitGTK for WebView2 (BlazorWebView tests)
 sudo apt-get update -qq
-sudo apt-get install -y -qq xvfb fluxbox
+sudo apt-get install -y -qq xvfb fluxbox libwebkit2gtk-4.1-0
 
 xvfb-run --auto-servernum --server-args='-screen 0 1280x1024x24' bash -c "{ fluxbox & } ; dotnet $SAMPLES_APP_DLL --runtime-tests=\"$results_path\"" || true
 
