@@ -29,6 +29,8 @@
     items:
     - name: AutoLayout
       href: controls/AutoLayoutControl.md
+    - name: BlazorWebView
+      href: controls/BlazorWebView.md
     - name: Cards
       href: controls/CardAndCardContentControl.md
     - name: Chip and ChipGroup
