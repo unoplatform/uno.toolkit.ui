@@ -41,14 +41,17 @@ Reference implementation (Uno 6.7, outside Toolkit): https://github.com/samidip/
   - JS → .NET goes through `WebMessageReceived`. Messages carry a per-instance token, which stands in for the missing `Source`.
   - .NET → JS goes through ordered, batched `ExecuteScriptAsync`.
   - The `window.external` bridge is put in front of `_framework/blazor.webview.js` when that file is served. An epilogue calls `Blazor.start()` for MAUI-style `autostart="false"` host pages.
+  - The bridged script is served with `Cross-Origin-Resource-Policy: same-origin`: it carries the token, and classic scripts load across origins without CORS.
+- **Root components:** on every change of `RootComponents`, the manager matches its registered components to the collection, removing before adding. `Clear()` (a `Reset` without items) and a replacement for the same selector both work.
 - **Content servers (`IBlazorContentServer`):**
   - Android: `https://0.0.0.1/`, served by a `WebViewClient` that wraps Uno's own client and forwards its callbacks.
   - iOS and Skia desktop: a loopback `HttpListener` on `127.0.0.1` with a random port, `Host` header checking, and `GET`/`HEAD` only.
   - WebAssembly: no hybrid mode. Load `FallbackSource` (a published Blazor WebAssembly app). Refuse to load it when already inside a frame, to prevent self-nesting.
-- **Lifecycle:** dispose the Blazor app on `Unloaded`, start again on `Loaded`, with a generation counter guarding against races.
+- **Lifecycle:** dispose the Blazor app on `Unloaded`, start again on `Loaded`, with a generation counter guarding against races. Startup owns the content server until the manager is attached, so a failure disposes it; the manager disposes the server even when components fail to dispose.
 
 ### Build integration (`build/Package.targets`)
 
+- **App heads only:** the targets also flow (`buildTransitive`) into class libraries, so serving at the origin root (`StaticWebAssetBasePath=/`, `Root` mode) and the packaging targets only apply when `OutputType` is `Exe` or `WinExe`. Razor class libraries keep `_content/{PackageId}/`.
 - **Expected head setup:** the head adds `<Sdk Name="Microsoft.NET.Sdk.Razor" />` on top of `Uno.Sdk`, as in a MAUI Blazor app.
 - **Packaging:** static web assets go out as `AndroidAsset` on Android, `BundleResource` on iOS, and `$(OutDir)wwwroot` on desktop (publish is handled by the SDK).
 - **Interop fixes with Uno and the platform SDKs:**
@@ -74,8 +77,9 @@ Reference implementation (Uno 6.7, outside Toolkit): https://github.com/samidip/
   - [x] `BlazorWebViewSamplePage` in the shared samples
   - [x] `samples/Blazor.props`, imported by the Material, Cupertino and Simple heads, which also add the Razor SDK and the `WebView` feature
 - [x] Runtime tests:
-  - [x] `BlazorWebViewTests` (11): URL loading policy, bridge wrapping and token, dispatcher (inline, background ordering, faults), loopback server (responses, host-page fallback, 404, foreign `Host`, non-GET)
-  - [x] `BlazorWebViewHybridTests` (4): JS → .NET event and .NET → JS render round trip, `TryDispatchAsync` reaching scoped services, WebAssembly fallback contract, unload stops Blazor and the control is collectable
+  - [x] `BlazorWebViewTests` (12): URL loading policy, bridge wrapping, token and response headers, dispatcher (inline, background ordering, faults), loopback server (responses, host-page fallback, 404, foreign `Host`, non-GET)
+  - [x] `BlazorWebViewHybridTests` (7): JS → .NET event and .NET → JS render round trip, `TryDispatchAsync` reaching scoped services, clearing and replacing root components, the bridged script's `Cross-Origin-Resource-Policy`, WebAssembly fallback contract, unload stops Blazor and the control is collectable
+- [x] PR review fixes (#1722): root-component `Reset`/replace, `Cross-Origin-Resource-Policy` on the bridged script, ownership of the server and manager on startup and teardown failures, `Package.targets` scoped to app heads, Windows App SDK guards in the tests
 - [x] Linux CI: `linux-skia-runtime-tests.sh` installs `libwebkit2gtk-4.1-0` for the end-to-end tests
 - [x] Docs: `doc/controls/BlazorWebView.md`, `doc/toc.yml`
 
@@ -88,8 +92,8 @@ Reference implementation (Uno 6.7, outside Toolkit): https://github.com/samidip/
 
 ## Review
 
-- **Runtime tests on macOS desktop (Material head, headless filter `BlazorWebView`):** 15/15 pass.
-- **Full suite on the branch:** 1,215 passed, 105 skipped, 4 failed. **On `main` (same machine):** 1,200 passed, 105 skipped, 4 failed. The same 4 fail on both, so no regressions:
+- **Runtime tests on macOS desktop (Material head, headless filter `BlazorWebView`):** 19/19 pass (after the PR review fixes).
+- **Full suite on the branch (before the PR review fixes):** 1,215 passed, 105 skipped, 4 failed. **On `main` (same machine):** 1,200 passed, 105 skipped, 4 failed. The same 4 fail on both, so no regressions:
   - `SplashScreen_IsCollectible_AfterUnloaded`
   - `When_UseLayoutRoundingTrue_ThenArrangeSnapsToPixelGrid`
   - `Reset_TearsDown_DefaultProvider`
@@ -98,7 +102,8 @@ Reference implementation (Uno 6.7, outside Toolkit): https://github.com/samidip/
 - **Sample head builds:**
   - Material: desktop, WebAssembly, Android, iOS. The iOS build needed `-p:ValidateXcodeVersion=false`, a local Xcode mismatch.
   - Cupertino and Simple: desktop.
-  - Every hybrid build packages `wwwroot` (host page, `_framework/blazor.webview.js`, `_content/...`).
+  - Every hybrid build packages `wwwroot` (host page, `_framework/blazor.webview.js`, `_content/...`); rechecked on Android (APK assets) and iOS (app bundle) after `Package.targets` was scoped to app heads.
+  - A Razor class library evaluating `Package.targets` now keeps its own `StaticWebAssetBasePath` (it got `/` and `Root` before).
   - The WebAssembly output keeps only the app's own static-web-assets manifests.
 - **Docs:** `cspell` and `markdownlint` pass on the new doc and on this spec.
 
