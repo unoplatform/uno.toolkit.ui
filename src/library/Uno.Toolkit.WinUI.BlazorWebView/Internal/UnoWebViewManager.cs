@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -51,6 +50,10 @@ internal sealed partial class UnoWebViewManager : WebViewManager, IBlazorWebView
 	private readonly ILogger _logger;
 	private readonly string _messageToken;
 	private readonly ConcurrentQueue<string> _outgoing = new();
+	// The root components registered with the WebViewManager. Only accessed on the dispatcher.
+	private readonly List<RootComponent> _rootComponents = [];
+	// Updates of the root components, chained so they apply in order. Only accessed on the UI thread.
+	private Task _rootComponentsUpdate = Task.CompletedTask;
 	private int _flushScheduled;
 	private CoreWebView2? _coreWebView;
 	private volatile bool _disposed;
@@ -268,33 +271,60 @@ internal sealed partial class UnoWebViewManager : WebViewManager, IBlazorWebView
 	}
 
 	/// <inheritdoc />
-	public void OnRootComponentsChanged(NotifyCollectionChangedEventArgs e)
-		=> _ = ApplyRootComponentChangesAsync(e);
+	public void OnRootComponentsChanged(IReadOnlyList<RootComponent> rootComponents)
+		=> _ = UpdateRootComponentsAndLogAsync(rootComponents);
 
-	private async Task ApplyRootComponentChangesAsync(NotifyCollectionChangedEventArgs e)
+	private async Task UpdateRootComponentsAndLogAsync(IReadOnlyList<RootComponent> rootComponents)
 	{
 		try
 		{
-			await Dispatcher.InvokeAsync(async () =>
-			{
-				var newItems = e.NewItems?.Cast<RootComponent>().ToArray() ?? [];
-				var oldItems = e.OldItems?.Cast<RootComponent>().ToArray() ?? [];
-
-				foreach (var item in newItems.Except(oldItems))
-				{
-					await item.AddToWebViewManagerAsync(this);
-				}
-
-				foreach (var item in oldItems.Except(newItems))
-				{
-					await item.RemoveFromWebViewManagerAsync(this);
-				}
-			});
+			await UpdateRootComponentsAsync(rootComponents);
 		}
 		catch (Exception ex)
 		{
+			// Raised from a collection change: there is no caller to report the failure to.
 			_logger.LogError(ex, "Failed to update the root components of the BlazorWebView");
 		}
+	}
+
+	/// <summary>
+	/// Adds and removes root components so the rendered ones are <paramref name="rootComponents"/>. Must be called on
+	/// the UI thread; updates apply in the order they are requested.
+	/// </summary>
+	public Task UpdateRootComponentsAsync(IReadOnlyList<RootComponent> rootComponents)
+		=> _rootComponentsUpdate = UpdateRootComponentsAfterAsync(_rootComponentsUpdate, rootComponents);
+
+	private async Task UpdateRootComponentsAfterAsync(Task previous, IReadOnlyList<RootComponent> rootComponents)
+	{
+		// A failed update was reported to its own caller; it does not prevent later ones.
+		await previous.ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+
+		await Dispatcher.InvokeAsync(async () =>
+		{
+			if (_disposed)
+			{
+				return;
+			}
+
+			// Remove first: WebViewManager rejects a selector that is still registered, as when a component is
+			// replaced by another one for the same selector.
+			foreach (var item in _rootComponents.Except(rootComponents).ToArray())
+			{
+				_rootComponents.Remove(item);
+				await item.RemoveFromWebViewManagerAsync(this);
+			}
+
+			foreach (var item in rootComponents.Except(_rootComponents).ToArray())
+			{
+				if (_logger.IsEnabled(LogLevel.Debug))
+				{
+					_logger.LogDebug("Adding root component {Type} at {Selector}", item.ComponentType, item.Selector);
+				}
+
+				await item.AddToWebViewManagerAsync(this);
+				_rootComponents.Add(item);
+			}
+		});
 	}
 
 	/// <summary>
@@ -316,6 +346,7 @@ internal sealed partial class UnoWebViewManager : WebViewManager, IBlazorWebView
 		if (statusCode == 200 && BlazorWebViewBridge.IsBridgedScript(_appBaseUri, requestUri))
 		{
 			content = BlazorWebViewBridge.Wrap(content, _messageToken);
+			headers = BlazorWebViewBridge.WithBridgedScriptHeaders(headers);
 		}
 
 		return true;
@@ -334,8 +365,15 @@ internal sealed partial class UnoWebViewManager : WebViewManager, IBlazorWebView
 		}
 
 		_outgoing.Clear();
-		await base.DisposeAsyncCore();
-		_contentServer.Dispose();
+		try
+		{
+			await base.DisposeAsyncCore();
+		}
+		finally
+		{
+			// Components or scoped services that fail to dispose must not keep the listener (and this control) alive.
+			_contentServer.Dispose();
+		}
 	}
 
 	[JsonSerializable(typeof(string))]

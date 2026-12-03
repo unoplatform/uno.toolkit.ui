@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -41,6 +42,20 @@ internal static class BlazorWebViewBridge
 		=> Uri.TryCreate(requestUri, UriKind.Absolute, out var uri)
 			&& appBaseUri.IsBaseOf(uri)
 			&& string.Equals(appBaseUri.MakeRelativeUri(uri).OriginalString, ScriptPath, StringComparison.OrdinalIgnoreCase);
+
+	/// <summary>
+	/// Returns the response headers of <see cref="ScriptPath"/>, which carries the message token.
+	/// </summary>
+	/// <remarks>
+	/// Classic scripts load across origins without CORS, so a frame from another origin could otherwise load the script,
+	/// learn the token and send Blazor messages through the web view's message channel, which does not tell frames
+	/// apart. <c>Cross-Origin-Resource-Policy</c> makes the web view refuse the script to any other origin.
+	/// </remarks>
+	public static IDictionary<string, string> WithBridgedScriptHeaders(IDictionary<string, string> headers)
+		=> new Dictionary<string, string>(headers, StringComparer.OrdinalIgnoreCase)
+		{
+			["Cross-Origin-Resource-Policy"] = "same-origin",
+		};
 
 	/// <summary>
 	/// Returns <paramref name="original"/> (which is disposed) wrapped between the bridge prelude and epilogue.

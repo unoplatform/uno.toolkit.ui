@@ -57,8 +57,9 @@ internal sealed class AndroidAssetFileProvider : IFileProvider
 					using var stream = _assets.Open(_path);
 					return true;
 				}
-				catch
+				catch (Java.IO.IOException)
 				{
+					// AssetManager.Open throws FileNotFoundException (a Java IOException) for a missing asset.
 					return false;
 				}
 			});

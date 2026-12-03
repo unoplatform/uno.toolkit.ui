@@ -95,16 +95,9 @@ internal sealed class LoopbackContentServer : IBlazorContentServer
 
 	private static int GetAvailablePort()
 	{
-		var probe = new TcpListener(IPAddress.Loopback, 0);
+		using var probe = new TcpListener(IPAddress.Loopback, 0);
 		probe.Start();
-		try
-		{
-			return ((IPEndPoint)probe.LocalEndpoint).Port;
-		}
-		finally
-		{
-			probe.Stop();
-		}
+		return ((IPEndPoint)probe.LocalEndpoint).Port;
 	}
 
 	private async Task AcceptLoopAsync(HttpListener listener, CancellationToken ct)
@@ -120,8 +113,9 @@ internal sealed class LoopbackContentServer : IBlazorContentServer
 			{
 				return;
 			}
-			catch (Exception ex)
+			catch (HttpListenerException ex)
 			{
+				// A single connection failed (e.g. reset by the web view); keep accepting the others.
 				_logger.LogWarning(ex, "BlazorWebView content server failed to accept a request");
 				continue;
 			}

@@ -1,5 +1,5 @@
 using System;
-using System.Collections.Specialized;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Uno.Toolkit.UI;
@@ -16,7 +16,9 @@ internal interface IBlazorWebViewHost : IAsyncDisposable
 	Task<bool> TryDispatchAsync(Action<IServiceProvider> workItem);
 
 	/// <summary>
-	/// Adds or removes root components after the app started.
+	/// Brings the rendered root components in line with <paramref name="rootComponents"/> after the app started.
+	/// Must be called on the UI thread.
 	/// </summary>
-	void OnRootComponentsChanged(NotifyCollectionChangedEventArgs e);
+	/// <param name="rootComponents">A snapshot of <see cref="BlazorWebView.RootComponents"/>.</param>
+	void OnRootComponentsChanged(IReadOnlyList<RootComponent> rootComponents);
 }

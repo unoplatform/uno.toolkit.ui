@@ -40,6 +40,7 @@ public class BlazorWebViewTests
 		args.UrlLoadingStrategy.Should().Be(UrlLoadingStrategy.OpenExternally);
 	}
 
+#if !WINDOWS_WINUI // The bridge scripts are not embedded there: the hybrid runtime is not supported yet.
 	[TestMethod]
 	public void When_BlazorWebView_Script_Served_Then_Bridge_Wraps_It()
 	{
@@ -47,7 +48,8 @@ public class BlazorWebViewTests
 		var token = BlazorWebViewBridge.CreateMessageToken();
 
 		using var wrapped = BlazorWebViewBridge.Wrap(new MemoryStream(Encoding.UTF8.GetBytes(Original)), token);
-		var script = new StreamReader(wrapped).ReadToEnd();
+		using var reader = new StreamReader(wrapped);
+		var script = reader.ReadToEnd();
 
 		var tokenAt = script.IndexOf(token, StringComparison.Ordinal);
 		var originalAt = script.IndexOf(Original, StringComparison.Ordinal);
@@ -57,6 +59,19 @@ public class BlazorWebViewTests
 		originalAt.Should().BeGreaterThan(tokenAt, "the original script follows the prelude");
 		startAt.Should().BeGreaterThan(originalAt, "the epilogue that starts Blazor follows the original script");
 		script.Should().NotContain("__UNO_BLAZOR_TOKEN__", "the token placeholder is replaced");
+	}
+#endif
+
+	[TestMethod]
+	public void When_BlazorWebView_Script_Served_Then_Other_Origins_Cannot_Load_It()
+	{
+		var original = new Dictionary<string, string> { ["Content-Type"] = "text/javascript" };
+
+		var headers = BlazorWebViewBridge.WithBridgedScriptHeaders(original);
+
+		headers.Should().Contain("Cross-Origin-Resource-Policy", "same-origin", "the script carries the message token");
+		headers.Should().Contain("Content-Type", "text/javascript");
+		original.Should().NotContainKey("Cross-Origin-Resource-Policy", "the headers of the WebViewManager are not modified");
 	}
 
 	[TestMethod]
@@ -73,6 +88,7 @@ public class BlazorWebViewTests
 		BlazorWebViewBridge.IsBridgedScript(AppOrigin, "https://example.com/_framework/blazor.webview.js").Should().BeFalse("a script from another origin is never wrapped");
 	}
 
+#if !WINDOWS_WINUI // UnoBlazorDispatcher is part of the hybrid runtime, not compiled there yet.
 	[TestMethod]
 	public async Task When_Dispatcher_Invoked_On_UI_Thread_Then_Runs_Inline()
 	{
@@ -118,8 +134,11 @@ public class BlazorWebViewTests
 
 		await act.Should().ThrowAsync<InvalidOperationException>();
 	}
+#endif
 
-#if !__ANDROID__ // Android serves content from the web view itself (AndroidInterceptingContentServer).
+	// Android serves content from the web view itself (AndroidInterceptingContentServer); the Windows App SDK target
+	// has no hybrid runtime yet.
+#if !__ANDROID__ && !WINDOWS_WINUI
 	[TestMethod]
 	public async Task When_Loopback_Server_Serves_Then_Responses_Come_From_Responder()
 	{
@@ -184,7 +203,8 @@ public class BlazorWebViewTests
 		using var server = await StartLoopbackServer(new List<(string, bool)>());
 		using var client = new HttpClient();
 
-		using var response = await client.PostAsync(new Uri(server.AppBaseUri, "css/app.css"), new StringContent("x"));
+		using var body = new StringContent("x");
+		using var response = await client.PostAsync(new Uri(server.AppBaseUri, "css/app.css"), body);
 
 		response.StatusCode.Should().Be(HttpStatusCode.MethodNotAllowed);
 	}

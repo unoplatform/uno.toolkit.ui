@@ -66,8 +66,9 @@ public sealed partial class BlazorWebViewSamplePage : Page
 				await blazorView.TryDispatchAsync(services => services.GetRequiredService<NavigationManager>().NavigateTo("info"));
 			}
 		}
-		catch (Exception ex)
+		catch (InvalidOperationException ex)
 		{
+			// NavigationManager is missing or not initialized yet.
 			System.Diagnostics.Debug.WriteLine($"Failed to navigate the BlazorWebView: {ex}");
 		}
 	}

@@ -1,5 +1,7 @@
 using System;
 using System.Diagnostics;
+using System.Net;
+using System.Net.Http;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -72,6 +74,74 @@ public class BlazorWebViewHybridTests
 	}
 
 	[TestMethod]
+	public async Task When_RootComponents_Cleared_Then_Components_Removed()
+	{
+		if (!BlazorWebView.IsHybridSupported)
+		{
+			// WebAssembly: there are no in-process root components.
+			return;
+		}
+
+		var state = new CounterState();
+		var SUT = CreateBlazorWebView(state);
+		await UnitTestUIContentHelperEx.SetContentAndWait(SUT);
+		await WaitForText(SUT, "Count: 0");
+
+		// Clear raises Reset, which does not list the removed items.
+		SUT.RootComponents.Clear();
+
+		await UnitTestUIContentHelperEx.WaitFor(() => state.Disposals == 1, (int)RenderTimeout.TotalMilliseconds, "the cleared component was not removed");
+	}
+
+	[TestMethod]
+	public async Task When_RootComponent_Replaced_For_Same_Selector_Then_Replacement_Renders()
+	{
+		if (!BlazorWebView.IsHybridSupported)
+		{
+			// WebAssembly: there are no in-process root components.
+			return;
+		}
+
+		var state = new CounterState();
+		var SUT = CreateBlazorWebView(state);
+		await UnitTestUIContentHelperEx.SetContentAndWait(SUT);
+		await WaitForText(SUT, "Count: 0");
+
+		// WebViewManager rejects a selector that is still registered: the original must be removed first.
+		SUT.RootComponents[0] = new RootComponent { Selector = "#app", ComponentType = typeof(ReplacementTestComponent) };
+
+		await WaitForText(SUT, ReplacementTestComponent.Text);
+		state.Disposals.Should().Be(1, "the replaced component is removed");
+	}
+
+#if !__ANDROID__ // Android serves content inside the web view only; BlazorWebViewTests covers the headers it is given.
+	[TestMethod]
+	public async Task When_Bridge_Script_Served_Then_Other_Origins_Are_Refused_It()
+	{
+		if (!BlazorWebView.IsHybridSupported)
+		{
+			// WebAssembly: there is no bridge script.
+			return;
+		}
+
+		var SUT = CreateBlazorWebView(new CounterState());
+		await UnitTestUIContentHelperEx.SetContentAndWait(SUT);
+		await WaitForText(SUT, "Count: 0");
+
+		// The bridge script carries the message token. Classic scripts load across origins without CORS, so a frame from
+		// another origin could otherwise load it and send Blazor messages through the web view's message channel, which
+		// does not tell frames apart. The policy makes the web view refuse it to other origins.
+		var origin = await EvaluateString(SUT, "document.baseURI");
+		using var client = new HttpClient();
+		using var response = await client.GetAsync(new Uri(new Uri(origin!), "_framework/blazor.webview.js"));
+
+		response.StatusCode.Should().Be(HttpStatusCode.OK);
+		response.Headers.TryGetValues("Cross-Origin-Resource-Policy", out var policy).Should().BeTrue();
+		policy.Should().Equal("same-origin");
+	}
+#endif
+
+	[TestMethod]
 	public async Task When_Hybrid_Not_Supported_Then_No_Dispatch()
 	{
 		if (BlazorWebView.IsHybridSupported)
@@ -141,9 +211,7 @@ public class BlazorWebViewHybridTests
 		string? actual = null;
 		while (stopwatch.Elapsed < RenderTimeout)
 		{
-			// ExecuteScriptAsync returns the JSON encoding of the value: a quoted string, or null.
-			actual = (await control.WebView.ExecuteScriptAsync(
-				$"(document.getElementById('{CounterTestComponent.TextId}') || {{}}).textContent || null"))?.Trim('"');
+			actual = await EvaluateString(control, $"(document.getElementById('{CounterTestComponent.TextId}') || {{}}).textContent || null");
 
 			if (actual == expected)
 			{
@@ -155,6 +223,26 @@ public class BlazorWebViewHybridTests
 
 		Assert.Fail($"The web view did not render '{expected}' within {RenderTimeout.TotalSeconds}s (last value: '{actual ?? "<none>"}').");
 	}
+
+	private static async Task<string?> WaitForScriptResult(BlazorWebView control, string script)
+	{
+		var stopwatch = Stopwatch.StartNew();
+		while (stopwatch.Elapsed < RenderTimeout)
+		{
+			if (await EvaluateString(control, script) is { } result)
+			{
+				return result;
+			}
+
+			await Task.Delay(100);
+		}
+
+		return null;
+	}
+
+	// ExecuteScriptAsync returns the JSON encoding of the value: a quoted string, or null.
+	private static async Task<string?> EvaluateString(BlazorWebView control, string script)
+		=> await control.WebView.ExecuteScriptAsync(script) is { } json && json != "null" ? json.Trim('"') : null;
 
 	private static async Task CollectAndWait(WeakReference reference)
 	{
@@ -173,16 +261,21 @@ public class BlazorWebViewHybridTests
 	public sealed class CounterState
 	{
 		private int _count;
+		private int _disposals;
 
 		public int Count => _count;
 
+		public int Disposals => _disposals;
+
 		public void Increment() => Interlocked.Increment(ref _count);
+
+		public void OnDisposed() => Interlocked.Increment(ref _disposals);
 	}
 
 	/// <summary>
 	/// A Razor component written in C#, so the test project needs no Razor compiler.
 	/// </summary>
-	public sealed class CounterTestComponent : ComponentBase
+	public sealed class CounterTestComponent : ComponentBase, IDisposable
 	{
 		public const string TextId = "uno-bwv-test-text";
 		public const string ButtonId = "uno-bwv-test-button";
@@ -201,6 +294,24 @@ public class BlazorWebViewHybridTests
 			builder.AddAttribute(4, "id", ButtonId);
 			builder.AddAttribute(5, "onclick", EventCallback.Factory.Create(this, () => State?.Increment()));
 			builder.AddContent(6, "Increment");
+			builder.CloseElement();
+		}
+
+		public void Dispose() => State?.OnDisposed();
+	}
+
+	/// <summary>
+	/// A component that replaces <see cref="CounterTestComponent"/> at the same selector.
+	/// </summary>
+	public sealed class ReplacementTestComponent : ComponentBase
+	{
+		public const string Text = "Replaced";
+
+		protected override void BuildRenderTree(RenderTreeBuilder builder)
+		{
+			builder.OpenElement(0, "p");
+			builder.AddAttribute(1, "id", CounterTestComponent.TextId);
+			builder.AddContent(2, Text);
 			builder.CloseElement();
 		}
 	}

@@ -30,18 +30,7 @@ public partial class BlazorWebView
 
 		await _webView.EnsureCoreWebView2Async();
 
-		var manager = new UnoWebViewManager(
-			_webView,
-			BlazorContentServer.Create(_logger),
-			services,
-			new UnoBlazorDispatcher(DispatcherQueue),
-			CreateFileProvider(contentRootDir),
-			_jsComponents,
-			hostPageRelativePath,
-			RaiseUrlLoading,
-			_logger);
-
-		await manager.AttachAsync();
+		var manager = await CreateAttachedManagerAsync(contentRootDir, hostPageRelativePath, services);
 
 		if (generation != _generation)
 		{
@@ -54,16 +43,8 @@ public partial class BlazorWebView
 
 		BlazorWebViewInitialized?.Invoke(this, new BlazorWebViewInitializedEventArgs(_webView, manager.AppBaseUri));
 
-		foreach (var rootComponent in RootComponents)
-		{
-			if (_logger.IsEnabled(LogLevel.Debug))
-			{
-				_logger.LogDebug("Adding root component {Type} at {Selector}", rootComponent.ComponentType, rootComponent.Selector);
-			}
-
-			// The page isn't loaded yet, so this completes synchronously.
-			await rootComponent.AddToWebViewManagerAsync(manager);
-		}
+		// The page isn't loaded yet, so this only registers the components.
+		await manager.UpdateRootComponentsAsync([.. RootComponents]);
 
 		if (_logger.IsEnabled(LogLevel.Debug))
 		{
@@ -71,5 +52,46 @@ public partial class BlazorWebView
 		}
 
 		manager.Navigate(StartPath);
+	}
+
+	private async Task<UnoWebViewManager> CreateAttachedManagerAsync(string contentRootDir, string hostPageRelativePath, IServiceProvider services)
+	{
+		// The loopback content server listens as soon as it is created: until the manager is attached and handed to
+		// the caller, this method owns the server, then the manager (which disposes the server).
+		var contentServer = BlazorContentServer.Create(_logger);
+		UnoWebViewManager? manager = null;
+		var attached = false;
+		try
+		{
+			manager = new UnoWebViewManager(
+				_webView,
+				contentServer,
+				services,
+				new UnoBlazorDispatcher(DispatcherQueue),
+				CreateFileProvider(contentRootDir),
+				_jsComponents,
+				hostPageRelativePath,
+				RaiseUrlLoading,
+				_logger);
+
+			await manager.AttachAsync();
+			attached = true;
+			return manager;
+		}
+		finally
+		{
+			if (!attached)
+			{
+				if (manager is null)
+				{
+					contentServer.Dispose();
+				}
+				else
+				{
+					// Also removes the web view event handlers AttachAsync may have added.
+					await manager.DisposeAsync();
+				}
+			}
+		}
 	}
 }

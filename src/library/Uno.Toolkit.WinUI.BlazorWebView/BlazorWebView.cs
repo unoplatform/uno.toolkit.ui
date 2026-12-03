@@ -309,8 +309,9 @@ public partial class BlazorWebView : UserControl
 	}
 
 	private void OnRootComponentsCollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
-		// Before the app starts, the root components are read when it starts.
-		=> _host?.OnRootComponentsChanged(e);
+		// Before the app starts, the root components are read when it starts. The whole collection is passed rather
+		// than the change, as Reset (Clear) does not carry the removed items.
+		=> _host?.OnRootComponentsChanged([.. RootComponents]);
 
 	private void RaiseUrlLoading(UrlLoadingEventArgs args) => UrlLoading?.Invoke(this, args);
 }

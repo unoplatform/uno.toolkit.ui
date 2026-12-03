@@ -18,7 +18,13 @@
     <!-- Folder, relative to the app package, that static web assets are packaged into. Matches BlazorWebView.HostPage. -->
     <UnoBlazorWebViewContentRoot Condition="'$(UnoBlazorWebViewContentRoot)' == ''">wwwroot</UnoBlazorWebViewContentRoot>
     <_UnoBlazorWebViewPlatform>$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)'))</_UnoBlazorWebViewPlatform>
-    <_UnoBlazorWebViewIsHybridPlatform Condition="'$(_UnoBlazorWebViewPlatform)' != 'browserwasm' and '$(TargetFramework)' != ''">true</_UnoBlazorWebViewIsHybridPlatform>
+    <!--
+      These targets also flow (buildTransitive) into class libraries, including Razor class libraries, which must keep
+      their own static web assets settings (_content/{PackageId}/...). Only app heads serve assets from the root of the
+      origin and package them.
+    -->
+    <_UnoBlazorWebViewIsApp Condition="'$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe'">true</_UnoBlazorWebViewIsApp>
+    <_UnoBlazorWebViewIsHybridPlatform Condition="'$(_UnoBlazorWebViewIsApp)' == 'true' and '$(_UnoBlazorWebViewPlatform)' != 'browserwasm' and '$(TargetFramework)' != ''">true</_UnoBlazorWebViewIsHybridPlatform>
     <!-- Content items must not be hidden before the static web assets pipeline has discovered wwwroot. -->
     <_UnoBlazorWebViewDiscoverStaticWebAssetsTarget Condition="'$(StaticWebAssetsEnabled)' != 'false' and '$(_OuterIntermediateOutputPath)' == ''">ResolveProjectStaticWebAssets</_UnoBlazorWebViewDiscoverStaticWebAssetsTarget>
   </PropertyGroup>
@@ -37,7 +43,7 @@
     <CompressionEnabled Condition="'$(CompressionEnabled)' == ''">false</CompressionEnabled>
   </PropertyGroup>
 
-  <PropertyGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'">
+  <PropertyGroup Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(_UnoBlazorWebViewIsApp)' == 'true'">
     <!-- Serve the app's own wwwroot at the root of the origin, like an ASP.NET Core / MAUI Blazor app. -->
     <StaticWebAssetBasePath Condition="'$(StaticWebAssetBasePath)' == ''">/</StaticWebAssetBasePath>
     <StaticWebAssetProjectMode Condition="'$(StaticWebAssetProjectMode)' == ''">Root</StaticWebAssetProjectMode>
@@ -60,7 +66,7 @@
     On WebAssembly the app is itself a website: keep the Blazor Hybrid host page out of it.
     BlazorWebView loads its FallbackSource there instead.
   -->
-  <ItemGroup Condition="'$(_UnoBlazorWebViewPlatform)' == 'browserwasm'">
+  <ItemGroup Condition="'$(_UnoBlazorWebViewPlatform)' == 'browserwasm' and '$(_UnoBlazorWebViewIsApp)' == 'true'">
     <Content Remove="$(UnoBlazorWebViewContentRoot)\**" />
   </ItemGroup>
 
@@ -82,7 +88,7 @@
 
   <!-- Android: package as APK assets (file:///android_asset/wwwroot/...). -->
   <Target Name="_UnoBlazorWebViewAddAndroidAssets"
-          Condition="'$(_UnoBlazorWebViewPlatform)' == 'android'"
+          Condition="'$(_UnoBlazorWebViewPlatform)' == 'android' and '$(_UnoBlazorWebViewIsApp)' == 'true'"
           BeforeTargets="_ComputeAndroidAssetsPaths"
           DependsOnTargets="_UnoBlazorWebViewComputeAssets">
     <ItemGroup>
@@ -92,7 +98,7 @@
 
   <!-- iOS / Mac Catalyst: package as bundle resources. -->
   <Target Name="_UnoBlazorWebViewAddBundleResources"
-          Condition="'$(_UnoBlazorWebViewPlatform)' == 'ios' or '$(_UnoBlazorWebViewPlatform)' == 'maccatalyst'"
+          Condition="('$(_UnoBlazorWebViewPlatform)' == 'ios' or '$(_UnoBlazorWebViewPlatform)' == 'maccatalyst') and '$(_UnoBlazorWebViewIsApp)' == 'true'"
           BeforeTargets="_CollectBundleResources;_CollectHotRestartBundleResources"
           DependsOnTargets="_UnoBlazorWebViewComputeAssets">
     <ItemGroup>
@@ -136,7 +142,7 @@
     meaningful in the output folder.
   -->
   <Target Name="_UnoBlazorWebViewRemoveReferencedStaticWebAssetsManifests"
-          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true'"
+          Condition="'$(UsingMicrosoftNETSdkRazor)' == 'true' and '$(_UnoBlazorWebViewIsApp)' == 'true'"
           AfterTargets="GetCopyToOutputDirectoryItems">
     <ItemGroup>
       <_UnoBlazorWebViewForeignManifest Include="@(_SourceItemsToCopyToOutputDirectory);@(_SourceItemsToCopyToOutputDirectoryAlways);@(AllItemsFullPathWithTargetPath)"
