@@ -153,7 +153,7 @@ namespace Uno.Toolkit.UI
 		/// Describes the properties of interest of a visual tree node, including toolkit-specific details.
 		/// </summary>
 		/// <param name="x">Any node of the visual tree</param>
-		/// <remarks>Meant to be used with Uno's TreeGraph: <c>Uno.UI.Extensions.ViewExtensions.TreeGraph(reference, DescribeToolkitProperties)</c>.</remarks>
+		/// <remarks>Meant to be used with Uno's TreeGraph: <c>Uno.UI.Extensions.VisualTreeExtensions.TreeGraph(reference, DescribeToolkitProperties)</c>.</remarks>
 		internal static IEnumerable<string> DescribeToolkitProperties(object x)
 		{
 			#region Common Details: Layout (high priority)
