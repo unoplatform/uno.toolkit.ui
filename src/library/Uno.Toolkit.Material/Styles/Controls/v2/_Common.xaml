@@ -7,6 +7,7 @@
 	<Style BasedOn="{StaticResource MaterialDefaultNavigationBarStyle}" TargetType="utu:NavigationBar" />
 	<Style BasedOn="{StaticResource MaterialDefaultMainCommandStyle}" TargetType="AppBarButton" />
 	<Style BasedOn="{StaticResource MaterialDefaultChipStyle}" TargetType="utu:Chip" />
+	<Style BasedOn="{StaticResource MaterialFilledCardContentControlStyle}" TargetType="utu:CardContentControl" />
 	
 	<!-- Implicit styles aliases -->
 	<StaticResource x:Key="DividerStyle" ResourceKey="MaterialDividerStyle" />

@@ -76,7 +76,7 @@ These keys are provided by the design-system Toolkit libraries, such as Material
 | `utu:Card`               | `SmallMediaFilledCardStyle`        |                 |
 | `utu:Card`               | `SmallMediaOutlinedCardStyle`      |                 |
 | `utu:Card`               | `SmallMediaElevatedCardStyle`      |                 |
-| `utu:CardContentControl` | `FilledCardContentControlStyle`    |                 |
+| `utu:CardContentControl` | `FilledCardContentControlStyle`    | True            |
 | `utu:CardContentControl` | `OutlinedCardContentControlStyle`  |                 |
 | `utu:CardContentControl` | `ElevatedCardContentControlStyle`  |                 |
 | `utu:Chip`               | `AssistChipStyle`                  |                 |
