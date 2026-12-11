@@ -21,7 +21,7 @@ Depending on the amount of user attention you want to draw to the content you ca
 - `FilledCardStyle` or `FilledCardContentControlStyle` to display a simple background color without any elevation or border for the card.
 - `OutlinedCardStyle` or `OutlinedCardContentControlStyle` to display a simple solid stroke along the border of the card.
 
-With the Material or Simple toolkit theme, a `CardContentControl` that sets no `Style` uses `FilledCardContentControlStyle`. A `Card` has no default style: set one of the styles above.
+With the Material or Simple toolkit theme, a `CardContentControl` that sets no `Style` uses `FilledCardContentControlStyle`.
 
 When `IsClickable` is `true` (the default), both controls are tab stops, support Enter and Space activation, expose the UI Automation Invoke pattern as buttons, and raise `Click`. Set `AutomationProperties.Name` or `AutomationProperties.LabeledBy` when the rendered header or content does not provide a suitable accessible name. When `IsClickable` is `false`, the controls remain structural groups without the Invoke pattern.
 
