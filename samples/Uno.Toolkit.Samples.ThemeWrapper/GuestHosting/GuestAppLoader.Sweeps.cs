@@ -112,6 +112,57 @@ internal sealed partial class GuestAppLoader
 		ClearDependencyPropertyChangedEventArgsPool();
 		ClearIsEnabledChangedEventArgs();
 		PruneGuestNavigationHandlers();
+		PruneGuestAccentColorHandlers();
+	}
+
+	// Every Application subscribes OnAccentColorChanged to the process-wide
+	// AccentColorHelper.AccentColorChanged (Application.InitializationCompleted), but Uno's
+	// ALC teardown only prunes the sibling SystemThemeHelper events, so the handler keeps the
+	// guest App, and with it the whole guest ALC, rooted. Verified via heap dump on Uno
+	// 7.1.0-dev.735: static AccentColorHelper._accentColorChanged -> guest App -> LoaderAllocator.
+	// TODO: Remove when Uno's CleanupNonDefaultAlcCaches also prunes AccentColorChanged handlers.
+	private static readonly FieldInfo? _accentColorChangedField =
+		Type.GetType("Uno.Helpers.Theming.AccentColorHelper, Uno.WinRT") is { } accentColorHelper
+			? SafeGetField(accentColorHelper, "_accentColorChanged", BindingFlags.Static | BindingFlags.NonPublic)
+			: null;
+
+	private void PruneGuestAccentColorHandlers()
+	{
+		try
+		{
+			if (_accentColorChangedField is not { } field)
+			{
+				if (_logger.IsEnabled(LogLevel.Warning))
+				{
+					_logger.LogWarning("AccentColorHelper's AccentColorChanged event field was not found; guest accent-color handlers may keep the guest ALC rooted.");
+				}
+
+				return;
+			}
+
+			if (field.GetValue(null) is MulticastDelegate handlers)
+			{
+				var pruned = (Delegate?)handlers;
+				foreach (var handler in handlers.GetInvocationList())
+				{
+					var originAssembly = handler.Target?.GetType().Assembly ?? handler.Method.Module.Assembly;
+					var targetAlc = AssemblyLoadContext.GetLoadContext(originAssembly);
+					if (targetAlc is not null && targetAlc != AssemblyLoadContext.Default)
+					{
+						pruned = Delegate.Remove(pruned, handler);
+					}
+				}
+
+				if (!ReferenceEquals(pruned, handlers))
+				{
+					field.SetValue(null, pruned);
+				}
+			}
+		}
+		catch (Exception ex) when (ex is FieldAccessException or ArgumentException)
+		{
+			_logger.LogWarning(ex, "Pruning guest accent-color handlers failed; the guest ALC may stay rooted.");
+		}
 	}
 
 	// The shared event-args pool clears values after callbacks but retains PropertyInternal.
