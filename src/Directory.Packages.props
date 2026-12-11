@@ -21,7 +21,7 @@
     <PackageVersion Include="NUnit3TestAdapter" Version="4.2.0" />
     <PackageVersion Include="NunitXml.TestLogger" Version="3.0.131" />
     <PackageVersion Include="Uno.UI.RuntimeTests.Engine" Version="3.0.0-dev.16" />
-    <PackageVersion Include="Uno.WinUI.DevServer" Version="7.1.0-dev.478" />
+    <PackageVersion Include="Uno.WinUI.DevServer" Version="7.1.0-dev.735" />
     <PackageVersion Include="Uno.UITest" Version="1.1.0-dev.82" />
     <PackageVersion Include="Uno.UITest.Helpers" Version="1.1.0-dev.82" />
     <PackageVersion Include="Uno.UITest.Selenium" Version="1.1.0-dev.82" />
