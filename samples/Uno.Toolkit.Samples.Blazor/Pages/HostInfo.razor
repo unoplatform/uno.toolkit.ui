@@ -1,0 +1,13 @@
+@page "/info"
+
+<h1>Host info</h1>
+
+<p>These components run in the app's .NET process, not in WebAssembly.</p>
+
+<table>
+	<tbody>
+		<tr><th>OS</th><td>@RuntimeInformation.OSDescription</td></tr>
+		<tr><th>Runtime</th><td>@RuntimeInformation.FrameworkDescription (@RuntimeInformation.RuntimeIdentifier)</td></tr>
+		<tr><th>Process id</th><td>@Environment.ProcessId</td></tr>
+	</tbody>
+</table>

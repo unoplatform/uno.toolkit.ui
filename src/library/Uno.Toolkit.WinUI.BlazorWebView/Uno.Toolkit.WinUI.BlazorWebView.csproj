@@ -1,0 +1,42 @@
+<Project Sdk="Uno.Sdk.Private">
+	<Import Project="..\..\tfm-common-winui.props" />
+
+	<!--
+		Uno.Toolkit.WinUI.BlazorWebView: hosts Razor components (Blazor Hybrid) in Uno apps, like .NET MAUI's
+		BlazorWebView, on top of WebView2. A separate package keeps the ASP.NET Core dependency out of Uno.Toolkit.WinUI.
+	-->
+	<PropertyGroup>
+		<UnoSingleProject>true</UnoSingleProject>
+		<DefineConstants>$(DefineConstants);IS_WINUI</DefineConstants>
+		<DefineConstants Condition="$(_IsWindowsWinUI)">$(DefineConstants);WINDOWS</DefineConstants>
+		<!-- Ensures the .xr.xml files are generated in a proper layout folder -->
+		<GenerateLibraryLayout>true</GenerateLibraryLayout>
+		<AssemblyName>Uno.Toolkit.WinUI.BlazorWebView</AssemblyName>
+		<!-- Types declare Uno.Toolkit.UI themselves; a distinct root namespace keeps the generated GlobalStaticResources from colliding with Uno.Toolkit.WinUI's. -->
+		<RootNamespace>Uno.Toolkit.WinUI.BlazorWebView</RootNamespace>
+		<PackageDescription>BlazorWebView: hosts Razor components (Blazor Hybrid) in Uno Platform apps</PackageDescription>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\..\Uno.Toolkit.UI\Uno.Toolkit.WinUI.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Components.WebView" />
+	</ItemGroup>
+
+	<!--
+		Windows App SDK: the hybrid runtime (WebViewManager over Uno's WebView2, content servers) is Uno-specific.
+		The control shows a not-supported message there until a native WebView2 implementation is added.
+	-->
+	<ItemGroup Condition="$(_IsWindowsWinUI)">
+		<Compile Remove="Hosting\**;Internal\UnoWebViewManager.cs;Internal\UnoBlazorDispatcher.cs;BlazorWebView.Hybrid.cs" />
+	</ItemGroup>
+
+	<ItemGroup Condition="!$(_IsWindowsWinUI)">
+		<EmbeddedResource Include="Scripts\blazorwebview-prelude.js" LogicalName="Uno.Toolkit.UI.BlazorWebView.Scripts.prelude.js" />
+		<EmbeddedResource Include="Scripts\blazorwebview-epilogue.js" LogicalName="Uno.Toolkit.UI.BlazorWebView.Scripts.epilogue.js" />
+	</ItemGroup>
+
+	<Import Project="..\..\winappsdk-workaround.targets" />
+</Project>

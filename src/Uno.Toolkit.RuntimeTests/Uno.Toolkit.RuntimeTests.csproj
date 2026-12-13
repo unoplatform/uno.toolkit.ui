@@ -42,6 +42,7 @@
     <!-- MarkupThemeKeyTests reads the C# Markup resource keys to check that every theme defines them. -->
     <ProjectReference Include="..\library\Uno.Toolkit.WinUI.Markup\Uno.Toolkit.WinUI.Markup.csproj" />
     <ProjectReference Include="..\Uno.Toolkit.Skia.WinUI\Uno.Toolkit.Skia.WinUI.csproj" />
+    <ProjectReference Include="..\library\Uno.Toolkit.WinUI.BlazorWebView\Uno.Toolkit.WinUI.BlazorWebView.csproj" />
   </ItemGroup>
   <Import Project="..\winappsdk-workaround.targets" />
 </Project>
