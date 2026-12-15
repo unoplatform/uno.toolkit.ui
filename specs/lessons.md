@@ -3,6 +3,46 @@
 Corrections worth not repeating. Newest first. Per `AGENTS.md` §3, corrections that should bind
 every agent on this repo go here (or in `AGENTS.md` / a skill's `SKILL.md`), never in personal memory.
 
+## Uno applies the implicit style underneath an explicit one; keep implicit styles free of visuals
+
+**2026-11-17 — Fluent TabBar (#1327).**
+
+**Context:** The implicit `TabBar` style was based on a new bottom-bar style that set `Background`, `BorderBrush` and `BorderThickness`. A TabBar with an explicit `Style` that did not set them (the new top and vertical styles) came out with the bottom bar's surface and top divider. A walk over the Material and Simple style chains showed the same would happen to every one of their bars, since none sets `BorderBrush` or `BorderThickness`. A first leak test rendered those styles with an empty implicit style in a nearer scope and passed, because Uno resolves the implicit style from the application resources, so the override never took effect. A negative control (the toolkit's own top style, known to leak) passed too, which is what exposed the test as blind.
+
+**How to apply:** Do not set visual properties in the implicit style of a control that design-system styles derive from or sit beside. Test it at the source: walk the implicit style's `BasedOn` chain and assert it does not set those properties. Before trusting a detector, run it on a case that is known to be bad and see it fail.
+
+## Judge a control's default style in the app it is for, against the guidance for its purpose
+
+**2026-11-17 — Fluent TabBar (#1327).**
+
+**Context:** The first TabBar styles passed review as rows of states next to a WinUI reference control. Put in a phone shell and a desktop shell they did not fit their purpose: the bottom bar showed selection only as a small pill, the vertical bar split the full height into 130px cells, and the segmented bar had two selection marks. Fluent's own sources use color for selection on a phone bottom bar, and `NavigationView`'s left pane for a vertical bar. I had copied the look of the nearest WinUI control for each row instead of asking what the Fluent control for that job looks like.
+
+**How to apply:** For a control with several roles, render each role inside a realistic page (shell, content, neighbours) before polishing states. Read the platform guidance for the role (Fluent 2 sources, `NavigationView` resources) and write down what it says about indicators and sizes first. Check whether the control's panel or template forces a layout the guidance does not use, and whether a style alone can change it.
+
+## A design reference linked from an issue is a source: open it before saying none exists
+
+**2026-11-16 — Fluent Chip style (#1328).**
+
+**Context:** #1328 points at the Pill in the Windows UI Kit Figma file and attaches an image of it. The audit only searched the WinUI source, found no chip or pill control there, and reported that there was no primary source for the look. The first Chip style was modelled on `ToggleButton` alone and shipped the button's elevation border, which the Pill does not have. The user had to point back at the link.
+
+**How to apply:** Read every link and attachment in the issue before auditing code. When the reference is an image, download it (`gh auth token` works for `user-attachments` URLs) and measure fills, borders and text per state against the theme tokens instead of eyeballing it. "Not in the WinUI source" and "no reference exists" are different findings; report which one was checked.
+
+## A `StaticResource` alias in a template is fixed at parse time; test the override you document
+
+**2026-11-16 — Fluent NavigationBar style (#1326).**
+
+**Context:** The default NavigationBar template aliased `AppBarThemeCompactHeight` to a new `NavigationBarHeight` key with `<StaticResource>` and the docs told users to override `NavigationBarHeight`. A runtime test that put the override on a parent `Grid` showed the bar stayed 48: the alias is resolved where the template is defined, and the CommandBar sizes itself from its own `Height`, which `NavigationBar` does not pass down. Replacing the template's `ThemeResource AppBarThemeCompactHeight` uses with `NavigationBarHeight` moved the template content but not the bar (a probe showed `ContentRoot` 56, CommandBar 48). Only a `Height` setter in the inner CommandBar style, resolved in the element tree like the font setters, fixed it.
+
+**How to apply:** Do not document a lightweight-styling key as overridable until a runtime test overrides it on a parent element and asserts the rendered result. When a toolkit control passes only some properties down to an inner framework control, set the rest with style setters on that inner control. Use `ThemeResource`, not a `StaticResource` alias, where an override must follow the element tree.
+
+## No convention-by-reflection API without a consumer that needs it
+
+**2026-10-27 — SkeletonView (#1669).**
+
+**Context:** `Skeleton.IsEnabled` found a control's `ProgressTemplate`/`ValueTemplate` dependency properties by name, through reflection, so the toolkit could inject a skeleton into `FeedView` without referencing Uno.Extensions. The only real consumer, `SkeletonFeedViewStyle`, never used it: it template-binds `SkeletonPresenter.ContentTemplate` to `ValueTemplate` directly. The reflection still cost a trimming suppression, a `logMissing` flag on a shared helper, two public attached properties, a Markup generator workaround, and stub-based tests that never ran against a real `FeedView`. The maintainer asked for the reflection to be removed entirely.
+
+**How to apply:** Before resolving another library's members by name, check whether that library can wire itself to a public toolkit type instead (a style, a template binding, a `ContentTemplate`). Ship the reflection path only when a named consumer needs it and it has been exercised against that consumer, not a stub.
+
 ## A Release build rewrites `Generated/mergedpages.xaml`
 
 **2026-09-29 — FlexPanel review (#1639).**
@@ -227,3 +267,9 @@ The gating does not survive contact with the arithmetic. `PrimaryAxisAlignmentOf
 **Context:** `FlexPanel.LayoutDirection` failed the Android build with CS0114, because the base `View` on that platform declares a `LayoutDirection` of its own. The obvious fix - add `new` - is only half right: no other target has a base member to hide, so a bare `new` raises CS0109 there ("the new keyword is not required"). Under `TreatWarningsAsErrors` that trades one broken platform for five. The CI logs were what settled it: Android reported CS0114 and CA1822, while iOS, WASM and Desktop reported CA1822 alone.
 
 **How to apply:** When a member collides with a base member, first establish *which* targets actually see that base member - per-platform CI logs answer this directly, and a green build on one target proves nothing about the others. Then pick a fix that is correct on every target: either `#pragma warning disable CS0109` with a comment, or bracket the keyword in `#if __ANDROID__`. Verify both sides - one build on an affected target and one on an unaffected target - because the two errors are mutually exclusive and neither build alone can catch both.
+
+## A new public attached property also goes through the C# Markup generator
+
+**Context:** `Skeleton.PlaceholderTemplate` was the toolkit's first attached property of type `DataTemplate`. The desktop sample and runtime-test builds were green, but CI's `Build_Packages` failed: `Uno.Toolkit.WinUI.Markup` generates a builder for every public attached property, and the generator's `DataTemplate` overloads don't compile (missing `DataTemplateSelector` import, CS8602 on a missing null check). The same CI run also failed markdownlint (hard tabs in a doc's code blocks) and cspell on `specs/` text.
+
+**How to apply:** Before pushing a change that adds or retypes a public attached property, build `src/library/Uno.Toolkit.WinUI.Markup` in Release; it is not part of the sample or runtime-test builds. Before pushing `.md` changes, run `npx markdownlint-cli -c build/workflow/.markdownlint.json <files>` and `npx cspell --config build/workflow/cspell.json "**/*.md"`. CI lints `specs/` too, and `.md` code blocks indent with spaces, never tabs. An `.editorconfig` severity override does not reach this generator's output, so a workaround has to be project-scoped in the Markup csproj (the `PlaceholderTemplate` one was removed with that property).
