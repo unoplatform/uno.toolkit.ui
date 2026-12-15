@@ -12,6 +12,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 //using Private.Infrastructure;
 //using Uno.Extensions;
 using Uno.UI;
+using Uno.UI.Extensions;
 using Uno.UI.RuntimeTests;
 //using Uno.UI.RuntimeTests.Tests.Windows_UI_Xaml.Controls;
 using Windows.UI.Core;
@@ -167,7 +168,7 @@ namespace Uno.Toolkit.RuntimeTests.Tests
 				//}
 
 				// Add all children to the tracking
-				foreach (var child in item.EnumerateAllChildren(maxDepth: 200).OfType<UIElement>())
+				foreach (var child in item.EnumerateRawDescendants(maxDepth: 200).OfType<UIElement>())
 				{
 					TrackDependencyObject(child);
 
