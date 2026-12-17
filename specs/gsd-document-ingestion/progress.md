@@ -8,6 +8,7 @@
 - [x] Approve the merge as historical context and begin project questioning.
 - [x] Confirm the intended first milestone scope with the maintainer.
 - [x] Create [PROJECT.md](../../.planning/PROJECT.md) with the approved scope and all ten handoff references.
+- [x] Verify the [workflow settings](../../.planning/config.json) and the three selected pull request sections.
 - [ ] Carry the external SafeArea research into requirements and roadmap discussions after approval.
 
 ## Review
