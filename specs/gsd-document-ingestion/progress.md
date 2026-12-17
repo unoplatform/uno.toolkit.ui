@@ -10,11 +10,13 @@
 - [x] Create [PROJECT.md](../../.planning/PROJECT.md) with the approved scope and all ten handoff references.
 - [x] Verify the [workflow settings](../../.planning/config.json) and the three selected pull request sections.
 - [x] Complete [milestone research](../../.planning/research/SUMMARY.md) and verify the ten handoff references.
-- [ ] Carry the external SafeArea research into requirements and roadmap discussions after approval.
+- [x] Draft [SafeArea requirements](../../.planning/REQUIREMENTS.md) from the selected API scope and platform research.
+- [x] Review requirements with the maintainer.
+- [ ] Choose the roadmap structure and map each approved requirement to one phase.
 
 ## Review
 
-The approved input set excludes vendored themes and this checklist. Preserve the mapping checklist as process history. Keep the research in `~/.local/share/uno.toolkit.ui/handoffs/safearea-2026-12-17.md` separate from approved requirements. The maintainer approved two local documentation commits. Further commits, publication and implementation require separate approval.
+The approved input set excludes vendored themes and this checklist. Preserve the mapping checklist as process history. Keep the research in `~/.local/share/uno.toolkit.ui/handoffs/safearea-2026-12-17.md` separate from approved requirements. Further commits, publication and implementation require separate approval.
 
 GSD classified six technical specifications and eight supporting documents. The initial scan recorded a cycle between the [FlexPanel specification](../flexpanel-import/spec.md) at line 315 and its [progress log](../flexpanel-import/progress.md) at line 3. The maintainer approved excluding only the log. The manifest retains the original classifications for the other 13 sources. The original documents remain unchanged. Ingestion created no project, requirements, roadmap or state files.
 
@@ -22,10 +24,10 @@ The [synthesis](../../.planning/intel/SYNTHESIS.md) covers six specifications an
 
 ## First milestone scope
 
-The maintainer selected the complete edge-to-edge experience. Keep important text and touch targets clear of system UI while backgrounds extend to the window edges. Cover asymmetric insets, rotation, resizing and fold transitions, NavigationBar and TabBar styles, scrolling and virtualization, samples, documentation and regression tests. Verify that the first and last items remain reachable at rest.
+The maintainer narrowed the first milestone to the SafeArea API. Include independent edges, stable bounds transitions, nested spacing, keyboard compatibility and lifecycle reliability. Keep samples, guidance and regression tests focused on these behaviors. Defer bar styles, scrolling features and collection virtualization.
 
-Preserve existing spacing and nested inset behavior by default. The near-square bounds case remains a hypothesis to reproduce. Keep additive spacing, new gesture protection, contrast treatments and interior reserved regions for later discussion. No API or phase sequence has been approved.
+Preserve existing spacing and nested inset behavior by default. The near-square bounds case remains a hypothesis to reproduce. Keep additive spacing, new gesture protection, contrast treatments and interior reserved regions for later discussion. The maintainer confirmed that the public API and defaults should stay unchanged. Cover runtime changes to Insets and Mode, restoration on clear and equivalent behavior where control and attached use overlap. Phase order remains open.
 
 ## Research review
 
-The [package comparison](../../.planning/research/STACK.md) distinguishes the pinned SDK from stale local restore outputs. Both source revisions were verified in the upstream Uno repository. Fresh package resolution and device checks remain pending. Bounds, themed bars and scrolling are proposed research groups. Requirements and roadmap approval are still pending.
+The [package comparison](../../.planning/research/STACK.md) distinguishes the pinned SDK from stale local restore outputs. Both source revisions were verified in the upstream Uno repository. Fresh package resolution and device checks remain pending. The broader research remains available for later milestones. The maintainer approved all 14 SafeArea requirements. Roadmap approval remains pending.

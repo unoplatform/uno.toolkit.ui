@@ -2,6 +2,8 @@
 
 **Uno Toolkit.UI** · SafeArea & Edge-to-Edge Modernization · 2026-12-17 · **MEDIUM confidence**
 
+> **Scope update.** The maintainer subsequently narrowed this milestone to the SafeArea API. The [current project scope](../PROJECT.md) supersedes the bar and scrolling proposals below.
+
 ## Executive Summary
 
 The [approved milestone](../PROJECT.md) protects text and touch targets while backgrounds reach the window edges. Start with a page where an obstruction moves from left to right without a resize. The old side should return to its original spacing, navigation actions should remain usable and the first and last items should each be reachable at their respective scroll limits.

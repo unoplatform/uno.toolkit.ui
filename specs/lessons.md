@@ -3,6 +3,10 @@
 Corrections worth not repeating. Newest first. Per `AGENTS.md` §3, corrections that should bind
 every agent on this repo go here (or in `AGENTS.md` / a skill's `SKILL.md`), never in personal memory.
 
+## Separate SafeArea behavior from work on its consumers
+
+When scoping SafeArea, distinguish the API contract from changes to controls that use it. A bar or list can demonstrate an inset problem without bringing its templates, scrolling behavior or virtualization into the milestone. Keep those findings as research until the maintainer selects that work.
+
 ## Uno applies the implicit style underneath an explicit one; keep implicit styles free of visuals
 
 **2026-11-17 — Fluent TabBar (#1327).**

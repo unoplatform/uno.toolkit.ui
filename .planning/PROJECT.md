@@ -2,7 +2,7 @@
 
 ## What This Is
 
-Uno Toolkit.UI provides controls, attached behaviors and theme styles for developers building cross-platform Uno Platform and WinUI apps. The first GSD milestone, **SafeArea & Edge-to-Edge Modernization**, focuses on pages where backgrounds extend to the window edges while text, navigation and touch targets stay accessible.
+Uno Toolkit.UI provides controls, attached behaviors and theme styles for developers building cross-platform Uno Platform and WinUI apps. The first GSD milestone, **SafeArea & Edge-to-Edge Modernization**, focuses on making SafeArea predictable and easy to use as a control or through attached properties.
 
 ## Core Value
 
@@ -21,22 +21,24 @@ These existing capabilities come from the [architecture](codebase/ARCHITECTURE.m
 
 ### Active
 
-The maintainer selected these outcomes. Detailed acceptance criteria, APIs and phase order remain open.
+Keep the public SafeArea API and its defaults unchanged for this milestone. The maintainer approved the [14 requirements](REQUIREMENTS.md). Phase order remains open.
 
 - [ ] Keep insets correct through rotation, resizing, split and freeform windows, folding and unfolding. Cover asymmetric left and right insets, side changes without resizing, right-to-left layouts and nested controls.
-- [ ] Keep NavigationBar and TabBar labels and actions clear of obstructions on all relevant edges. Allow bar surfaces and dividers to reach the window edge without applying an ancestor's inset twice.
-- [ ] At either end of a scroll, keep the corresponding first or last item readable and operable at rest. Allow content to pass beneath transparent bars while scrolling. Cover ScrollViewer, horizontal carousels, ListView, GridView and ItemsRepeater with virtualization.
+- [ ] Preserve minimum spacing in padding and margin modes. Account for protection supplied by ancestors and respect explicit keyboard avoidance through keyboard opening and dismissal.
+- [ ] Let callers change `Insets` and `Mode` at runtime. Restore original spacing on edges or properties SafeArea stops managing, including when protection is cleared.
+- [ ] Verify equivalent edge protection for control and attached use where their contracts overlap. Preserve the control’s existing keyboard-specific template behavior.
+- [ ] Recalculate insets when a control reloads or moves to a new parent. Avoid stale spacing and duplicate subscriptions.
 - [ ] Demonstrate the behavior in shared sample pages and update consumer guidance. Include regression coverage and platform validation with each change.
 
 ### Out of Scope
 
-Retain these research questions for later discussion.
+Defer NavigationBar and TabBar style changes, scrolling features and collection virtualization. Existing consumers can serve as regression cases for SafeArea. Retain the broader [research](research/SUMMARY.md) for later discussion.
 
 - **Additive spacing.** With 16 units of design spacing and a 40-unit inset, the current minimum is 40. An opt-in sum of 56 would need a separate compatibility decision.
 - **Gesture protection.** Separate edge selection from the hazard being avoided. Target controls that support dragging or swiping if native gesture information becomes available. Global gesture padding would move unrelated content.
 - **Contrast treatments.** Pane-specific gradients or scrims need separate visual review to avoid stacked overlays.
 - **Interior reserved regions.** A single rectangle or edge thickness cannot represent multiple camera or fold obstructions. Explore DisplayRegionHelper, TwoPaneView and spanning rectangles for book, tabletop and cover-screen layouts before choosing an API. Let the platform report geometry and the layout decide what moves.
-- **Adaptive bar placement and vertical rails.** Choosing the navigation pattern is a separate control and styling decision. This milestone protects content within existing bars.
+- **Adaptive bar placement and vertical rails.** Choosing the navigation pattern is a separate control and styling decision.
 
 ## Context
 
@@ -52,7 +54,7 @@ Preserve protection against transient rotation mismatches. The [Android transiti
 
 - **Apple.** Verify side status bar changes on iPhone Duo, including transitions without a resize. Compare UIKit safe area insets with the legacy status bar height used for the top edge in `AppleUIKitWindowWrapper.GetVisibleBounds`. Trace `ViewSafeAreaInsetsDidChange` and compare the [iOS TabBar sample](../specs/tabbar-ios-vertical-bar/progress.md) during rotation.
 - **Android.** Check how `NativeWindowWrapper.GetVisualBounds` combines system bars, caption bars and display cutouts. Verify that a status bar background on API 35 or later does not count top padding twice. Exercise gesture and three-button navigation, immersive transitions, landscape cutouts, desktop captions and keyboard overlap. Distinguish drawing insets from gesture regions.
-- **Toolkit.** Audit NavigationBar and Material v2 TabBar styles for top-only or bottom-only protection. Compare insetting the viewport with insetting scrollable content, including recycled items, before proposing API changes.
+- **Toolkit.** Check how developers select edges and spacing with [Insets and Mode](../src/Uno.Toolkit.UI/Controls/SafeArea/SafeArea.Properties.cs). Compare control and attached use, including what happens when settings change or clear.
 
 ### Research sources
 
@@ -71,7 +73,8 @@ Android design references cover [edge-to-edge layouts](https://developer.android
 
 | Decision | Rationale | Outcome |
 | --- | --- | --- |
-| Cover bounds, bars and scrolling together | A correct inset calculation alone cannot ensure that a navigation action or the last list item is reachable. | Scope approved, validation pending |
+| Focus on the SafeArea API | The maintainer narrowed the milestone to predictable behavior for SafeArea callers. | Supersedes the broader research scope |
+| Keep the public API unchanged | Existing edge flags and spacing modes express the selected behavior. Revisit horizontal and vertical aliases separately if needed. | Approved for this milestone |
 | Preserve existing defaults | Applications rely on minimum spacing and nested inset handling. | Compatibility baseline |
 | Carry forward the research as hypotheses | Source inspection leaves device behavior and ownership open. | Evidence pending |
 
@@ -83,4 +86,4 @@ At each milestone boundary, use `$gsd-complete-milestone` to review every sectio
 
 ---
 
-*Last updated 2026-12-17 after first milestone scope approval.*
+*Last updated 2026-12-17 after SafeArea requirements approval.*
