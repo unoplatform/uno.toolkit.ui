@@ -66,21 +66,21 @@ Deferred candidates from [feature research](research/FEATURES.md) require separa
 
 ## Traceability
 
-All 14 approved requirements await roadmap assignment. Checkboxes track verified delivery.
+The [approved roadmap](ROADMAP.md) assigns all 14 approved requirements once. Checkboxes track verified delivery.
 
 | Requirement | Phase | Status |
 | --- | --- | --- |
-| API-01 | — | Pending |
-| API-02 | — | Pending |
-| EDGE-01 | — | Pending |
-| EDGE-02 | — | Pending |
-| EDGE-03 | — | Pending |
-| EDGE-04 | — | Pending |
-| EDGE-05 | — | Pending |
-| SPACE-01 | — | Pending |
-| SPACE-02 | — | Pending |
-| SPACE-03 | — | Pending |
-| KEY-01 | — | Pending |
-| KEY-02 | — | Pending |
-| LIFE-01 | — | Pending |
-| LIFE-02 | — | Pending |
+| API-01 | Phase 1 | Pending |
+| API-02 | Phase 1 | Pending |
+| EDGE-01 | Phase 1 | Pending |
+| EDGE-02 | Phase 2 | Pending |
+| EDGE-03 | Phase 2 | Pending |
+| EDGE-04 | Phase 2 | Pending |
+| EDGE-05 | Phase 2 | Pending |
+| SPACE-01 | Phase 1 | Pending |
+| SPACE-02 | Phase 3 | Pending |
+| SPACE-03 | Phase 3 | Pending |
+| KEY-01 | Phase 4 | Pending |
+| KEY-02 | Phase 4 | Pending |
+| LIFE-01 | Phase 5 | Pending |
+| LIFE-02 | Phase 5 | Pending |

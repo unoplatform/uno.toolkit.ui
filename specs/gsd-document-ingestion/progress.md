@@ -12,7 +12,8 @@
 - [x] Complete [milestone research](../../.planning/research/SUMMARY.md) and verify the ten handoff references.
 - [x] Draft [SafeArea requirements](../../.planning/REQUIREMENTS.md) from the selected API scope and platform research.
 - [x] Review requirements with the maintainer.
-- [ ] Choose the roadmap structure and map each approved requirement to one phase.
+- [x] Map all 14 approved requirements to five vertical phases in the [approved roadmap](../../.planning/ROADMAP.md).
+- [x] Obtain roadmap approval before committing the roadmap and [project state](../../.planning/STATE.md).
 
 ## Review
 
@@ -26,8 +27,8 @@ The [synthesis](../../.planning/intel/SYNTHESIS.md) covers six specifications an
 
 The maintainer narrowed the first milestone to the SafeArea API. Include independent edges, stable bounds transitions, nested spacing, keyboard compatibility and lifecycle reliability. Keep samples, guidance and regression tests focused on these behaviors. Defer bar styles, scrolling features and collection virtualization.
 
-Preserve existing spacing and nested inset behavior by default. The near-square bounds case remains a hypothesis to reproduce. Keep additive spacing, new gesture protection, contrast treatments and interior reserved regions for later discussion. The maintainer confirmed that the public API and defaults should stay unchanged. Cover runtime changes to Insets and Mode, restoration on clear and equivalent behavior where control and attached use overlap. Phase order remains open.
+Preserve existing spacing and nested inset behavior by default. The near-square bounds case remains a hypothesis to reproduce. Keep additive spacing, new gesture protection, contrast treatments and interior reserved regions for later discussion. The maintainer confirmed that the public API and defaults should stay unchanged. Cover runtime changes to Insets and Mode, restoration on clear and equivalent behavior where control and attached use overlap. The maintainer approved the five phases in order.
 
 ## Research review
 
-The [package comparison](../../.planning/research/STACK.md) distinguishes the pinned SDK from stale local restore outputs. Both source revisions were verified in the upstream Uno repository. Fresh package resolution and device checks remain pending. The broader research remains available for later milestones. The maintainer approved all 14 SafeArea requirements. Roadmap approval remains pending.
+The [package comparison](../../.planning/research/STACK.md) distinguishes the pinned SDK from stale local restore outputs. Both source revisions were verified in the upstream Uno repository. Fresh package resolution and device checks remain pending. The broader research remains available for later milestones. The maintainer approved all 14 SafeArea requirements. The approved roadmap maps each requirement once. Phase planning and implementation remain paused.

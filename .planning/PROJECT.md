@@ -21,7 +21,7 @@ These existing capabilities come from the [architecture](codebase/ARCHITECTURE.m
 
 ### Active
 
-Keep the public SafeArea API and its defaults unchanged for this milestone. The maintainer approved the [14 requirements](REQUIREMENTS.md). Phase order remains open.
+Keep the public SafeArea API and its defaults unchanged for this milestone. The maintainer approved the [14 requirements](REQUIREMENTS.md). The [approved roadmap](ROADMAP.md) groups them into five vertical phases.
 
 - [ ] Keep insets correct through rotation, resizing, split and freeform windows, folding and unfolding. Cover asymmetric left and right insets, side changes without resizing, right-to-left layouts and nested controls.
 - [ ] Preserve minimum spacing in padding and margin modes. Account for protection supplied by ancestors and respect explicit keyboard avoidance through keyboard opening and dismissal.
@@ -86,4 +86,4 @@ At each milestone boundary, use `$gsd-complete-milestone` to review every sectio
 
 ---
 
-*Last updated 2026-12-17 after SafeArea requirements approval.*
+*Last updated 2026-12-17 after SafeArea roadmap approval.*
