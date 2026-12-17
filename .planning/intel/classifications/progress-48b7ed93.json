@@ -1,0 +1,22 @@
+{
+  "source_path": "specs/tabbar-ios-vertical-bar/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "TabBar in the iOS vertical bar (iPhone Duo cover screen)",
+  "summary": "Records measurements, documentation updates and simulator validation for placing an icon-only TabBar in the iPhone Duo cover screen’s vertical bar.",
+  "scope": [
+    "TabBar",
+    "iPhone Duo cover screen",
+    "VerticalBarEdge",
+    "SafeArea.WindowInsets",
+    "Material sample"
+  ],
+  "cross_refs": [
+    "doc/controls/walkthroughs/TabBar-and-TabBarItem.howto.md",
+    "doc/controls/TabBarAndTabBarItem.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Despite the specs path, the document reports how-to and sample validation, with observations and open questions."
+}

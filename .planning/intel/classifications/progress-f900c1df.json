@@ -1,0 +1,22 @@
+{
+  "source_path": "specs/uno7-groundwork/progress.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Uno Platform 7.0 groundwork",
+  "summary": "Defines target frameworks, Skia mobile behavior and public API changes for the Toolkit migration to Uno Platform 7.0.",
+  "scope": [
+    "Uno Platform 7.0",
+    "Uno Toolkit",
+    "Skia Android",
+    "Skia iOS",
+    "target frameworks",
+    "ExtendedSplashScreen",
+    "public API removals"
+  ],
+  "cross_refs": [
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1635"
+  ],
+  "locked": false,
+  "precedence": null
+}

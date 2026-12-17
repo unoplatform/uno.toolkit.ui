@@ -1,0 +1,27 @@
+docs:
+  - path: specs/alc-weak-subscription-sweeps/recap.md
+    type: SPEC
+  - path: specs/flexpanel-import/spec.md
+    type: SPEC
+  - path: specs/fluent-styles/progress.md
+    type: SPEC
+  - path: specs/gsd-codebase-map/progress.md
+    type: DOC
+  - path: specs/lessons.md
+    type: DOC
+  - path: specs/safearea-bounds-guard/recap.md
+    type: DOC
+  - path: specs/skeleton/progress.md
+    type: DOC
+  - path: specs/tabbar-infobadge/progress.md
+    type: DOC
+  - path: specs/tabbar-ios-vertical-bar/progress.md
+    type: DOC
+  - path: specs/themes-compatibility/progress.md
+    type: DOC
+  - path: specs/toolkit-wrapper/progress.md
+    type: SPEC
+  - path: specs/uno7-groundwork/progress.md
+    type: SPEC
+  - path: specs/zoomcontentcontrol-refit-on-additionalmargin/spec.md
+    type: SPEC

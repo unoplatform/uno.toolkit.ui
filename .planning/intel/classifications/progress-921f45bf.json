@@ -1,0 +1,20 @@
+{
+  "source_path": "specs/tabbar-infobadge/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "TabBar InfoBadge merge preparation",
+  "summary": "Records TabBar InfoBadge merge preparation, fixes for negative legacy badge values, Simple theme support and desktop runtime test results.",
+  "scope": [
+    "TabBar",
+    "InfoBadge",
+    "Material v2 badge templates",
+    "Simple theme",
+    "badge presenter",
+    "desktop runtime tests"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Despite the specs directory, the file records completed checklists and review results without defining an implementation contract."
+}

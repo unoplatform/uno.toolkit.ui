@@ -1,0 +1,18 @@
+{
+  "source_path": "specs/gsd-codebase-map/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "GSD codebase map",
+  "summary": "Records the creation and verification of seven Toolkit codebase maps for GSD onboarding.",
+  "scope": [
+    "GSD onboarding",
+    "Toolkit repository",
+    "codebase maps",
+    "secret patterns"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Despite its location under specs, the file explicitly identifies itself as an onboarding checklist and records review results."
+}

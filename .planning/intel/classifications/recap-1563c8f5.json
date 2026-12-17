@@ -1,0 +1,20 @@
+{
+  "source_path": "specs/alc-weak-subscription-sweeps/recap.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "ALC Weak-Subscription / Pin Sweeps — Recap",
+  "summary": "Specifies weak event handlers, cache management and teardown behavior for six Toolkit components to prevent leaks in collectible AssemblyLoadContexts.",
+  "scope": [
+    "AssemblyLoadContext",
+    "ResponsiveHelper",
+    "DependencyObjectExtensions",
+    "NavigationBar",
+    "ResponsiveExtension",
+    "FrameworkElementExtensions",
+    "ExtendedSplashScreen"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null
+}

@@ -1,0 +1,29 @@
+{
+  "source_path": "specs/toolkit-wrapper/progress.md",
+  "type": "SPEC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "Toolkit sample wrapper",
+  "summary": "Specifies how the Toolkit wrapper hosts Material, Cupertino and Simple in isolated assembly load contexts and records desktop and WASM verification results.",
+  "scope": [
+    "ToolkitSampleApp",
+    "AssemblyLoadContext",
+    "Material",
+    "Cupertino",
+    "Simple",
+    "Uno runtime",
+    "WASM guest assemblies",
+    "hosting smoke checks"
+  ],
+  "cross_refs": [
+    "README.md",
+    "https://dev.azure.com/uno-platform/Uno%20Platform/_build/results?buildId=236394",
+    "https://github.com/unoplatform/Uno.Themes/pull/1729",
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1654/checks",
+    "https://github.com/unoplatform/uno/issues/24581",
+    "specs/05-alc-wrapper-app/upstream-issues.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "The file includes a progress log, but the design specifies assembly isolation, runtime sharing, guest packaging and deployment constraints."
+}

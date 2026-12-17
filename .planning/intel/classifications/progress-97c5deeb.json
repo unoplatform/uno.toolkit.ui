@@ -1,0 +1,29 @@
+{
+  "source_path": "specs/skeleton/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "SkeletonView — auto-generated placeholders",
+  "summary": "Tracks SkeletonView development, including automatic placeholder generation, FeedView integration, empty lists, shimmer brushes, tests, and review changes.",
+  "scope": [
+    "SkeletonView",
+    "SkeletonPresenter",
+    "Skeleton",
+    "FeedView",
+    "placeholder rows",
+    "shimmer brushes",
+    "runtime tests"
+  ],
+  "cross_refs": [
+    "doc/controls/SkeletonView.md",
+    "doc/controls-styles.md",
+    "doc/Learn/Mvux/FeedView.md",
+    "doc/lightweight-styling.md",
+    "specs/lessons.md",
+    "progress-extensions.md",
+    "SkeletonView.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "The specs path and API details suggest SPEC, but the phased checklist records implementation history, including the later removal of automatic template injection."
+}

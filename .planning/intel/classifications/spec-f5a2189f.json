@@ -1,0 +1,21 @@
+{
+  "source_path": "specs/zoomcontentcontrol-refit-on-additionalmargin/spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Feature: `ZoomContentControl` re-fits/re-centers when `AdditionalMargin` changes",
+  "summary": "Specifies how ZoomContentControl should honor automatic fitting and centering settings, update scrollbars, and raise ViewportSizeChanged when AdditionalMargin changes.",
+  "scope": [
+    "ZoomContentControl",
+    "AdditionalMargin",
+    "AutoFitToCanvas",
+    "AutoCenterContent",
+    "ZoomLevel",
+    "scrollbars",
+    "ViewportSizeChanged",
+    "UpdateScrollDetails"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null
+}

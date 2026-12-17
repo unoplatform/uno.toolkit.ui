@@ -1,0 +1,27 @@
+{
+  "source_path": "specs/lessons.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "Lessons",
+  "summary": "Records repository corrections and explains how to apply lessons from control styling, design reviews, runtime tests, API design and Release builds.",
+  "scope": [
+    "TabBar",
+    "Chip",
+    "NavigationBar",
+    "SkeletonView",
+    "FlexPanel",
+    "implicit styles",
+    "StaticResource",
+    "Generated/mergedpages.xaml"
+  ],
+  "cross_refs": [
+    "AGENTS.md",
+    "SKILL.md",
+    "https://github.com/unoplatform/uno",
+    "doc/controls/AutoLayoutControl.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "The specs directory suggests SPEC, but the dated entries explain past corrections and how to apply them across the repository."
+}

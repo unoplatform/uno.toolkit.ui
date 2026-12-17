@@ -1,0 +1,25 @@
+{
+  "source_path": "specs/themes-compatibility/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "Uno Themes compatibility",
+  "summary": "Tracks Toolkit compatibility changes for Uno Themes font resources, spacing, and density, including regression tests, build validation, and documentation review.",
+  "scope": [
+    "Uno Themes",
+    "Uno Toolkit",
+    "DefaultFontFamily",
+    "DefaultSpacing",
+    "Density",
+    "Simple styles",
+    "ThemeCompatibilityTests"
+  ],
+  "cross_refs": [
+    "https://github.com/unoplatform/Uno.Themes/issues/1709",
+    "https://github.com/unoplatform/Uno.Themes/issues/1688",
+    "artifacts/themes-review/pr-body.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "The specs path and requirements table suggest SPEC, but the table records test evidence within a completed migration checklist and review."
+}

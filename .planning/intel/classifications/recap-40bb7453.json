@@ -1,0 +1,27 @@
+{
+  "source_path": "specs/safearea-bounds-guard/recap.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": true,
+  "title": "SafeArea Bounds-Transition Guard — R&D Recap",
+  "summary": "Traces three fixes for inflated SafeArea insets and dispatcher starvation on Android and iPad, including their root causes and regression tests.",
+  "scope": [
+    "SafeArea.UpdateInsets",
+    "ApplicationView.VisibleBounds",
+    "Window.Bounds",
+    "DispatcherQueue",
+    "Android",
+    "iPad"
+  ],
+  "cross_refs": [
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1554",
+    "https://github.com/unoplatform/dispatchscience-private/issues/74",
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1572",
+    "https://github.com/unoplatform/kahua-private/issues/458",
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1593",
+    "https://github.com/unoplatform/kahua-private/issues/460"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "The specs directory suggests SPEC, but the recap primarily explains the history and rationale of implemented fixes."
+}

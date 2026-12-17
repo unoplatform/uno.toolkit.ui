@@ -1,0 +1,21 @@
+{
+  "source_path": "specs/fluent-styles/progress.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": true,
+  "title": "Fluent default styles: NavigationBar, TabBar, Chip",
+  "summary": "Defines WinUI 3 Fluent default styles for NavigationBar, TabBar and Chip, including theme resources, templates and visual states without public C# API changes.",
+  "scope": [
+    "NavigationBar",
+    "TabBar",
+    "Chip",
+    "ChipGroup",
+    "WinUI 3 Fluent",
+    "lightweight styling keys"
+  ],
+  "cross_refs": [
+    "controls-styles.md"
+  ],
+  "locked": false,
+  "precedence": null
+}
