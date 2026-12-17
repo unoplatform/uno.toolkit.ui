@@ -9,6 +9,7 @@
 - [x] Confirm the intended first milestone scope with the maintainer.
 - [x] Create [PROJECT.md](../../.planning/PROJECT.md) with the approved scope and all ten handoff references.
 - [x] Verify the [workflow settings](../../.planning/config.json) and the three selected pull request sections.
+- [x] Complete [milestone research](../../.planning/research/SUMMARY.md) and verify the ten handoff references.
 - [ ] Carry the external SafeArea research into requirements and roadmap discussions after approval.
 
 ## Review
@@ -24,3 +25,7 @@ The [synthesis](../../.planning/intel/SYNTHESIS.md) covers six specifications an
 The maintainer selected the complete edge-to-edge experience. Keep important text and touch targets clear of system UI while backgrounds extend to the window edges. Cover asymmetric insets, rotation, resizing and fold transitions, NavigationBar and TabBar styles, scrolling and virtualization, samples, documentation and regression tests. Verify that the first and last items remain reachable at rest.
 
 Preserve existing spacing and nested inset behavior by default. The near-square bounds case remains a hypothesis to reproduce. Keep additive spacing, new gesture protection, contrast treatments and interior reserved regions for later discussion. No API or phase sequence has been approved.
+
+## Research review
+
+The [package comparison](../../.planning/research/STACK.md) distinguishes the pinned SDK from stale local restore outputs. Both source revisions were verified in the upstream Uno repository. Fresh package resolution and device checks remain pending. Bounds, themed bars and scrolling are proposed research groups. Requirements and roadmap approval are still pending.
