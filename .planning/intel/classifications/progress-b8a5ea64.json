@@ -1,0 +1,28 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/toolkit-wrapper/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Toolkit sample wrapper",
+  "summary": "Design, plan checklist, review log and verification results for porting the Uno Themes secondary-AssemblyLoadContext sample wrapper host to Uno Toolkit, including known upstream issues.",
+  "scope": [
+    "ToolkitSampleApp wrapper",
+    "AssemblyLoadContext guest hosting",
+    "Material/Cupertino/Simple guests",
+    "ALC reclamation",
+    "hosting smoke test",
+    "WASM publish",
+    "CI deployment",
+    "Uno 7.0.0-dev.2285 retarget"
+  ],
+  "cross_refs": [
+    "https://github.com/unoplatform/uno/issues/24581",
+    "https://github.com/unoplatform/Uno.Themes/pull/1729",
+    "https://github.com/unoplatform/uno.toolkit.ui/pull/1654/checks",
+    "unoplatform/uno-private#2469",
+    "README.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path is under specs/ (strong SPEC heuristic), but content is a progress log: brief design paragraph, checkbox plan, review notes, validation commands and logs. No API/schema/contract tables or ADR Status/Decision/Consequences sections. Classified DOC (context only); SPEC is the competing type."
+}

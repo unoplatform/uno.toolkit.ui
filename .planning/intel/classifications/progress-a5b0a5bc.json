@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/fluent-styles/progress.md",
+  "type": "SPEC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Fluent default styles: NavigationBar, TabBar, Chip",
+  "summary": "Plan, verified facts, design, decisions and status for restyling the default Chip, TabBar and NavigationBar styles to match WinUI Fluent, style-only.",
+  "scope": ["NavigationBar", "TabBar", "Chip", "ChipGroup", "Fluent default styles", "lightweight styling keys", "Material/Simple/Cupertino regression", "QA process"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ gives a SPEC signal, and the Design section defines implementation constraints (metrics, keys, parts to keep). However the file is a working progress/plan log (checklist, decisions, status, open items) with no endpoint/schema tables, so it also resembles a DOC. Chose SPEC per ambiguity rule (higher precedence). No frontmatter. Mentions issues #1325-#1329 but no doc path references."
+}
