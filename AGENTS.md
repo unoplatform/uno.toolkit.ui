@@ -110,7 +110,11 @@ npx @opengsd/gsd-core@latest
 
 The installer asks which runtime to target (Claude Code, Copilot, Codex, and others). The command prefix depends on how GSD was installed: `/gsd-<command>` or `/gsd:<command>` from the installer, `/gsd-core:gsd-<command>` from the Claude Code plugin. This file writes `/gsd-<command>`; use the form your install exposes. Run `/gsd-help` for the full command list. Once a milestone exists, `/gsd-progress` shows where it stands and what to do next.
 
-If GSD is not installed in your runtime, say so before starting non-trivial work instead of hand-writing files under `.planning/`; those files are maintained by the GSD commands.
+GSD is the standard for maintainers' feature work and is recommended, not required, for everyone else. Without it, plan the work in the ordinary way and follow the rest of this file; do not hand-edit files under `.planning/`, which are maintained by the GSD commands.
+
+`.planning/config.json` holds the team defaults (interactive mode, no automatic branching: keep creating your own working branch). Do not change it for personal preference.
+
+`AGENTS.md` stays the only rules file. Do not let GSD generate or update `.claude/CLAUDE.md` (or any other runtime instruction file); skip that step when a GSD command offers it.
 
 ### Flow
 
@@ -130,7 +134,7 @@ While `.planning/ROADMAP.md` does not exist, no milestone has been started: `/gs
 ### Task Management
 
 1. **Plan First**: Plan through GSD (`/gsd-plan-phase`, or `/gsd-quick` for small changes); plans live under `.planning/`, not `specs/`
-2. **Verify Plan**: Check in before starting implementation when a plan changes public API or scope
+2. **Verify Plan**: Check in before starting implementation
 3. **Track Progress**: Let GSD update `STATE.md` and the phase files as work completes; commit `.planning/` changes with the work they describe
 4. **Explain Changes**: High-level summary at each step
 5. **Document Results**: Verification results go in the phase's GSD artifacts; user-facing documentation still goes under `doc/` (see §13)

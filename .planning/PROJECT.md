@@ -110,6 +110,8 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 | One GSD project for the whole Toolkit repo; features and releases become milestones/phases | Toolkit is one product with one public API and release line | — Pending |
 | Initialize without a first milestone; requirements, roadmap and STATE.md deferred until one is chosen | No milestone chosen yet (2026-12-18) | — Pending |
 | Core Value is "fills WinUI's gaps" | Chosen over cross-target consistency and API stability as the tie-breaker; those remain constraints | — Pending |
+| Shared GSD defaults: interactive mode, no automatic branching | `config.json` is shared by everyone; contributors keep their own `dev/...` branches (2026-12-18) | — Pending |
+| GSD is recommended, not required; no generated `.claude/CLAUDE.md` | Public repo with outside contributors; `AGENTS.md` stays the single rules file (2026-12-18) | — Pending |
 | Library TFMs are `net10.0` + `-ios`, `-android`, `-windows10.0.19041` | Confirmed at the ingest conflict gate against `src/tfm-common-winui.props`; supersedes FlexPanel spec FR-8 | ✓ Good |
 | Fluent default styles for Chip/ChipGroup, TabBar, NavigationBar are done | Merged on `main` (#1701, #1702, #1703); the spec's unchecked items are out of date | ✓ Good |
 
