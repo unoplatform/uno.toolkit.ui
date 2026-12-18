@@ -48,11 +48,11 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 
 **Platform and quality**
 
-- ✓ Libraries build for `net10.0`, `net10.0-ios`, `net10.0-android`, `net10.0-windows10.0.19041` and run on Skia desktop, WebAssembly, Android, iOS and Windows — existing
+- ✓ Libraries build for `net10.0`, `net10.0-ios`, `net10.0-android` and `net10.0-windows10.0.19041`; sample heads run on Skia desktop, WebAssembly, Android and iOS (no sample head targets `-windows`) — existing
 - ✓ Built-in accessibility: a custom `AutomationPeer` per interactive control (#1619) — existing
 - ✓ Hot-reload state capture/restore for LoadingView, SkeletonView and TabBar — existing
 - ✓ Trimmable assemblies with annotated attached-DP accessors — existing
-- ✓ Runtime test suite hosted inside the sample apps, run headless in CI — existing
+- ✓ Runtime test suite hosted inside the sample apps, run headless in CI on desktop Skia (the WASM runtime-test job is disabled) — existing
 - ✓ Sample gallery apps per design system (Material, Cupertino, Simple) plus the ThemeWrapper host — existing
 - ✓ Public documentation per control and helper under `doc/` — existing
 
@@ -60,7 +60,7 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 
 <!-- Current scope. Building toward these. -->
 
-(None yet. Active requirements are defined when the first milestone is created with `/gsd:new-milestone`; see Context for known open items carried over from `specs/`.)
+(None yet. Active requirements are defined when the first milestone is created, with `/gsd:new-milestone` or by re-running `/gsd:new-project`, which resumes at requirements; see Context for known open items carried over from `specs/`.)
 
 ### Out of Scope
 
@@ -86,7 +86,7 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 - Toolkit sample wrapper (PR #1654): warning-free full Release build and cleanup pending uno-private#2469.
 - Uno Platform 7.0 groundwork (PR #1635): "Not verified" and "Follow-ups" lists remain.
 - TabBar in the iOS vertical bar: five open questions.
-- Fluent styles: whether Material should get an implicit `ChipGroup` style is undecided.
+- Fluent styles: the spec's question of whether Material should get an implicit `ChipGroup` style has no recorded decision; `src/library/Uno.Toolkit.Material/Styles/Controls/v2/ChipGroup.xaml` defines keyed styles only.
 
 **Known concerns.** Tech debt, known bugs, fragile areas and test-coverage gaps are catalogued in `.planning/codebase/CONCERNS.md` (static reading only; items marked Inference are leads, not confirmed bugs).
 
@@ -108,7 +108,7 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
 | One GSD project for the whole Toolkit repo; features and releases become milestones/phases | Toolkit is one product with one public API and release line | — Pending |
-| Initialize without a first milestone; requirements and roadmap deferred to `/gsd:new-milestone` | No milestone chosen yet (2026-12-18) | — Pending |
+| Initialize without a first milestone; requirements, roadmap and STATE.md deferred until one is chosen | No milestone chosen yet (2026-12-18) | — Pending |
 | Core Value is "fills WinUI's gaps" | Chosen over cross-target consistency and API stability as the tie-breaker; those remain constraints | — Pending |
 | Library TFMs are `net10.0` + `-ios`, `-android`, `-windows10.0.19041` | Confirmed at the ingest conflict gate against `src/tfm-common-winui.props`; supersedes FlexPanel spec FR-8 | ✓ Good |
 | Fluent default styles for Chip/ChipGroup, TabBar, NavigationBar are done | Merged on `main` (#1701, #1702, #1703); the spec's unchecked items are out of date | ✓ Good |
