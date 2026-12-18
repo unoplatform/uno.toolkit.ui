@@ -60,7 +60,7 @@ Toolkit gives Uno app developers the higher-level controls and helpers that WinU
 
 <!-- Current scope. Building toward these. -->
 
-(None yet. Active requirements are defined when the first milestone is created, with `/gsd:new-milestone` or by re-running `/gsd:new-project`, which resumes at requirements; see Context for known open items carried over from `specs/`.)
+(None yet. Active requirements are defined when the first milestone is created, by re-running `/gsd:new-project`, which resumes at requirements (the path `/gsd:progress` routes to in this state); see Context for known open items carried over from `specs/`.)
 
 ### Out of Scope
 

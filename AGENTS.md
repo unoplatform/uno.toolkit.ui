@@ -108,7 +108,7 @@ GSD is installed per developer, not vendored in this repo. Install it once for y
 npx @opengsd/gsd-core@latest
 ```
 
-The installer asks which runtime to target (Claude Code, Copilot, Codex, and others). The command prefix depends on how GSD was installed: `/gsd-<command>` or `/gsd:<command>` from the installer, `/gsd-core:gsd-<command>` from the Claude Code plugin. This file writes `/gsd-<command>`; use the form your install exposes. Run `/gsd-help` for the full command list and `/gsd-progress` to see where the project stands.
+The installer asks which runtime to target (Claude Code, Copilot, Codex, and others). The command prefix depends on how GSD was installed: `/gsd-<command>` or `/gsd:<command>` from the installer, `/gsd-core:gsd-<command>` from the Claude Code plugin. This file writes `/gsd-<command>`; use the form your install exposes. Run `/gsd-help` for the full command list. Once a milestone exists, `/gsd-progress` shows where it stands and what to do next.
 
 If GSD is not installed in your runtime, say so before starting non-trivial work instead of hand-writing files under `.planning/`; those files are maintained by the GSD commands.
 
@@ -116,14 +116,16 @@ If GSD is not installed in your runtime, say so before starting non-trivial work
 
 | Step | Command | Result |
 |------|---------|--------|
-| Start a body of work | `/gsd-new-milestone` | `REQUIREMENTS.md`, `ROADMAP.md` and `STATE.md` for the milestone |
+| Start a body of work (after the first milestone) | `/gsd-new-milestone` | `REQUIREMENTS.md`, `ROADMAP.md` and `STATE.md` for the milestone |
 | Clarify a phase | `/gsd-discuss-phase <n>` | Phase context and decisions |
 | Plan a phase | `/gsd-plan-phase <n>` | Checked, task-level plans under `.planning/phases/` |
 | Build a phase | `/gsd-execute-phase <n>` | Atomic commits, progress tracked in `STATE.md` |
 | Verify a phase | `/gsd-verify-work` | Evidence that the phase goal is met |
 | Small change outside the roadmap | `/gsd-quick` | Planned and committed without a phase |
 
-The project is initialised (`.planning/PROJECT.md`, `.planning/config.json`). Do not run `/gsd-new-project` to start a feature; one GSD project covers the whole repo, and features are milestones or phases inside it.
+One GSD project covers the whole repo (`.planning/PROJECT.md`, `.planning/config.json`); features are milestones or phases inside it, never separate projects.
+
+While `.planning/ROADMAP.md` does not exist, no milestone has been started: `/gsd-progress` reports the initialisation as incomplete and points to `/gsd-new-project`, which keeps the existing `PROJECT.md` and resumes at requirements to create the first milestone. Choosing a milestone's scope is a maintainer decision, so ask before starting one. Once a roadmap exists, do not run `/gsd-new-project` again; use `/gsd-new-milestone` for the next body of work.
 
 ### Task Management
 
