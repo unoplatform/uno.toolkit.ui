@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/skeleton/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "SkeletonView — auto-generated placeholders",
+  "summary": "Phased plan and progress log for SkeletonView, covering design notes, checklist tasks, test and build results, and known limitations.",
+  "scope": ["SkeletonView", "SkeletonPresenter", "Skeleton attached properties", "FeedView skeleton injection", "list stand-in rows", "shimmer animation", "runtime tests", "documentation and samples"],
+  "cross_refs": ["doc/controls/SkeletonView.md", "doc/controls-styles.md"],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path matches specs/ (SPEC heuristic) but content is a checklist-style progress tracker with review notes and design rationale, with no endpoint/schema/contract tables, no ADR Status/Decision/Consequences, and no user stories or acceptance criteria. Phase 7 contains a design section that is SPEC-like. Classified as DOC (context only); user may type-tag via manifest if it should be treated as a SPEC."
+}

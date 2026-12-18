@@ -1,0 +1,34 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/lessons.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Lessons",
+  "summary": "Newest-first log of agent corrections and postmortems for the repo, each with context and how-to-apply rules covering Uno styling, builds, tests, CI and documentation ownership.",
+  "scope": [
+    "agent lessons",
+    "postmortems",
+    "Uno styles and templates",
+    "TabBar",
+    "NavigationBar",
+    "FlexPanel",
+    "AutoLayout",
+    "runtime tests",
+    "hot reload",
+    "Uno 7 retarget",
+    "Generated/mergedpages.xaml",
+    "C# Markup generator",
+    "documentation ownership"
+  ],
+  "cross_refs": [
+    "AGENTS.md",
+    "specs/flexpanel-import/",
+    "build/workflow/scripts/linux-skia-runtime-tests.sh",
+    "src/Uno.Toolkit.UI/Generated/mergedpages.xaml",
+    "doc/controls/AutoLayoutControl.md",
+    "Uno.Toolkit.Simple/Styles/Controls/NavigationBar.xaml"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path is under specs/, a strong SPEC filename heuristic, but content is prose postmortems and how-to-apply guidance with no schemas, endpoint tables or contracts. No ADR status or PRD user stories. Content analysis chosen over path heuristic: DOC. Some rules are prescriptive guardrails but are not a single locked decision."
+}

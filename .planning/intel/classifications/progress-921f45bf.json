@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/tabbar-infobadge/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "TabBar InfoBadge merge preparation",
+  "summary": "Progress checklist and review notes for merging PR #1142 (TabBar InfoBadge) and a Simple Theme follow-up, with test and build results.",
+  "scope": ["TabBar", "InfoBadge", "PR #1142", "Material v2 badge templates", "Simple Theme", "runtime tests", "negative badge values"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path matches **/specs/** (SPEC heuristic), but content is a task checklist with review log: no endpoint/schema/contract tables, no ADR Decision/Consequences, no user stories or acceptance criteria. Classified as DOC (supporting context). SPEC is the competing type."
+}

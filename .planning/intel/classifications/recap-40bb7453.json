@@ -1,0 +1,17 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/safearea-bounds-guard/recap.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "SafeArea Bounds-Transition Guard — R&D Recap",
+  "summary": "Retrospective of three PRs fixing a SafeArea.UpdateInsets bounds-transition race on Android/iOS, with root causes, final guard logic, test coverage and design decisions.",
+  "scope": ["SafeArea", "UpdateInsets", "bounds-transition guard", "ApplicationView.VisibleBounds", "Window.Bounds", "Android", "iPad", "DispatcherQueue", "Uno Platform 7 Skia Android", "runtime tests"],
+  "cross_refs": [
+    "src/Uno.Toolkit.UI/Controls/SafeArea/SafeArea.cs",
+    "src/Uno.Toolkit.RuntimeTests/Tests/SafeAreaTests.cs",
+    "samples/Uno.Toolkit.Samples/Content/TestPages/CameraSafeAreaTestPage.WinUI.xaml"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ is a weak SPEC signal, but content is a prose retrospective (problem chain, regression analysis, design decisions) with no endpoint/schema/contract tables, no Status/Decision/Consequences ADR structure, and no user stories. Classified DOC; SPEC is the competing type (describes guard invariant and logic). Cross-refs are source/test paths, not docs; PR and issue URLs omitted."
+}

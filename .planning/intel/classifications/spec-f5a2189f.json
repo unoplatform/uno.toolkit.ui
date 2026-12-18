@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/zoomcontentcontrol-refit-on-additionalmargin/spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": false,
+  "title": "Feature: `ZoomContentControl` re-fits/re-centers when `AdditionalMargin` changes",
+  "summary": "Specifies that changing ZoomContentControl.AdditionalMargin must re-run the auto fit/center pass via UpdateScrollDetails, with requirements FR-1 to FR-4 and runtime tests.",
+  "scope": ["ZoomContentControl", "AdditionalMargin", "AutoFitToCanvas", "AutoCenterContent", "UpdateScrollDetails", "ViewportSizeChanged", "scrollbars"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": ""
+}

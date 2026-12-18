@@ -1,0 +1,23 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/flexpanel-import/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Progress: Yoga-backed `FlexPanel` import",
+  "summary": "Phase-by-phase progress log for importing the Yoga layout engine and building FlexPanel, with test results, findings that amend the spec, and review outcomes.",
+  "scope": ["FlexPanel", "Yoga layout engine", "vendored import", "tier-1 conformance tests", "FlexPanel adapter", "sample and docs", "PR #1639 review"],
+  "cross_refs": [
+    "./spec.md",
+    "./spec.md#review-amendments-pr-1639",
+    "../../src/Uno.Toolkit.UI/Layout/Yoga/README.md",
+    "specs/lessons.md",
+    "build/workflow/stage-runtime-tests.yml",
+    "doc/controls/FlexPanel.md",
+    "doc/controls/walkthroughs/FlexPanel.howto.md",
+    "doc/toc.yml",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ is a SPEC heuristic signal, but content is a status tracker and measurement log (phase table, test counts, findings, handoff notes), not a contract or spec. No ADR, PRD or SPEC hallmarks. Classified DOC; it references decisions (D2-D9) and requirements (FR-*, NFR-*) that live in the sibling spec.md. Synthesizer should treat it as context."
+}

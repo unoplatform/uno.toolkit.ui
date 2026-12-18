@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/uno7-groundwork/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Uno Platform 7.0 groundwork",
+  "summary": "Progress tracker for the Uno 7.0 groundwork branch: target framework decisions, completed tasks, verification results and mobile port slices.",
+  "scope": ["Uno Platform 7.0", "target frameworks", "Skia Android/iOS", "ExtendedSplashScreen", "NavigationBar", "ShadowContainer", "CI SDK pinning", "mobile port"],
+  "cross_refs": ["https://github.com/unoplatform/uno.toolkit.ui/pull/1635"],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ is a weak SPEC signal, but content is a work-in-progress log with a Decisions list and checklists, not API/schema contracts. No frontmatter or Status field. Classified as DOC; the Decisions section may be worth treating as context for ADR-like choices."
+}

@@ -1,0 +1,19 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/flexpanel-import/spec.md",
+  "type": "SPEC",
+  "confidence": "high",
+  "manifest_override": false,
+  "title": "Feature: Import the Yoga-backed `FlexPanel` into `Uno.Toolkit.UI`",
+  "summary": "Technical specification for importing Microsoft Reactor's Yoga flexbox engine and a FlexPanel adapter as a new additive control, with public API, AutoLayout coverage audit and mapping rules.",
+  "scope": ["FlexPanel", "Yoga engine", "Uno.Toolkit.UI", "AutoLayout", "flexbox", "public API", "attached properties", "vendored code"],
+  "cross_refs": [
+    "src/Uno.Toolkit.RuntimeTests/Tests/AutoLayoutTest.cs",
+    "doc/controls/AutoLayoutControl.md",
+    "doc/controls/walkthroughs/AutoLayout.howto.md",
+    "samples/Uno.Toolkit.Samples/Content/Controls/AutoLayoutPage.xaml",
+    "src/Reactor/Elements/FlexExtensions.cs"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": ""
+}

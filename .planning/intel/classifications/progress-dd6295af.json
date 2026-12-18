@@ -1,0 +1,13 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/themes-compatibility/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "Uno Themes compatibility",
+  "summary": "Progress log and validation record for adapting Toolkit to breaking Uno Themes changes: plan checklist, runtime test results, build outcomes, and PR review follow-up.",
+  "scope": ["Uno Themes compatibility", "DefaultFontFamily", "DefaultSpacing", "density", "Simple font resources", "ThemeCompatibilityTests", "runtime tests", "Release builds", "PR #1636"],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ is a SPEC heuristic signal, but content is a task checklist and validation log with no API/schema/contract hallmarks, no decision record, and no user stories. Classified as DOC (context only). Scope section lists upstream change references (Uno.Themes #1701, #1710, #1707, #1716, #1715), not local doc paths."
+}

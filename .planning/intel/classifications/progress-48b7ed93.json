@@ -1,0 +1,17 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/tabbar-ios-vertical-bar/progress.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "TabBar in the iOS vertical bar (iPhone Duo cover screen)",
+  "summary": "Progress log for documenting and sampling a TabBar layout in the iOS 27.1 vertical bar, with context measurements, checklist, review findings and open questions.",
+  "scope": ["TabBar", "iOS vertical bar", "iPhone Duo cover screen", "SafeArea", "VerticalBarEdge", "how-to documentation", "Material sample"],
+  "cross_refs": [
+    "doc/controls/walkthroughs/TabBar-and-TabBarItem.howto.md",
+    "doc/controls/TabBarAndTabBarItem.md",
+    "doc/assets/tabbar-ios-vertical-bar-*.png"
+  ],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path is under specs/ (heuristic SPEC signal), but content is a work-progress document (context, plan checklist, review, open questions) with no endpoint/schema contracts, no user stories/acceptance criteria and no Decision/Consequences sections. Classified as DOC; SPEC is the competing type."
+}
