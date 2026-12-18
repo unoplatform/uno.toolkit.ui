@@ -79,6 +79,18 @@ Contribute to Uno in your browser using [GitPod.io](https://gitpod.io), follow [
 
 Be also mindful of our [Code of Conduct](CODE_OF_CONDUCT.md).
 
+### Developing with AI agents
+
+Agent-assisted work in this repository follows [AGENTS.md](AGENTS.md), which holds the coding, testing and review rules every agent must apply.
+
+Feature work is planned and tracked with [GSD Core](https://github.com/open-gsd/gsd-core). To get set up:
+
+1. Install GSD for your agent runtime (Node.js required): `npx @opengsd/gsd-core@latest`
+2. Open the repository in your agent and run `/gsd-progress` to see where the project stands.
+3. Follow the command flow in the "Planning with GSD" section of [AGENTS.md](AGENTS.md).
+
+The shared project context lives under `.planning/`, starting with `.planning/PROJECT.md`.
+
 ## Acknowledgments
 
 - [Uno Platform](https://platform.uno)
