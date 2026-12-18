@@ -26,10 +26,10 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
 ## Implementation Decisions
 
 ### Carried forward (locked at project level, not re-discussed)
-- **D-01:** The public API, flag values and defaults stay unchanged: `Insets=None` and `Mode=Padding`. `VisibleBounds` selects the four physical edges, and `All` adds `SoftInput`. Do not add flags, aliases or opt-in spacing. — **Reversibility:** one-way — Changing the published `InsetMask` or `InsetMode` contract breaks existing XAML and C# callers.
+- **D-01:** The public API, flag values and defaults stay unchanged: `Insets=None` and `Mode=Padding`. `VisibleBounds` selects the four physical edges, and `All` adds `SoftInput`. Do not add flags, aliases or opt-in spacing.
 - **D-02:** Each selected edge uses the greater of its original spacing and its remaining overlap. The two are never added. With 40 units of overlap and 16 units of original spacing, the result is 40. If a parent clears 24, the child keeps 16. Full parent protection adds nothing.
 - **D-03:** `Left`, `Right`, `Top` and `Bottom` name **physical** screen edges in both left-to-right and right-to-left layouts.
-- **D-04:** Every fix follows red/fix/green: a failing sample-hosted MSTest comes first, then the fix, then a passing rerun. The test stays as regression coverage.
+- **D-04 [informational]:** Every fix follows red/fix/green: a failing sample-hosted MSTest comes first, then the fix, then a passing rerun. The test stays as regression coverage.
 
 ### Evidence bar
 - **D-05:** Hosted runtime tests on **Desktop and WebAssembly** carry the Phase 1 geometry, with obstructions simulated through the internal `SafeArea.SafeAreaOverride`. One spot check per mobile platform then confirms that real insets reach the same code path. The full device matrix (rotation, cutouts, navigation modes, iPhone Duo side changes) waits for Phase 2.
@@ -39,7 +39,7 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
   - the applied `Padding` or `Margin` `Thickness` has the expected value.
 
   The rendered check catches RTL mirroring and template-path errors that a Thickness-only check misses. The Thickness check gives diagnostic detail when a test fails.
-- **D-08:** Record any check that cannot run in a gap table in the phase `VERIFICATION.md`, for example a simulator limitation or a WASM runner restriction. Give each row the check, the target, the result or the reason it was not run, and a follow-up. Do not put this table in the consumer guide or only in the PR body.
+- **D-08 [informational]:** Record any check that cannot run in a gap table in the phase `VERIFICATION.md`, for example a simulator limitation or a WASM runner restriction. Give each row the check, the target, the result or the reason it was not run, and a follow-up. Do not put this table in the consumer guide or only in the PR body.
 
 ### Sample shape
 - **D-09:** Add **one new nested sample page** that shows the SafeArea control and an attached SafeArea, for example on a `Border`, **side by side**. Both get the same settings and the same simulated obstruction, so any parity difference is visible. Keep the two existing nested pages unchanged, including their navigation and AutomationIds. Add a launch button on `SafeAreaSamplePage` next to the existing ones.
@@ -49,12 +49,12 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
   - **parent protection**: an adjustable spacing on a parent that wraps both forms, to show ancestor clearance;
   - a **live readout** under each form of the applied Thickness and the measured clearance of the content.
 - **D-11:** Any change to edges, mode or original spacing **rebuilds both demo elements** with the new settings, rather than changing loaded elements in place. The Phase 1 demo then shows settled geometry only and does not depend on Phase 3 runtime-change behavior (SPACE-02/03). Phase 3 can add a "live" mode to the same page later.
-- **D-12:** The side-by-side layout is a **reusable fixture under `src/Uno.Toolkit.RuntimeTests/Tests/TestPages/`**. The Phase 1 runtime tests host it directly, and the sample page wraps it with its controls, so the tests and the sample use the same geometry. The sample apps already reference `Uno.Toolkit.RuntimeTests.csproj`.
+- **D-12:** The side-by-side layout is a **reusable fixture under `src/Uno.Toolkit.RuntimeTests/Tests/TestPages/`**. The Phase 1 runtime tests host it directly, and the sample page wraps it with its controls, so the tests and the sample use the same geometry. All three sample heads (Material, Cupertino, Simple) already reference `Uno.Toolkit.RuntimeTests.csproj` with no condition.
 
 ### Claude's Discretion
 - **Control/attached parity details (API-02).** The user did not discuss this, so research and planning decide it. Constraints:
   - compare by the **rendered content rectangle**, per D-07;
-  - "both forms support the operation" means attached targets whose padding `PaddingHelper` can read and write, which are `Grid`, `StackPanel`, `Control`, `ContentPresenter` and `Border`, plus Margin mode on any `FrameworkElement`;
+  - "both forms support the operation" means attached targets that `PaddingHelper.TryUpdatePadding` accepts in Padding mode, plus Margin mode on any `FrameworkElement`. `TryUpdatePadding` has a fast path for `Grid`, `StackPanel`, `Control`, `ContentPresenter` and `Border`, and a fallback that looks up a `Padding` dependency property on any other `FrameworkElement`. Targets with neither (for example `Image` or `Canvas`) are silently not updated;
   - the control's `SoftInput` template path, which wraps content in a `ScrollViewer`, is excluded from parity, as API-02 allows.
 
   Whether an unsupported padding target should get an additive warning log is up to the planner. It must stay within D-01: no behavior or API change.
@@ -78,7 +78,7 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
 - `src/Uno.Toolkit.UI/Controls/SafeArea/SafeArea.cs`: `UpdateInsets`, `CalculateVisibilityInsets`, `CalculateAppliedInsets`, `ApplyInsets`, `GetRelativeBounds` and `UpdateSafeAreaOverride`.
 - `src/Uno.Toolkit.UI/Controls/SafeArea/SafeArea.Properties.cs`: the public `Insets` and `Mode` DPs and the internal `SafeAreaOverride` DP.
 - `src/Uno.Toolkit.UI/Controls/SafeArea/SafeArea.xaml`: the control template. `Padding` maps to `SafeAreaPresenter.Margin`, and the `SoftInput` state switches to a `ScrollViewer` presenter.
-- `src/Uno.Toolkit.UI/Helpers/PaddingHelper.cs`: which owner types can take padding.
+- `src/Uno.Toolkit.UI/Helpers/PaddingHelper.cs`: which owner types can take padding. It has a typed fast path and a fallback that looks up a `Padding` dependency property.
 
 ### Tests and samples
 - `src/Uno.Toolkit.RuntimeTests/Tests/SafeAreaTests.cs`: the existing coverage. This includes the skipped `NestedSafeArea_ApplyCount`, which uses `SafeAreaOverride` on nested grids, and the `SystemBars_*` cases.
@@ -103,7 +103,7 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
 ### Reusable Assets
 - `SafeArea.SafeAreaOverride` (internal attached DP): simulates an obstruction per element by synthesizing visible bounds from `XamlWindow.Current.Bounds`. It is visible to `Uno.Toolkit.RuntimeTests` and the sample apps through `InternalsVisibleTo`, and the existing nested sample pages already use it.
 - `SafeAreaDetails.EffectiveInsetsApplied` (internal event) and the DEBUG test hooks (`TestHook_InvokeUpdateInsets` and others): observe and drive inset application in tests.
-- `PaddingHelper.TryGetPadding` / `TryUpdatePadding`: decides which owner types the attached Padding mode can affect.
+- `PaddingHelper.TryUpdatePadding`: decides which owner types the attached Padding mode can affect. It has a typed fast path for five types and a fallback that looks up a `Padding` dependency property.
 
 ### Established Patterns
 - **How ancestor clearance is measured:** `CalculateVisibilityInsets` uses `Math.Min(visibleEdge − controlEdge, windowInset)` with the control's on-screen rectangle (`TransformToVisual(null)`). So any ancestor spacing counts toward clearance, whether a parent SafeArea, a plain Margin or alignment. This matches SPACE-01's "remaining overlap".
@@ -112,7 +112,7 @@ Phase 1 covers **static, settled geometry only**. Later phases cover the rest:
 - Insets are snapped to physical pixels (`SnapToPhysicalPixels`) before being applied. Tests should compare with a pixel tolerance or with snapped expectations.
 
 ### Research Flags (for the phase researcher)
-- **RTL is not handled anywhere today.** Neither the SafeArea source, the tests nor `doc/controls/SafeArea.md` mention `FlowDirection` or RTL. Under `FlowDirection=RightToLeft`, WinUI mirrors `Thickness.Left` and `Thickness.Right`, and `TransformToVisual` bounds may also be affected. Check whether a physical-left obstruction currently pads the visual right, and how original spacing pairs with physical edges in RTL. EDGE-01 and D-03 require physical-edge behavior.
+- **RTL is not handled anywhere today.** Neither the SafeArea source, the tests nor `doc/controls/SafeArea.md` mention `FlowDirection` or RTL. Hypothesis, not yet verified on Uno's Skia renderer: under `FlowDirection=RightToLeft`, `Thickness.Left` and `Thickness.Right` are mirrored, and `TransformToVisual` bounds may also be affected. Check whether a physical-left obstruction currently pads the visual right, and how original spacing pairs with physical edges in RTL. EDGE-01 and D-03 require physical-edge behavior.
 - **Orientation check:** `AreBoundsAspectRatiosConsistent` reads the real `ApplicationView.VisibleBounds` and `Window.Bounds`, not the override. Phase 1 override-driven tests are unaffected unless the host window itself is near-square. Phase 2 owns any fix (see PITFALLS §1).
 - The skipped `NestedSafeArea_ApplyCount` covers nested ancestor protection. Find out why it fails since the net9 bump before deciding whether to restore it.
 
