@@ -19,14 +19,16 @@ namespace Uno.Toolkit.RuntimeTests.Tests;
 [RunsOnUIThread]
 public sealed class CardContentControlDefaultStyleTests
 {
-	// The prefixed keys: an unprefixed alias only resolves once its theme is in the app resources.
-	private const string MaterialFilledStyleKey = "MaterialFilledCardContentControlStyle";
-	private const string MaterialOutlinedStyleKey = "MaterialOutlinedCardContentControlStyle";
-	private const string MaterialElevatedStyleKey = "MaterialElevatedCardContentControlStyle";
-	private const string SimpleFilledStyleKey = "SimpleFilledCardContentControlStyle";
-	private const string SimpleOutlinedStyleKey = "SimpleOutlinedCardContentControlStyle";
-	private const string SimpleElevatedStyleKey = "SimpleElevatedCardContentControlStyle";
-	private const string TemplateRootName = "GridRoot";
+	private static class StyleKeys
+	{
+		// The prefixed keys: an unprefixed alias only resolves once its theme is in the app resources.
+		public const string MaterialFilled = "MaterialFilledCardContentControlStyle";
+		public const string MaterialOutlined = "MaterialOutlinedCardContentControlStyle";
+		public const string MaterialElevated = "MaterialElevatedCardContentControlStyle";
+		public const string SimpleFilled = "SimpleFilledCardContentControlStyle";
+		public const string SimpleOutlined = "SimpleOutlinedCardContentControlStyle";
+		public const string SimpleElevated = "SimpleElevatedCardContentControlStyle";
+	}
 
 	[TestCleanup]
 	public async Task Cleanup()
@@ -36,8 +38,8 @@ public sealed class CardContentControlDefaultStyleTests
 	}
 
 	[TestMethod]
-	[DataRow("Material", MaterialFilledStyleKey)]
-	[DataRow("Simple", SimpleFilledStyleKey)]
+	[DataRow("Material", StyleKeys.MaterialFilled)]
+	[DataRow("Simple", StyleKeys.SimpleFilled)]
 	public async Task When_NoStyle_CardIsDrawnAsFilled(string designSystem, string filledStyleKey)
 	{
 		var theme = CreateTheme(designSystem);
@@ -49,19 +51,19 @@ public sealed class CardContentControlDefaultStyleTests
 
 		await UnitTestUIContentHelperEx.SetContentAndWait(root);
 
-		Assert.IsNotNull(TemplateRoot(unstyledCard), "A card without a Style must get a template.");
+		Assert.IsTrue(unstyledCard.GetTemplateRoot() is Grid { Name: "GridRoot" }, "The template root must be the Grid named GridRoot.");
 		Assert.IsTrue(unstyledCard.ActualWidth > 0 && unstyledCard.ActualHeight > 0, "A card without a Style must be laid out.");
-		Assert.AreEqual(TemplateShape(filledCard), TemplateShape(unstyledCard), "Template");
+		AssertSameVisualTree(filledCard, unstyledCard);
 		Assert.AreEqual(filledCard.CornerRadius, unstyledCard.CornerRadius, "CornerRadius");
 		Assert.AreEqual(filledCard.BorderThickness, unstyledCard.BorderThickness, "BorderThickness");
 		Assert.AreEqual(ColorOf(filledCard.Background), ColorOf(unstyledCard.Background), "Background");
 	}
 
 	[TestMethod]
-	[DataRow("Material", MaterialOutlinedStyleKey)]
-	[DataRow("Material", MaterialElevatedStyleKey)]
-	[DataRow("Simple", SimpleOutlinedStyleKey)]
-	[DataRow("Simple", SimpleElevatedStyleKey)]
+	[DataRow("Material", StyleKeys.MaterialOutlined)]
+	[DataRow("Material", StyleKeys.MaterialElevated)]
+	[DataRow("Simple", StyleKeys.SimpleOutlined)]
+	[DataRow("Simple", StyleKeys.SimpleElevated)]
 	public void When_DesignSystemLoaded_ImplicitStyleSetsOnlyWhatTheOtherCardStylesSet(string designSystem, string otherStyleKey)
 	{
 		// On Uno the implicit style sits under an explicit one, so a property it sets reaches every card whose own style leaves it unset.
@@ -69,7 +71,7 @@ public sealed class CardContentControlDefaultStyleTests
 		Assert.IsTrue(theme.TryGetValue(typeof(CardContentControl), out var value) && value is Style, $"{designSystem} must define an implicit CardContentControl style.");
 		var setByOtherStyle = SetProperties((Style)theme[otherStyleKey]);
 		// The Material elevated template draws no border.
-		if (otherStyleKey == MaterialElevatedStyleKey)
+		if (otherStyleKey == StyleKeys.MaterialElevated)
 		{
 			setByOtherStyle.Add(Control.BorderBrushProperty);
 		}
@@ -90,23 +92,26 @@ public sealed class CardContentControlDefaultStyleTests
 		var properties = new HashSet<DependencyProperty>();
 		for (var current = (Style?)style; current is not null; current = current.BasedOn)
 		{
-			foreach (var setter in current.Setters.OfType<Setter>())
-			{
-				if (setter.Property is { } property)
-				{
-					properties.Add(property);
-				}
-			}
+			properties.UnionWith(current.Setters.OfType<Setter>()
+				.Select(setter => setter.Property)
+				.OfType<DependencyProperty>());
 		}
 
 		return properties;
 	}
 
-	private static Grid? TemplateRoot(CardContentControl card)
-		=> card.GetDescendants().OfType<Grid>().FirstOrDefault(x => x.Name == TemplateRootName);
+	private static void AssertSameVisualTree(DependencyObject expected, DependencyObject actual)
+	{
+		Assert.AreEqual(expected.GetType(), actual.GetType(), "Visual type");
+		Assert.AreEqual((expected as FrameworkElement)?.Name, (actual as FrameworkElement)?.Name, "Element name");
 
-	private static string TemplateShape(CardContentControl card)
-		=> string.Join("/", card.GetDescendants().OfType<FrameworkElement>().Take(4).Select(x => $"{x.GetType().Name}#{x.Name}"));
+		var childCount = VisualTreeHelper.GetChildrenCount(expected);
+		Assert.AreEqual(childCount, VisualTreeHelper.GetChildrenCount(actual), $"Child count of {expected.GetType().Name}");
+		for (var i = 0; i < childCount; i++)
+		{
+			AssertSameVisualTree(VisualTreeHelper.GetChild(expected, i), VisualTreeHelper.GetChild(actual, i));
+		}
+	}
 
 	private static Windows.UI.Color ColorOf(Brush? brush)
 	{
