@@ -10,7 +10,7 @@
 	  mc:Ignorable="d">
 
 	<sample:SamplePageLayout>
-		<sample:SamplePageLayout.M3MaterialTemplate>
+		<sample:SamplePageLayout.MaterialTemplate>
 			<DataTemplate>
 				<StackPanel>
 
@@ -112,7 +112,7 @@
 
 				</StackPanel>
 			</DataTemplate>
-		</sample:SamplePageLayout.M3MaterialTemplate>
+		</sample:SamplePageLayout.MaterialTemplate>
 
 		<sample:SamplePageLayout.CupertinoTemplate>
 			<DataTemplate>

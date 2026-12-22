@@ -78,7 +78,7 @@
 				</ScrollViewer>
 			</DataTemplate>
 		</sample:SamplePageLayout.FluentTemplate>
-		<sample:SamplePageLayout.M3MaterialTemplate>
+		<sample:SamplePageLayout.MaterialTemplate>
 			<DataTemplate>
 				<StackPanel Margin="50"
 							Spacing="8">
@@ -119,6 +119,6 @@
 					</Button>
 				</StackPanel>
 			</DataTemplate>
-		</sample:SamplePageLayout.M3MaterialTemplate>
+		</sample:SamplePageLayout.MaterialTemplate>
 	</sample:SamplePageLayout>
 </Page>

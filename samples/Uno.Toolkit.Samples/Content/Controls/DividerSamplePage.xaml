@@ -113,7 +113,7 @@
 
 	<Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 		<sample:SamplePageLayout>
-			<sample:SamplePageLayout.M3MaterialTemplate>
+			<sample:SamplePageLayout.MaterialTemplate>
 				<DataTemplate>
 					<StackPanel Padding="0,8">
 
@@ -183,7 +183,7 @@
 						</ListView>
 					</StackPanel>
 				</DataTemplate>
-			</sample:SamplePageLayout.M3MaterialTemplate>
+			</sample:SamplePageLayout.MaterialTemplate>
 		</sample:SamplePageLayout>
 	</Grid>
 </Page>

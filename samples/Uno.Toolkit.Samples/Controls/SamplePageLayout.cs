@@ -34,7 +34,7 @@ namespace Uno.Toolkit.Samples
 
 		private IReadOnlyCollection<LayoutModeMapping> LayoutModeMappings => new List<LayoutModeMapping>
 		{
-			new LayoutModeMapping(Design.Material, () => !IsDesignAgnostic, _materialRadioButton, _stickyMaterialRadioButton, VisualStateMaterial, M3MaterialTemplate),
+			new LayoutModeMapping(Design.Material, () => !IsDesignAgnostic, _materialRadioButton, _stickyMaterialRadioButton, VisualStateMaterial, MaterialTemplate),
 			new LayoutModeMapping(Design.Cupertino, () => !IsDesignAgnostic, _cupertinoRadioButton, _stickyCupertinoRadioButton, VisualStateCupertino, CupertinoTemplate),
 			new LayoutModeMapping(Design.Fluent, () => !IsDesignAgnostic, _fluentRadioButton, _stickyFluentRadioButton, VisualStateFluent, FluentTemplate),
 			new LayoutModeMapping(Design.Agnostic, () => IsDesignAgnostic, null, null, VisualStateAgnostic, DesignAgnosticTemplate),
@@ -161,7 +161,7 @@ namespace Uno.Toolkit.Samples
 			// so no "Material"/"Cupertino" tabs appear
 			if (!IsDesignAgnostic && DesignAgnosticTemplate == null)
 			{
-				DesignAgnosticTemplate = M3MaterialTemplate ?? CupertinoTemplate;
+				DesignAgnosticTemplate = MaterialTemplate ?? CupertinoTemplate;
 			}
 			if (DesignAgnosticTemplate != null)
 			{

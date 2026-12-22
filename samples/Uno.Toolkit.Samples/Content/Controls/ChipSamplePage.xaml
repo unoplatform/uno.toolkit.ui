@@ -34,7 +34,7 @@
 
 	<Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 		<sample:SamplePageLayout>
-			<sample:SamplePageLayout.M3MaterialTemplate>
+			<sample:SamplePageLayout.MaterialTemplate>
 				<DataTemplate>
 					<StackPanel>
 						<!--  M3MaterialInputChipStyle  -->
@@ -472,7 +472,7 @@
 						</ScrollViewer>
 					</StackPanel>
 				</DataTemplate>
-			</sample:SamplePageLayout.M3MaterialTemplate>
+			</sample:SamplePageLayout.MaterialTemplate>
 
 			<sample:SamplePageLayout.FluentTemplate>
 				<DataTemplate>

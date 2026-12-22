@@ -24,7 +24,7 @@
 	</Page.Resources>
 
 	<sample:SamplePageLayout>
-		<sample:SamplePageLayout.M3MaterialTemplate>
+		<sample:SamplePageLayout.MaterialTemplate>
 			<DataTemplate>
 				<StackPanel Padding="0,20"
 							Spacing="20">
@@ -654,7 +654,7 @@
 					<!--#endregion-->
 				</StackPanel>
 			</DataTemplate>
-		</sample:SamplePageLayout.M3MaterialTemplate>
+		</sample:SamplePageLayout.MaterialTemplate>
 
 		<sample:SamplePageLayout.CupertinoTemplate>
 			<DataTemplate>
