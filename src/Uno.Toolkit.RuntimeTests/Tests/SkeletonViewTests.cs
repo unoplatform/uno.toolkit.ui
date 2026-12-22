@@ -65,6 +65,7 @@ public class SkeletonViewTests
 	}
 
 	[TestMethod]
+	[RequiresFullWindow] // placeholders are clipped to the view, and the embedded test area is narrower than the content on a phone
 	public async Task When_Empty_TextBlock_Uses_Slot_Heuristic()
 	{
 		var text = new TextBlock(); // no value present yet

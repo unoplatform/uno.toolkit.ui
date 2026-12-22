@@ -145,6 +145,26 @@ public sealed class NavigationBarDefaultStyleTests
 		Assert.AreEqual(28d, title.Top + title.Height / 2, 1.5, "Title vertical centre");
 	}
 
+#if HAS_UNO // SafeArea is not supported on WinAppSDK
+	[TestMethod]
+	[RequiresFullWindow] // the inset only applies to a bar at the top of the window
+	public async Task When_SafeAreaInsetIsApplied_BarGrowsAndContentStaysBelowIt()
+	{
+		const double TopInset = 24;
+		var command = new AppBarButton { Icon = new SymbolIcon(Symbol.Add) };
+		var navBar = new NavigationBar { Content = Title };
+		navBar.PrimaryCommands.Add(command);
+
+		await Load(navBar, topInset: TopInset);
+
+		Assert.AreEqual(TopInset + BarHeight, navBar.ActualHeight, 0.5, "Bar height");
+		var bounds = Bounds(command, navBar);
+		Assert.AreEqual(TopInset + BarHeight / 2, bounds.Top + bounds.Height / 2, 1, "Command vertical centre");
+		var title = Bounds(TitleText(navBar), navBar);
+		Assert.AreEqual(TopInset + BarHeight / 2, title.Top + title.Height / 2, 1.5, "Title vertical centre");
+	}
+#endif
+
 	[TestMethod]
 	public async Task When_MainCommandIconIsUIElement_ItIsRendered()
 	{
@@ -377,11 +397,15 @@ public sealed class NavigationBarDefaultStyleTests
 		}
 	}
 
-	private static async Task<Grid> Load(FrameworkElement content, ElementTheme theme = ElementTheme.Light, FlowDirection flowDirection = FlowDirection.LeftToRight)
+	private static async Task<Grid> Load(FrameworkElement content, ElementTheme theme = ElementTheme.Light, FlowDirection flowDirection = FlowDirection.LeftToRight, double topInset = 0)
 	{
 		var root = new Grid { RequestedTheme = theme, FlowDirection = flowDirection, Background = new SolidColorBrush(Microsoft.UI.Colors.White), Width = BarWidth, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top };
 		root.Resources.MergedDictionaries.Add(new ToolkitResources());
 		root.Children.Add(content);
+
+		// The style pads the bar below the status bar, whose height depends on the device: use a known inset instead.
+		var navBar = content as NavigationBar ?? content.GetDescendants().OfType<NavigationBar>().Single();
+		SafeArea.SetSafeAreaOverride(navBar, new Thickness(0, topInset, 0, 0));
 
 		await UnitTestUIContentHelperEx.SetContentAndWait(root);
 		return root;

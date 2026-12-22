@@ -199,6 +199,7 @@ public class SkeletonListPlaceholderTests
 	}
 
 	[TestMethod]
+	[RequiresFullWindow] // placeholders are clipped to the view, and the embedded test area is narrower than the content on a phone
 	public async Task When_Empty_Horizontal_ItemsControl_Generates_One_Placeholder_Per_Item()
 	{
 		const double ChipTextWidth = 48;

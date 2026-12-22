@@ -145,14 +145,15 @@ namespace Uno.Toolkit.UI
 			// indefinitely. Emit a debug warning after a delay to help diagnose stuck splash screens.
 			if (Source is null)
 			{
-				_ = WarnIfSourceNeverSetAsync();
+				_ = WarnIfSourceNeverSetAsync(new WeakReference<LoadingView>(this));
 			}
 		}
 
-		private async Task WarnIfSourceNeverSetAsync()
+		// Static with a weak reference, so that the pending delay doesn't keep an unloaded view (and its content) alive.
+		private static async Task WarnIfSourceNeverSetAsync(WeakReference<LoadingView> weakView)
 		{
 			await Task.Delay(TimeSpan.FromSeconds(5));
-			if (Source is null && _isReady)
+			if (weakView.TryGetTarget(out var view) && view.Source is null && view._isReady)
 			{
 				typeof(LoadingView).Log().LogWarning(
 					"Source is still null 5 seconds after the template was applied. " +
