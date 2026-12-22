@@ -6,6 +6,31 @@ uid: Toolkit.Migration
 
 **UnoFeatures:** `Toolkit` (add to `<UnoFeatures>` in your `.csproj`)
 
+## Upgrading to Uno Toolkit 11.1
+
+Uno Toolkit 11.1 requires Uno Platform 7.1 and Uno Themes 9.1.
+
+### Obsolete `SystemThemeHelper` members removed
+
+`GetApplicationTheme()`, `IsAppInDarkMode()`, `SetApplicationTheme(bool)` and `ToggleApplicationTheme()` have been removed. They were marked obsolete and always threw `NotSupportedException` on WinUI, since they relied on `Window.Current`. Use the members that take a `XamlRoot` instead:
+
+| Removed | Use |
+|---|---|
+| `GetApplicationTheme()` | `GetRootTheme(xamlRoot)` |
+| `IsAppInDarkMode()` | `IsRootInDarkMode(xamlRoot)` |
+| `SetApplicationTheme(bool)` | `SetRootTheme(xamlRoot, darkMode)` or `SetApplicationTheme(xamlRoot, ElementTheme)` |
+| `ToggleApplicationTheme()` | `SetRootTheme(xamlRoot, !IsRootInDarkMode(xamlRoot))` |
+
+See [SystemThemeHelper](xref:Toolkit.Helpers.SystemThemeHelper) for the full API.
+
+### Material v2 `MaterialNavigationBarHeight` removed
+
+The Material v2 `MaterialNavigationBarHeight` resource has been removed. It only sized the native `NavigationBar` of iOS and Android, which Uno Toolkit 11.0 removed, so it was no longer applied. Remove any override of that key.
+
+### Default styles of `Chip`, `ChipGroup`, `TabBar` and `NavigationBar` redesigned
+
+The default styles that ship in `Uno.Toolkit.UI` for [`Chip` and `ChipGroup`](xref:Toolkit.Controls.Chip), [`TabBar` and `TabBarItem`](xref:Toolkit.Controls.TabBar) and [`NavigationBar`](xref:Toolkit.Controls.NavigationBar) now follow the WinUI default look and use the WinUI theme resources. This changes how those controls look in an app that uses Uno Toolkit without a design-system package. Apps that use the Material, Simple or Cupertino Toolkit packages are not affected, since those packages provide their own styles.
+
 ## Upgrading to Uno Toolkit 11.0
 
 Uno Toolkit 11.0 requires Uno Platform 7.0, .NET 10 and Uno Themes 9.0. Apps using the Uno SDK get compatible versions by updating the SDK; apps pinning package versions manually should update their `Uno.WinUI` and Uno Themes references.
