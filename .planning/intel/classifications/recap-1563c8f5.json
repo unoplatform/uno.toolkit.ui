@@ -1,0 +1,23 @@
+{
+  "source_path": "/Users/steve/src/uno.toolkit.ui/specs/alc-weak-subscription-sweeps/recap.md",
+  "type": "DOC",
+  "confidence": "medium",
+  "manifest_override": false,
+  "title": "ALC Weak-Subscription / Pin Sweeps — Recap",
+  "summary": "Recap of six sweeps making Toolkit global subscriptions and statics weak or purgeable so collectible AssemblyLoadContexts can unload, with findings, fixes, progress and tests (issue #1607).",
+  "scope": [
+    "AssemblyLoadContext collectibility",
+    "ResponsiveHelper",
+    "DependencyObjectExtensions",
+    "NavigationBar",
+    "ResponsiveExtension",
+    "FrameworkElementExtensions",
+    "ExtendedSplashScreen",
+    "SafeArea weak handler pattern",
+    "leak tests"
+  ],
+  "cross_refs": [],
+  "locked": false,
+  "precedence": null,
+  "notes": "Path under specs/ is a SPEC heuristic signal, but content is a post-hoc recap (context, findings table, progress checklist, test list) with no API/schema/contract definitions, no ADR status, no user stories. Classified DOC as the dominant content signal; SPEC is the competing alternative."
+}

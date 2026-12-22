@@ -23,6 +23,8 @@ Uno Toolkit ships higher-level UI controls for multi-platform Uno Platform / Win
 - `src/Uno.Toolkit.RuntimeTests/` — MSTest-based runtime tests; depends on `Uno.UI.RuntimeTests.Engine` and is hosted inside the sample apps.
 - `samples/Uno.Toolkit.Samples/` — shared project (`.shproj`) with the sample UI; the platform heads in `samples/Uno.Toolkit.Samples.{Material,Cupertino,Simple}/` are the runnable apps.
 - `ref/Uno.Themes` — sibling `Uno.Themes` repo content checked into this tree (not a git submodule despite appearances). Treat as vendored source unless told otherwise.
+- `.planning/` — GSD planning state for the repo (see "Planning with GSD" below): `PROJECT.md` (what Toolkit is, validated capabilities, constraints, key decisions), `config.json` (workflow settings), `codebase/` (architecture, stack, conventions, testing and concerns maps), `intel/` (decisions, requirements and constraints ingested from `specs/`). Milestone files (`REQUIREMENTS.md`, `ROADMAP.md`, `STATE.md`, `phases/`) appear once a milestone is started.
+- `specs/` — plans and progress logs written before GSD was adopted, kept as history, plus `specs/lessons.md`, which stays the live lessons file. Do not start new `specs/<topic>/` folders.
 
 ## Target frameworks and platform builds
 
@@ -38,12 +40,15 @@ The top-level `Directory.Build.props` also exposes `Build_Android`, `Build_iOS`,
 
 <flow_orchestration>
 
-### 1. Plan Node Default
+### 1. Plan with GSD by Default
 
-- Enter plan mode for ANY non-trivial task (3+ steps or architectural decisions)
+Feature work and other non-trivial tasks (3+ steps or architectural decisions) in this repo are planned and executed with [GSD Core](https://github.com/open-gsd/gsd-core). See "Planning with GSD" below for setup and the command flow.
+
+- Read `.planning/PROJECT.md` at session start, and the files under `.planning/codebase/` that cover the area you are changing
+- Plan non-trivial work as a GSD phase before writing code; use `/gsd-quick` for small, self-contained changes
 - If something goes sideways, STOP and re-plan immediately - don't keep pushing
-- Use plan mode for verification steps, not just building
 - Write detailed specs upfront to reduce ambiguity
+- GSD decides how work is planned and tracked. It does not relax anything else in this file: the coding, testing, API and review directives below apply to every plan and every phase
 
 ### 2. Subagent Strategy
 
@@ -93,13 +98,46 @@ When in doubt: if removing the rule would let any other agent on this repo repea
 - Zero context switching required from the user
 - Go fix failing CI tests without being told how
 
-## Task Management
+## Planning with GSD
 
-1. **Plan First**: Write plan to `specs/<topic>/progress.md` with checkable items
+### Setup
+
+GSD is installed per developer, not vendored in this repo. Install it once for your agent runtime (Node.js required):
+
+```bash
+npx @opengsd/gsd-core@latest
+```
+
+The installer asks which runtime to target (Claude Code, Copilot, Codex, and others). The command prefix depends on how GSD was installed: `/gsd-<command>` or `/gsd:<command>` from the installer, `/gsd-core:gsd-<command>` from the Claude Code plugin. This file writes `/gsd-<command>`; use the form your install exposes. Run `/gsd-help` for the full command list. Once a milestone exists, `/gsd-progress` shows where it stands and what to do next.
+
+GSD is the standard for maintainers' feature work and is recommended, not required, for everyone else. Without it, plan the work in the ordinary way and follow the rest of this file; do not hand-edit files under `.planning/`, which are maintained by the GSD commands.
+
+`.planning/config.json` holds the team defaults (interactive mode, no automatic branching: keep creating your own working branch). Do not change it for personal preference.
+
+`AGENTS.md` stays the only rules file. Do not let GSD generate or update `.claude/CLAUDE.md` (or any other runtime instruction file); skip that step when a GSD command offers it.
+
+### Flow
+
+| Step | Command | Result |
+|------|---------|--------|
+| Start a body of work (after the first milestone) | `/gsd-new-milestone` | `REQUIREMENTS.md`, `ROADMAP.md` and `STATE.md` for the milestone |
+| Clarify a phase | `/gsd-discuss-phase <n>` | Phase context and decisions |
+| Plan a phase | `/gsd-plan-phase <n>` | Checked, task-level plans under `.planning/phases/` |
+| Build a phase | `/gsd-execute-phase <n>` | Atomic commits, progress tracked in `STATE.md` |
+| Verify a phase | `/gsd-verify-work` | Evidence that the phase goal is met |
+| Small change outside the roadmap | `/gsd-quick` | Planned and committed without a phase |
+
+One GSD project covers the whole repo (`.planning/PROJECT.md`, `.planning/config.json`); features are milestones or phases inside it, never separate projects.
+
+While `.planning/ROADMAP.md` does not exist, no milestone has been started: `/gsd-progress` reports the initialisation as incomplete and points to `/gsd-new-project`, which keeps the existing `PROJECT.md` and resumes at requirements to create the first milestone. Choosing a milestone's scope is a maintainer decision, so ask before starting one. Once a roadmap exists, do not run `/gsd-new-project` again; use `/gsd-new-milestone` for the next body of work.
+
+### Task Management
+
+1. **Plan First**: Plan through GSD (`/gsd-plan-phase`, or `/gsd-quick` for small changes); plans live under `.planning/`, not `specs/`
 2. **Verify Plan**: Check in before starting implementation
-3. **Track Progress**: Mark items complete as you go
+3. **Track Progress**: Let GSD update `STATE.md` and the phase files as work completes; commit `.planning/` changes with the work they describe
 4. **Explain Changes**: High-level summary at each step
-5. **Document Results**: Add review section to `specs/<topic>/progress.md`
+5. **Document Results**: Verification results go in the phase's GSD artifacts; user-facing documentation still goes under `doc/` (see §13)
 6. **Capture Lessons**: Update `specs/lessons.md` after corrections
 
 ## Core Principles
@@ -361,7 +399,7 @@ The PR template (`.github/pull_request_template.md`) requires updating documenta
 
 Beyond the items in `.github/pull_request_template.md`:
 
-- [ ] Related specs and progress.md updated with context and plan (if a plan was used).
+- [ ] GSD planning artifacts under `.planning/` updated and committed with the change (if the work was planned with GSD).
 - [ ] Release build: zero warnings/errors.
 - [ ] Tests added for new/changed logic (list names).
 - [ ] Runtime tests have been run via the appropriate sample-app head and MUST pass.
