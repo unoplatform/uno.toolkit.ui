@@ -53,7 +53,7 @@ Under the hood, `NavigationBar` uses a custom-styled `CommandBar`. It is templat
 
 ### Usage Example
 
-Without a design-system library, a `NavigationBar` uses the default Fluent style (`DefaultNavigationBar`), which is modelled on the WinUI `CommandBar` and `NavigationView` back button:
+Without a design-system library, a `NavigationBar` uses the default style (`DefaultNavigationBar`), which is modelled on the WinUI `CommandBar` and `NavigationView` back button:
 
 * The bar is 48 high with a transparent background.
 * The title is left-aligned and uses the WinUI Subtitle text style (20, SemiBold). Set `HorizontalContentAlignment="Center"` to center it.
@@ -86,7 +86,7 @@ To use a design system's look, set the style it provides. `NavigationBarStyle` i
 | `Background`                 |                                                                                                                                     |
 | `ClosedDisplayMode`          | Forwarded to the inner `CommandBar`.                                                                                                |
 | `Content`                    | Please refer to the `Content` section.                                                                                              |
-| `DefaultLabelPosition`       | Forwarded to the inner `CommandBar`. The default (Fluent) style sets it to `Collapsed`, since primary commands are icon buttons.    |
+| `DefaultLabelPosition`       | Forwarded to the inner `CommandBar`. The default style sets it to `Collapsed`, since primary commands are icon buttons.             |
 | `Foreground`                 |                                                                                                                                     |
 | `Height`                     |                                                                                                                                     |
 | `HorizontalAlignment`        |                                                                                                                                     |
@@ -306,7 +306,7 @@ Any `IconElement` can be used.
 
 The default style and the design systems use their own keys. Some names are shared, such as `NavigationBarBackground` and `NavigationBarForeground`, but the height and content margin are not: the default style uses `NavigationBarHeight` and `NavigationBarContentMargin`, Material uses `MaterialXamlNavigationBarHeight` and `MaterialNavigationBarContentMargin`, and Simple sizes its bar with `XamlNavigationBarHeight` (its `NavigationBarHeight` is no longer applied). All are listed below.
 
-### Default (Fluent)
+### Default
 
 All brushes are defined for the Light, Dark, and High Contrast themes.
 
