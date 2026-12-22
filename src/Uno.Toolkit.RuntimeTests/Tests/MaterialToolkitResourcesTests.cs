@@ -8,7 +8,7 @@ using Microsoft.UI.Xaml;
 using Windows.UI.Xaml;
 #endif
 
-// These tests cover the [Deprecated] dictionaries on purpose: they still ship and must keep loading.
+// These tests cover the [Deprecated] MaterialToolkitResources on purpose: it still ships and must keep loading.
 #pragma warning disable CS0618
 
 namespace Uno.Toolkit.RuntimeTests.Tests;
@@ -17,44 +17,32 @@ namespace Uno.Toolkit.RuntimeTests.Tests;
 [RunsOnUIThread]
 public class MaterialToolkitResourcesTests
 {
-	// A key that only exists in the v2 (Material Design 3) style set.
-	private const string V2OnlyStyleKey = "MaterialAssistChipStyle";
+	// A key of the Material (Material Design 3) style set.
+	private const string MaterialStyleKey = "MaterialAssistChipStyle";
 
-	// A key of the removed v1 (Material Design 2) style set, which no v2 style reuses.
-	private const string RemovedV1StyleKey = "MaterialFilledActionChipStyle";
-
-	[TestMethod]
-	public void MaterialToolkitResourcesV2_Loads_V2_Styles()
-	{
-		var resources = new MaterialToolkitResourcesV2();
-
-		AssertHasStyle(resources, V2OnlyStyleKey);
-	}
+	// A key of the removed Material Design 2 style set, which no current style reuses.
+	private const string RemovedMaterialDesign2StyleKey = "MaterialFilledActionChipStyle";
 
 	[TestMethod]
-	public void MaterialToolkitResources_Loads_V2_Styles()
+	public void MaterialToolkitResources_Loads_Material_Styles()
 	{
 		var resources = new MaterialToolkitResources();
 
-		AssertHasStyle(resources, V2OnlyStyleKey);
+		AssertHasStyle(resources, MaterialStyleKey);
 	}
 
 	[TestMethod]
 	[DataRow(nameof(MaterialToolkitTheme))]
 	[DataRow(nameof(MaterialToolkitResources))]
-	[DataRow(nameof(MaterialToolkitResourcesV2))]
-	public void When_MaterialStylesLoaded_V1_Styles_AreGone(string dictionaryName)
+	public void When_MaterialStylesLoaded_MaterialDesign2_Styles_AreGone(string dictionaryName)
 	{
-		ResourceDictionary resources = dictionaryName switch
-		{
-			nameof(MaterialToolkitTheme) => new MaterialToolkitTheme(),
-			nameof(MaterialToolkitResources) => new MaterialToolkitResources(),
-			_ => new MaterialToolkitResourcesV2(),
-		};
+		ResourceDictionary resources = dictionaryName == nameof(MaterialToolkitTheme)
+			? new MaterialToolkitTheme()
+			: new MaterialToolkitResources();
 
-		// The same lookup must find a v2 style, or the absence below would prove nothing.
-		AssertHasStyle(resources, V2OnlyStyleKey);
-		Assert.IsFalse(resources.TryGetValue(RemovedV1StyleKey, out _), $"'{RemovedV1StyleKey}' should be gone with the v1 styles.");
+		// The same lookup must find a current style, or the absence below would prove nothing.
+		AssertHasStyle(resources, MaterialStyleKey);
+		Assert.IsFalse(resources.TryGetValue(RemovedMaterialDesign2StyleKey, out _), $"'{RemovedMaterialDesign2StyleKey}' should be gone with the Material Design 2 styles.");
 	}
 
 	private static void AssertHasStyle(ResourceDictionary resources, string key)
