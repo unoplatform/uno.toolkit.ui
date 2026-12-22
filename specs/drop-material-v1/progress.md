@@ -20,27 +20,49 @@ references style keys that don't resolve (for example `MaterialFilledInputChipSt
 
 ## Plan
 
-- [ ] Samples: drop the M2 variants
-  - [ ] `SamplePageLayout`: remove the M2/M3 combo box and the M2 presenter
-  - [ ] Remove the M2 `MaterialTemplate` from Card, CardContentControl, Chip, Divider,
+- [x] Samples: drop the M2 variants
+  - [x] `SamplePageLayout`: remove the M2/M3 combo box and the M2 presenter
+  - [x] Remove the M2 `MaterialTemplate` from Card, CardContentControl, Chip, Divider,
         NavigationBar and TabBar sample pages
-  - [ ] Delete the legacy `MaterialTopBar`, `MaterialBottomBar` and `MaterialNavigationBarSample_*`
+  - [x] Delete the legacy `MaterialTopBar`, `MaterialBottomBar` and `MaterialNavigationBarSample_*`
         nested pages and their launchers
-  - [ ] `OverviewPage`: move its chips to the v2 `MaterialInputChip*` styles
-- [ ] Samples: rename `M3MaterialTemplate` to `MaterialTemplate`
-- [ ] Library: remove the v1 styles
-  - [ ] Delete `Styles/Controls/v1/**` and `MaterialToolkitResourcesV1`
-  - [ ] Drop the `mergedpages.v1.xaml` merge entries
-  - [ ] Replace the v1 loading test with a guard that v1 keys are gone
-  - [ ] Re-base the implicit `Chip` style guard on the v2 and Simple chip styles
-- [ ] Docs: 11.2 upgrade notes and `material-migration.md`
-- [ ] Verification
-  - [ ] Release build, zero warnings
-  - [ ] Material and Simple desktop sample builds
-  - [ ] Runtime tests on the Material desktop head
-  - [ ] Sample pages checked in the running app
+  - [x] `OverviewPage`: move its chips to the v2 `MaterialInputChip*` styles, and `MaterialBody2`
+        (an Uno.Material v1 key) to `MaterialBodyMedium`
+- [x] Samples: rename `M3MaterialTemplate` to `MaterialTemplate`
+- [x] Library: remove the v1 styles
+  - [x] Delete `Styles/Controls/v1/**` and `MaterialToolkitResourcesV1`
+  - [x] Drop the `mergedpages.v1.xaml` merge entries
+  - [x] Replace the v1 loading test with a guard that v1 keys are gone
+  - [x] Re-base the implicit `Chip` style guard on the v2 and Simple chip styles
+- [x] Docs: 11.2 upgrade notes and `material-migration.md`
+- [x] Verification
+  - [x] Release build, zero warnings
+  - [x] Material and Simple desktop sample builds
+  - [x] Runtime tests on the Material desktop head
+  - [x] Sample pages checked in the running app
 
 There's no package-diff or API-compat tooling in this repo, so the removed public type needs no
 ignore entry.
 
 ## Review
+
+- **Release build** (`src/Uno.Toolkit.sln`, desktop): 0 errors. All warnings are the sample
+  projects' existing nullable warnings; libraries and runtime tests build clean.
+- **Sample builds**: Material and Simple desktop heads, and the Material WebAssembly head, build.
+- **Runtime tests** (Material desktop head, full suite, `Attempts: 1`): 1,263 passed, 0 failed,
+  57 skipped (layout tests skipped on this platform, unrelated). The new and changed tests pass:
+  - `When_MaterialStylesLoaded_V1_Styles_AreGone` (`MaterialToolkitTheme`,
+    `MaterialToolkitResources`, `MaterialToolkitResourcesV2`). Each row first finds a v2 style
+    with the same lookup, so the absence check can't pass by default.
+  - `When_ToolkitResourcesLoaded_ImplicitChipStyleSetsOnlyWhatDesignSystemChipsSet` (Material,
+    Simple). It now reads the allow-list from `MaterialChipStyle` and `SimpleChipStyle` instead of
+    a hard-coded v1 list. `FontFamily` joined the ignored list: the v2 Material chip style doesn't
+    set it, but its template sets `LabelLargeFontFamily` on the content presenter.
+- **Sample pages** (Material WebAssembly head): Overview, Card, CardContentControl, Chip, Divider,
+  NavigationBar (including the modal flyout) and TabBar (including the nested top and bottom bars)
+  render their v2 content, with no M2/M3 selector. The console has no resource-lookup errors. It
+  does log `Image.Source` binding errors from the Chip page's `ChipGroup` icon templates
+  (`{Binding Image}`), which come from the unchanged M3 template.
+- **Docs**: markdownlint and cspell, with the CI configuration, pass on the changed files.
+- **XamlStyler not applied**: `Settings.XamlStyler` doesn't set `IndentWithTabs`, so the styler
+  re-indents whole files with spaces, against the tab indentation of the repo's XAML.
