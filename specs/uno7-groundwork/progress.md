@@ -207,6 +207,7 @@ Feedback from `@agneszitte`, `@Xiaoy312` and the code-quality bot, addressed in
   tracked in unoplatform/uno.toolkit.ui#1643. `mergedpages.v1.xaml` is already
   unreachable and `MaterialToolkitResourcesV1` points at a path the merge task never
   emits, so the removal is a clean-up rather than a behavior change.
+  Update: 11.0 shipped with v1 after all; it was removed in 11.2 (`specs/drop-material-v1/`).
 - `ExtendedSplashScreen` now catches the foreseeable IO/assembly-load failures
   explicitly, keeping the generic catch as the last-resort fallback so startup still
   degrades to "no splash screen".

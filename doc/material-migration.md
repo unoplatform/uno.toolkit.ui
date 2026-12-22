@@ -121,7 +121,7 @@ Along with the above list of new resource keys, below is a list of the resource 
 ## Upgrading Material Toolkit to Uno Material v2
 
 Starting with version 2.0.0 of the [Uno.Toolkit.UI.Material](https://www.nuget.org/packages/Uno.Toolkit.UI.Material/2.0.0) and [Uno.Toolkit.WinUI.Material](https://www.nuget.org/packages/Uno.Toolkit.WinUI.Material/2.0.0) packages, users can now take advantage of the new [Material Design 3](https://m3.material.io/) design system from Google.
-Along with the new Material Design 3 styles, our Material Toolkit NuGet packages will continue to support the previous Material Design 2 styles. In order to achieve this backward compatibility, we have had to make some changes to the way the Material toolkit is initialized within your `App.xaml`.
+Along with the new Material Design 3 styles, our Material Toolkit NuGet packages continued to support the previous Material Design 2 styles until Uno Toolkit 11.2. In order to achieve this backward compatibility, we have had to make some changes to the way the Material toolkit is initialized within your `App.xaml`.
 
 > [!NOTE]
 > In order to avoid any confusion going forward in this article, we will be referring to the new collection of Material Design 3 compatible styles as the "v2" styles and the previous collection of Material Design 2 styles will be referred to as the "v1" styles.
@@ -133,8 +133,10 @@ Along with the new Material Design 3 styles, our Material Toolkit NuGet packages
 
 ### Continue Using v1 Styles
 
-> [!WARNING]
-> In order to continue using the v1 styles, some changes are required in your `App.xaml`.
+> [!IMPORTANT]
+> The v1 styles and `MaterialToolkitResourcesV1` were removed in Uno Toolkit 11.2. The steps below only apply to Uno Toolkit 11.1 and earlier; on 11.2 and later, migrate to the v2 styles.
+
+In order to continue using the v1 styles, some changes are required in your `App.xaml`.
 
 <!-- TODO: Use xref link. For some reason, it currently doesn't work. -->
 Since the Material Toolkit has a dependency on the Uno Material library, it is required to first follow the steps in the ***Continue Using v1 Styles*** section of the [Uno Material v2 migration documentation](https://platform.uno/docs/articles/external/uno.themes/doc/material-migration.html).
