@@ -765,15 +765,16 @@ public partial class SafeAreaTests
 
 		var paddingWithBars = tabBar.Padding.Bottom;
 		var heightWithBars = tabBar.ActualHeight;
-		var visibleBoundsWithBars = ApplicationView.GetForCurrentView().VisibleBounds;
 
 		using var __ = UseFullScreen();
-		await WaitForVisibleBoundsChange(visibleBoundsWithBars);
+		// Wait for the bottom inset itself: a VisibleBounds change doesn't imply that the navigation bar is hidden yet,
+		// and SafeArea defers its own update after one.
+		await UnitTestUIContentHelperEx.WaitFor(
+			() => tabBar.Padding.Bottom < paddingWithBars,
+			timeoutMS: 2000,
+			message: $"The bottom inset should decrease when the system bars are hidden. With bars: {paddingWithBars}");
 		await UnitTestsUIContentHelper.WaitForIdle();
 
-		Assert.IsTrue(
-			tabBar.Padding.Bottom < paddingWithBars,
-			$"The bottom inset should decrease when the system bars are hidden. With bars: {paddingWithBars}, Without: {tabBar.Padding.Bottom}");
 		Assert.IsTrue(
 			tabBar.ActualHeight < heightWithBars,
 			$"The Auto row should shrink when the bottom inset decreases. With bars: {heightWithBars}, Without: {tabBar.ActualHeight}");

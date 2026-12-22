@@ -33,7 +33,7 @@ public class ResponsiveHelperLeakTests
 	{
 		try
 		{
-			var host = new Border();
+			var host = CreateHost();
 			await UnitTestUIContentHelperEx.SetContentAndWait(host);
 
 			var xamlRoot = host.XamlRoot ?? throw new InvalidOperationException("XamlRoot was not available on the loaded host.");
@@ -64,7 +64,7 @@ public class ResponsiveHelperLeakTests
 		// not a strong closure pin.
 		try
 		{
-			var host = new Border();
+			var host = CreateHost();
 			await UnitTestUIContentHelperEx.SetContentAndWait(host);
 
 			// Keep the XamlRoot strongly alive for the duration of the test.
@@ -87,6 +87,9 @@ public class ResponsiveHelperLeakTests
 			ResponsiveHelper.Reset();
 		}
 	}
+
+	// SetContentAndWait only considers an element loaded once it has a non-zero size.
+	private static Border CreateHost() => new() { Width = 100, Height = 100 };
 
 	// Kept in a separate non-inlined frame so the just-created provider is not kept alive by a local
 	// on the test method's stack while we assert collection.
