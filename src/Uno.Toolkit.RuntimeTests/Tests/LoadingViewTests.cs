@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Uno.Toolkit.RuntimeTests.Helpers;
 using Uno.Toolkit.RuntimeTests.Tests.HotReload;
@@ -122,5 +123,36 @@ public class LoadingViewTests
 		// Assert: transitions to Loaded → content visible
 		cp.Opacity.Should().Be(1,
 			"ContentPresenter should become visible after Source is set with IsExecuting=false");
+	}
+
+	[TestMethod]
+	public async Task When_SourceNeverSet_Then_CollectibleAfterRemovedFromTree()
+	{
+		// Guards that the delayed "Source is still null" diagnostic doesn't keep a removed view alive.
+		var viewRef = await LoadThenRemove();
+
+		for (var i = 0; i < 8 && viewRef.IsAlive; i++)
+		{
+			GC.Collect();
+			GC.WaitForPendingFinalizers();
+			GC.Collect();
+			await UnitTestUIContentHelperEx.WaitForIdle();
+		}
+
+		viewRef.IsAlive.Should().BeFalse("a LoadingView without a Source should be collectible once removed from the visual tree");
+	}
+
+	// Kept in a separate non-inlined frame, so that no local of the test method keeps the view alive.
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static async Task<WeakReference> LoadThenRemove()
+	{
+		var view = new LoadingView { LoadingContent = new Border { Width = 100, Height = 100 } };
+		var container = new ContentControl { Content = view };
+		await UnitTestUIContentHelperEx.SetContentAndWait(container);
+
+		container.Content = null;
+		await UnitTestUIContentHelperEx.WaitForIdle();
+
+		return new WeakReference(view);
 	}
 }
