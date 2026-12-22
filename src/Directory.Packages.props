@@ -1,10 +1,10 @@
 <Project ToolsVersion="15.0">
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <UnoThemesVersion>9.1.0-dev.8</UnoThemesVersion>
+    <UnoThemesVersion>9.1.1</UnoThemesVersion>
     <!-- Set here because the canary updater doesn't update this property. Keep it on the same C# Markup
          build as Uno Themes' Markup packages (Uno.WinUI.Markup). -->
-    <UnoCSharpMarkupVersion>7.1.0-dev.5</UnoCSharpMarkupVersion>
+    <UnoCSharpMarkupVersion>7.1.1</UnoCSharpMarkupVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Xamarin.AndroidX.Core.SplashScreen" Version="1.0.1.14" />
@@ -21,7 +21,7 @@
     <PackageVersion Include="NUnit3TestAdapter" Version="4.2.0" />
     <PackageVersion Include="NunitXml.TestLogger" Version="3.0.131" />
     <PackageVersion Include="Uno.UI.RuntimeTests.Engine" Version="3.0.0-dev.16" />
-    <PackageVersion Include="Uno.WinUI.DevServer" Version="7.1.0-dev.735" />
+    <PackageVersion Include="Uno.WinUI.DevServer" Version="7.1.35" />
     <PackageVersion Include="Uno.UITest" Version="1.1.0-dev.82" />
     <PackageVersion Include="Uno.UITest.Helpers" Version="1.1.0-dev.82" />
     <PackageVersion Include="Uno.UITest.Selenium" Version="1.1.0-dev.82" />
