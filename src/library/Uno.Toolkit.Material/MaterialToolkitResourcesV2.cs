@@ -24,7 +24,7 @@ namespace Uno.Toolkit.UI.Material
 
 		public MaterialToolkitResourcesV2()
 		{
-			Source = new Uri($"ms-appx:///{PackageName}/Generated/mergedpages.v2.xaml");
+			Source = new Uri($"ms-appx:///{PackageName}/Generated/mergedpages.xaml");
 
 			MergedDictionaries.Add(new MaterialFonts());
 			MergedDictionaries.Add(new MaterialColorsV2());
