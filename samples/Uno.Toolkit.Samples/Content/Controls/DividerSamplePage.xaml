@@ -8,58 +8,7 @@
 	  mc:Ignorable="d">
 
 	<Page.Resources>
-		<DataTemplate x:Key="DefaultItemTemplate">
-			<Grid Width="200"
-				  Padding="8">
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="Auto" />
-				</Grid.ColumnDefinitions>
-
-				<TextBlock Text="Item"
-						   Foreground="{StaticResource MaterialOnBackgroundBrush}" />
-
-				<SymbolIcon Symbol="Favorite"
-							Foreground="{StaticResource MaterialOnBackgroundBrush}"
-							Grid.Column="1" />
-			</Grid>
-		</DataTemplate>
-
-		<DataTemplate x:Key="CustomItemTemplate">
-			<Grid Width="200"
-				  Padding="8">
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="Auto" />
-				</Grid.ColumnDefinitions>
-
-				<TextBlock Text="Item"
-						   Foreground="{StaticResource MaterialOnPrimaryBrush}" />
-
-				<SymbolIcon Symbol="Favorite"
-							Foreground="{StaticResource MaterialOnPrimaryBrush}"
-							Grid.Column="1" />
-			</Grid>
-		</DataTemplate>
-
-		<DataTemplate x:Key="ChildItemTemplate">
-			<Grid Width="200"
-				  Padding="8">
-				<Grid.ColumnDefinitions>
-					<ColumnDefinition Width="*" />
-					<ColumnDefinition Width="Auto" />
-				</Grid.ColumnDefinitions>
-
-				<TextBlock Text="{Binding}"
-						   Foreground="{StaticResource MaterialOnBackgroundBrush}" />
-
-				<SymbolIcon Symbol="Add"
-							Foreground="{StaticResource MaterialOnBackgroundBrush}"
-							Grid.Column="1" />
-			</Grid>
-		</DataTemplate>
-
-        <DataTemplate x:Key="M3DefaultItemTemplate">
+        <DataTemplate x:Key="DefaultItemTemplate">
             <Grid Width="200"
 				  Padding="8">
                 <Grid.ColumnDefinitions>
@@ -76,7 +25,7 @@
             </Grid>
         </DataTemplate>
 
-        <DataTemplate x:Key="M3CustomItemTemplate">
+        <DataTemplate x:Key="CustomItemTemplate">
             <Grid Width="200"
 				  Padding="8">
                 <Grid.ColumnDefinitions>
@@ -93,7 +42,7 @@
             </Grid>
         </DataTemplate>
 
-        <DataTemplate x:Key="M3ChildItemTemplate">
+        <DataTemplate x:Key="ChildItemTemplate">
             <Grid Width="200"
 				  Padding="8">
                 <Grid.ColumnDefinitions>
@@ -119,47 +68,47 @@
 
 						<StackPanel Background="{StaticResource SurfaceBrush}"
 									Margin="8">
-                            <ContentControl ContentTemplate="{StaticResource M3DefaultItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource DefaultItemTemplate}" />
 
 							<utu:Divider Style="{StaticResource DividerStyle}" />
 
-                            <ContentControl ContentTemplate="{StaticResource M3DefaultItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource DefaultItemTemplate}" />
 						</StackPanel>
 
 						<StackPanel Background="{StaticResource SurfaceBrush}"
 									Margin="8">
 
-                            <ContentControl ContentTemplate="{StaticResource M3DefaultItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource DefaultItemTemplate}" />
 
 							<utu:Divider Style="{StaticResource DividerStyle}"
 										 SubHeader="SubHeader" />
 
-							<ContentControl ContentTemplate="{StaticResource M3DefaultItemTemplate}" />
+							<ContentControl ContentTemplate="{StaticResource DefaultItemTemplate}" />
 						</StackPanel>
 
 						<StackPanel Background="{StaticResource PrimaryBrush}"
 									Margin="8">
 
-                            <ContentControl ContentTemplate="{StaticResource M3CustomItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource CustomItemTemplate}" />
 
 							<utu:Divider Style="{StaticResource DividerStyle}"
 										 Foreground="{StaticResource OnPrimaryLowBrush}" />
 
-                            <ContentControl ContentTemplate="{StaticResource M3CustomItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource CustomItemTemplate}" />
 						</StackPanel>
 
 
 						<StackPanel Background="{StaticResource PrimaryBrush}"
 									Margin="8">
 
-                            <ContentControl ContentTemplate="{StaticResource M3CustomItemTemplate}" />
+                            <ContentControl ContentTemplate="{StaticResource CustomItemTemplate}" />
 
 							<utu:Divider Style="{StaticResource DividerStyle}"
 										 SubHeader="SubHeader"
 										 Foreground="{StaticResource OnPrimaryLowBrush}"
 										 SubHeaderForeground="{StaticResource OnPrimaryBrush}" />
 
-							<ContentControl ContentTemplate="{StaticResource M3CustomItemTemplate}" />
+							<ContentControl ContentTemplate="{StaticResource CustomItemTemplate}" />
 						</StackPanel>
 
 						<ListView ItemsSource="{Binding Data.Items}"
@@ -173,7 +122,7 @@
 										</Grid.RowDefinitions>
 
 										<ItemsControl ItemsSource="{Binding Data.SubItems}"
-													  ItemTemplate="{StaticResource M3ChildItemTemplate}" />
+													  ItemTemplate="{StaticResource ChildItemTemplate}" />
 
 										<utu:Divider Style="{StaticResource DividerStyle}"
 													 Grid.Row="1" />

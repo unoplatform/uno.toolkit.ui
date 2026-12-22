@@ -37,7 +37,7 @@
 			<sample:SamplePageLayout.MaterialTemplate>
 				<DataTemplate>
 					<StackPanel>
-						<!--  M3MaterialInputChipStyle  -->
+						<!--  MaterialInputChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Input" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -65,7 +65,7 @@
 						</ScrollViewer>
 
 
-						<!--  M3MaterialElevatedSuggestionChipStyle  -->
+						<!--  MaterialElevatedSuggestionChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Suggestion - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -84,7 +84,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialSuggestionChipStyle  -->
+						<!--  MaterialSuggestionChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Suggestion" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -115,7 +115,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialElevatedFilterChipStyle  -->
+						<!--  MaterialElevatedFilterChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Filter - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -142,7 +142,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialFilterChipStyle  -->
+						<!--  MaterialFilterChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Filter" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -170,7 +170,7 @@
 						</ScrollViewer>
 
 
-						<!--  M3MaterialElevatedAssistChipStyle  -->
+						<!--  MaterialElevatedAssistChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Assist - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -193,7 +193,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialAssistChipStyle  -->
+						<!--  MaterialAssistChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Assist" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">

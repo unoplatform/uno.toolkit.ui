@@ -1,4 +1,4 @@
-﻿<Page x:Class="Uno.Toolkit.Samples.Content.NestedSamples.M3MaterialNavigationBarSample_Primary"
+﻿<Page x:Class="Uno.Toolkit.Samples.Content.NestedSamples.MaterialNavigationBarSample_Primary"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,12 +13,12 @@
 			<RowDefinition Height="Auto" />
 			<RowDefinition Height="*" />
 		</Grid.RowDefinitions>
-		<utu:NavigationBar AutomationProperties.AutomationId="M3Page1PrimaryNavBar"
+		<utu:NavigationBar AutomationProperties.AutomationId="Page1PrimaryNavBar"
 		                   Content="Page Title"
 		                   MainCommandMode="Action"
 		                   Style="{StaticResource MaterialPrimaryNavigationBarStyle}">
 			<utu:NavigationBar.MainCommand>
-				<AppBarButton AutomationProperties.AutomationId="M3_Primary_NavBar_Close_Button"
+				<AppBarButton AutomationProperties.AutomationId="Primary_NavBar_Close_Button"
 				              Click="NavigateBack"
 				              Label="Close">
 					<AppBarButton.Icon>

@@ -1,8 +1,8 @@
 namespace Uno.Toolkit.Samples.Content.NestedSamples
 {
-	public sealed partial class M3MaterialVerticalBarSampleNestedPage : Page
+	public sealed partial class MaterialVerticalBarSampleNestedPage : Page
 	{
-		public M3MaterialVerticalBarSampleNestedPage()
+		public MaterialVerticalBarSampleNestedPage()
 		{
 			this.InitializeComponent();
 		}

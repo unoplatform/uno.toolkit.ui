@@ -87,16 +87,16 @@
 						<utu:TabBar Style="{StaticResource TopTabBarStyle}">
 							<utu:TabBar.Items>
 								<utu:TabBarItem Content="Tab 1"
-												x:Name="M3_TabBarWithCommand_Tab1"
-												AutomationProperties.AutomationId="M3_TabBarWithCommand_Tab1"
+												x:Name="TabBarWithCommand_Tab1"
+												AutomationProperties.AutomationId="TabBarWithCommand_Tab1"
 												Command="{Binding Data.Tab1CountCommand}" />
 								<utu:TabBarItem Content="Tab 2"
-												x:Name="M3_TabBarWithCommand_Tab2"
-												AutomationProperties.AutomationId="M3_TabBarWithCommand_Tab2"
+												x:Name="TabBarWithCommand_Tab2"
+												AutomationProperties.AutomationId="TabBarWithCommand_Tab2"
 												Command="{Binding Data.Tab2CountCommand}" />
 								<utu:TabBarItem Content="Tab 3"
-												x:Name="M3_TabBarWithCommand_Tab3"
-												AutomationProperties.AutomationId="M3_TabBarWithCommand_Tab3"
+												x:Name="TabBarWithCommand_Tab3"
+												AutomationProperties.AutomationId="TabBarWithCommand_Tab3"
 												Command="{Binding Data.Tab3CountCommand}" />
 							</utu:TabBar.Items>
 						</utu:TabBar>
@@ -106,15 +106,15 @@
 							   Style="{StaticResource LabelSmall}">
 						<Run Text="Tab 1 clicked count:" />
 						<Run x:Name="Tab1_Count"
-							 AutomationProperties.AutomationId="M3_Tab1_Count"
+							 AutomationProperties.AutomationId="Tab1_Count"
 							 Text="{Binding Data.Tab1Count}" />
 						<Run Text="/ Tab 2 clicked count:" />
 						<Run x:Name="Tab2_Count"
-							 AutomationProperties.AutomationId="M3_Tab2_Count"
+							 AutomationProperties.AutomationId="Tab2_Count"
 							 Text="{Binding Data.Tab2Count}" />
 						<Run Text="/ Tab 3 clicked count:" />
 						<Run x:Name="Tab3_Count"
-							 AutomationProperties.AutomationId="M3_Tab3_Count"
+							 AutomationProperties.AutomationId="Tab3_Count"
 							 Text="{Binding Data.Tab3Count}" />
 					</TextBlock>
 
@@ -214,16 +214,16 @@
 						<utu:TabBar Style="{StaticResource ColoredTopTabBarStyle}">
 							<utu:TabBar.Items>
 								<utu:TabBarItem Content="Tab 1"
-												x:Name="M3_Colored_TabBarWithCommand_Tab1"
-												AutomationProperties.AutomationId="M3_Colored_TabBarWithCommand_Tab1"
+												x:Name="Colored_TabBarWithCommand_Tab1"
+												AutomationProperties.AutomationId="Colored_TabBarWithCommand_Tab1"
 												Command="{Binding Data.Tab1CountCommand}" />
 								<utu:TabBarItem Content="Tab 2"
-												x:Name="M3_Colored_TabBarWithCommand_Tab2"
-												AutomationProperties.AutomationId="M3_Colored_TabBarWithCommand_Tab2"
+												x:Name="Colored_TabBarWithCommand_Tab2"
+												AutomationProperties.AutomationId="Colored_TabBarWithCommand_Tab2"
 												Command="{Binding Data.Tab2CountCommand}" />
 								<utu:TabBarItem Content="Tab 3"
-												x:Name="M3_Colored_TabBarWithCommand_Tab3"
-												AutomationProperties.AutomationId="M3_Colored_TabBarWithCommand_Tab3"
+												x:Name="Colored_TabBarWithCommand_Tab3"
+												AutomationProperties.AutomationId="Colored_TabBarWithCommand_Tab3"
 												Command="{Binding Data.Tab3CountCommand}" />
 							</utu:TabBar.Items>
 						</utu:TabBar>
@@ -233,15 +233,15 @@
 							   Style="{StaticResource LabelSmall}">
 						<Run Text="Tab 1 clicked count:" />
 						<Run x:Name="Colored_Tab1_Count"
-							 AutomationProperties.AutomationId="M3_Colored_Tab1_Count"
+							 AutomationProperties.AutomationId="Colored_Tab1_Count"
 							 Text="{Binding Data.Tab1Count}" />
 						<Run Text="/ Tab 2 clicked count:" />
 						<Run x:Name="Colored_Tab2_Count"
-							 AutomationProperties.AutomationId="M3_Colored_Tab2_Count"
+							 AutomationProperties.AutomationId="Colored_Tab2_Count"
 							 Text="{Binding Data.Tab2Count}" />
 						<Run Text="/ Tab 3 clicked count:" />
 						<Run x:Name="Colored_Tab3_Count"
-							 AutomationProperties.AutomationId="M3_Colored_Tab3_Count"
+							 AutomationProperties.AutomationId="Colored_Tab3_Count"
 							 Text="{Binding Data.Tab3Count}" />
 					</TextBlock>
 					<!--#endregion-->

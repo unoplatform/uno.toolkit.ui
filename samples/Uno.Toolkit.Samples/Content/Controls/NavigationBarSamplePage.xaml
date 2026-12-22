@@ -97,12 +97,12 @@
 							Content="Show DataContext Sample"
 							Style="{StaticResource FilledButtonStyle}" />
 
-					<Button x:Name="M3ModalButton"
+					<Button x:Name="ModalButton"
 							Content="Show Modal Sample"
 							Style="{StaticResource FilledButtonStyle}">
 						<Button.Flyout>
-							<Flyout x:Name="M3ModalFlyout"
-									Opened="M3ModalFlyout_Opened"
+							<Flyout x:Name="ModalFlyout"
+									Opened="ModalFlyout_Opened"
 									Placement="Full">
 								<Flyout.FlyoutPresenterStyle>
 									<Style TargetType="FlyoutPresenter">
@@ -112,7 +112,7 @@
 								</Flyout.FlyoutPresenterStyle>
 
 								<Grid>
-									<Frame x:Name="M3ModalFrame" />
+									<Frame x:Name="ModalFrame" />
 								</Grid>
 							</Flyout>
 						</Button.Flyout>

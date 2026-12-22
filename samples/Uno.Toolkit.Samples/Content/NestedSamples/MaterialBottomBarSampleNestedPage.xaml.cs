@@ -5,12 +5,27 @@ namespace Uno.Toolkit.Samples.Content.NestedSamples
     /// <summary>
     /// An empty page that can be used on its own or navigated to within a Frame.
     /// </summary>
-    public sealed partial class M3MaterialTopBarSampleNestedPage : Page
+    public sealed partial class MaterialBottomBarSampleNestedPage : Page
     {
-        public M3MaterialTopBarSampleNestedPage()
+        public MaterialBottomBarSampleNestedPage()
         {
             this.InitializeComponent();
         }
+
+		private void OnSelectionChanged(TabBar sender, TabBarSelectionChangedEventArgs args)
+		{
+			if (args.NewItem is TabBarItem tabBarItem)
+			{
+				foreach (var page in PageContainer.Children)
+				{
+					var pageGrid = page as Grid;
+					if (pageGrid != null)
+					{
+						pageGrid.Visibility = pageGrid.Name == (string)tabBarItem.Tag ? Visibility.Visible : Visibility.Collapsed;
+					}
+				}
+			}
+		}
 
 		private void NavigateBack(object sender, RoutedEventArgs e)
 		{
@@ -19,5 +34,5 @@ namespace Uno.Toolkit.Samples.Content.NestedSamples
 			// custom handling to hide the nested frame on back navigation when the stack is empty.
 			Shell.GetForCurrentView()?.BackNavigateFromNestedSample();
 		}
-	}
+    }
 }

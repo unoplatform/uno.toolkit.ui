@@ -14,7 +14,7 @@
 			<DataTemplate>
 				<StackPanel Padding="0,20"
 							Spacing="20">
-					<!-- Material M3 Outlined CardContentControl Style -->
+					<!-- Material Outlined CardContentControl Style -->
 					<TextBlock Text="Outlined CardContentControl Style"
 							   Style="{StaticResource TitleLarge}" />
 
@@ -67,7 +67,7 @@
 						</utu:CardContentControl.ContentTemplate>
 					</utu:CardContentControl>
 
-					<!-- Material M3 Filled CardContentControl Style -->
+					<!-- Material Filled CardContentControl Style -->
 					<TextBlock Text="Filled CardContentControl Style"
 							   Style="{StaticResource TitleLarge}" />
 
@@ -122,7 +122,7 @@
 						</utu:CardContentControl.ContentTemplate>
 					</utu:CardContentControl>
 
-					<!-- Material M3 Elevated CardContentControl Style -->
+					<!-- Material Elevated CardContentControl Style -->
 					<TextBlock Text="Elevated CardContentControl Style"
 							   Style="{StaticResource TitleLarge}" />
 

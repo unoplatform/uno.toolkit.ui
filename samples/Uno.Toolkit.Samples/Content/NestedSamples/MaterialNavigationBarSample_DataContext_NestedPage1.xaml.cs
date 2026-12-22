@@ -5,9 +5,9 @@ namespace Uno.Toolkit.Samples.Content.NestedSamples
 	/// <summary>
 	/// An empty page that can be used on its own or navigated to within a Frame.
 	/// </summary>
-	public sealed partial class M3MaterialNavigationBarSample_DataContext_NestedPage1 : Page
+	public sealed partial class MaterialNavigationBarSample_DataContext_NestedPage1 : Page
 	{
-		public M3MaterialNavigationBarSample_DataContext_NestedPage1()
+		public MaterialNavigationBarSample_DataContext_NestedPage1()
 		{
 			this.InitializeComponent();
 			this.DataContext = new Page1VM();

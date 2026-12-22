@@ -1,4 +1,4 @@
-﻿<Page x:Class="Uno.Toolkit.Samples.Content.NestedSamples.M3MaterialNavigationBarSample_DataContext_NestedPage1"
+﻿<Page x:Class="Uno.Toolkit.Samples.Content.NestedSamples.MaterialNavigationBarSample_DataContext_NestedPage1"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -13,7 +13,7 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
-        <utu:NavigationBar AutomationProperties.AutomationId="M3Page1DataContextNavBar"
+        <utu:NavigationBar AutomationProperties.AutomationId="Page1DataContextNavBar"
                             MainCommandMode="Action">
             <utu:NavigationBar.Content>
                 <Grid VerticalAlignment="Center">
