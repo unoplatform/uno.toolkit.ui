@@ -17,17 +17,11 @@ namespace Uno.Toolkit.RuntimeTests.Tests;
 [RunsOnUIThread]
 public class MaterialToolkitResourcesTests
 {
-	// Keys that only exist in the v1 (Material Design 2) or v2 (Material Design 3) style set.
-	private const string V1OnlyStyleKey = "MaterialFilledActionChipStyle";
+	// A key that only exists in the v2 (Material Design 3) style set.
 	private const string V2OnlyStyleKey = "MaterialAssistChipStyle";
 
-	[TestMethod]
-	public void MaterialToolkitResourcesV1_Loads_V1_Styles()
-	{
-		var resources = new MaterialToolkitResourcesV1();
-
-		AssertHasStyle(resources, V1OnlyStyleKey);
-	}
+	// A key of the removed v1 (Material Design 2) style set, which no v2 style reuses.
+	private const string RemovedV1StyleKey = "MaterialFilledActionChipStyle";
 
 	[TestMethod]
 	public void MaterialToolkitResourcesV2_Loads_V2_Styles()
@@ -43,6 +37,24 @@ public class MaterialToolkitResourcesTests
 		var resources = new MaterialToolkitResources();
 
 		AssertHasStyle(resources, V2OnlyStyleKey);
+	}
+
+	[TestMethod]
+	[DataRow(nameof(MaterialToolkitTheme))]
+	[DataRow(nameof(MaterialToolkitResources))]
+	[DataRow(nameof(MaterialToolkitResourcesV2))]
+	public void When_MaterialStylesLoaded_V1_Styles_AreGone(string dictionaryName)
+	{
+		ResourceDictionary resources = dictionaryName switch
+		{
+			nameof(MaterialToolkitTheme) => new MaterialToolkitTheme(),
+			nameof(MaterialToolkitResources) => new MaterialToolkitResources(),
+			_ => new MaterialToolkitResourcesV2(),
+		};
+
+		// The same lookup must find a v2 style, or the absence below would prove nothing.
+		AssertHasStyle(resources, V2OnlyStyleKey);
+		Assert.IsFalse(resources.TryGetValue(RemovedV1StyleKey, out _), $"'{RemovedV1StyleKey}' should be gone with the v1 styles.");
 	}
 
 	private static void AssertHasStyle(ResourceDictionary resources, string key)

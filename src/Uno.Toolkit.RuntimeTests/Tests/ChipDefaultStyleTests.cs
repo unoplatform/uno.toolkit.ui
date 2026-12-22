@@ -255,31 +255,29 @@ public sealed class ChipDefaultStyleTests
 	}
 
 	[TestMethod]
-	public void When_ToolkitResourcesLoaded_ImplicitChipStyleSetsOnlyWhatMaterialV1ChipsSet()
+	[DataRow("Material", "MaterialChipStyle")]
+	[DataRow("Simple", "SimpleChipStyle")]
+	public void When_ToolkitResourcesLoaded_ImplicitChipStyleSetsOnlyWhatDesignSystemChipsSet(string designSystem, string baseStyleKey)
 	{
 		// On Uno the implicit Chip style sits under every explicit design-system style, so a property set here reaches each
-		// Material v1 chip that does not set it (v1 defines no implicit Chip style of its own). v1 chips set the first group
-		// and their templates do not read the second (focus visuals only); anything new must go in the template, or be left to the ToggleButton default style as alignment and font size are.
-		var setByMaterialV1 = new[]
+		// design-system chip that does not set it. Every Material and Simple chip style is based on the style named here.
+		// Their templates do not read the focus visual properties, and the Material template sets the content font itself,
+		// so those may stay; anything new must go in the template, or be left to the ToggleButton default style as alignment and font size are.
+		var ignoredByDesignSystemTemplates = new[]
 		{
-			Control.ForegroundProperty, Control.BackgroundProperty, Control.BorderBrushProperty, Control.BorderThicknessProperty, Control.CornerRadiusProperty,
-			Control.PaddingProperty, Control.FontFamilyProperty, FrameworkElement.VerticalAlignmentProperty, Control.VerticalContentAlignmentProperty, Control.TemplateProperty,
+			Control.UseSystemFocusVisualsProperty, Control.FocusVisualMarginProperty, Control.FontFamilyProperty,
 		};
-		var ignoredByMaterialV1Templates = new[]
-		{
-			Control.UseSystemFocusVisualsProperty, Control.FocusVisualMarginProperty,
-		};
+		ResourceDictionary theme = designSystem == "Material" ? new MaterialToolkitTheme() : new SimpleToolkitTheme();
+		Assert.IsTrue(theme.TryGetValue(baseStyleKey, out var baseStyle) && baseStyle is Style, $"{designSystem} must define '{baseStyleKey}'.");
+		var setByDesignSystem = SettersOf((Style)baseStyle).Select(x => x.Property).ToArray();
 		var resources = new ToolkitResources();
 		Assert.IsTrue(resources.TryGetValue(typeof(Chip), out var value) && value is Style, "ToolkitResources must define an implicit Chip style.");
 
-		for (var style = (Style?)value; style is not null; style = style.BasedOn)
-		{
-			var added = style.Setters.OfType<Setter>()
-				.Where(x => !setByMaterialV1.Contains(x.Property) && !ignoredByMaterialV1Templates.Contains(x.Property))
-				.Select(x => x.Property?.ToString() ?? "?")
-				.ToArray();
-			Assert.AreEqual(0, added.Length, $"The implicit Chip style (or one it is based on) now also sets {string.Join(", ", added)}.");
-		}
+		var added = SettersOf((Style)value)
+			.Where(x => !setByDesignSystem.Contains(x.Property) && !ignoredByDesignSystemTemplates.Contains(x.Property))
+			.Select(x => x.Property?.ToString() ?? "?")
+			.ToArray();
+		Assert.AreEqual(0, added.Length, $"The implicit Chip style (or one it is based on) also sets {string.Join(", ", added)}, which {baseStyleKey} does not set.");
 	}
 
 	[TestMethod]
@@ -371,6 +369,17 @@ public sealed class ChipDefaultStyleTests
 	}
 
 	/// <summary>Bounds on screen. Measured against the LTR parent of the test root, so that a right-to-left layout is not reported in leading-edge coordinates.</summary>
+	private static IEnumerable<Setter> SettersOf(Style? style)
+	{
+		for (; style is not null; style = style.BasedOn)
+		{
+			foreach (var setter in style.Setters.OfType<Setter>())
+			{
+				yield return setter;
+			}
+		}
+	}
+
 	private static Rect ScreenBounds(FrameworkElement element, FrameworkElement root)
 		=> element.TransformToVisual((UIElement)root.Parent).TransformBounds(new Rect(0, 0, element.ActualWidth, element.ActualHeight));
 
