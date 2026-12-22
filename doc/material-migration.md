@@ -145,6 +145,6 @@ The Material Toolkit v2 NuGet package contains both sets of v1 and v2 styles. Wi
 
 ### Migrating to v2 Styles
 
-`MaterialToolkitResources` will now always initialize the latest version of the Material-compatible Toolkit styles. It is also possible to directly reference the `MaterialToolkitResourcesV2` ResourceDictionary if needed.
+`MaterialToolkitResources` will now always initialize the latest version of the Material-compatible Toolkit styles. The `MaterialToolkitResourcesV2` ResourceDictionary, which loaded the same styles, was removed in Uno Toolkit 11.2.
 
 The v2 styles introduce a new naming system for its resource keys. Refer to the [Material Toolkit Styles Matrix](controls-styles.md) for the updated style keys.
