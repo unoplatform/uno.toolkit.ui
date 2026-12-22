@@ -274,11 +274,11 @@ On iOS 27.1 devices that show a vertical bar along one side of the screen, such 
 
 ## Styling `TabBar` & `TabBarItem`
 
-Without a design-system library, `TabBar` and `TabBarItem` use the default Fluent styles that ship in `Uno.Toolkit.UI`. Each one follows the Fluent control that does the same job:
+Without a design-system library, `TabBar` and `TabBarItem` use the default styles that ship in `Uno.Toolkit.UI`. Each one follows the WinUI control that does the same job:
 
 | Style Key                     | Use                                                                                                                                                                                                                                                     |
 |-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `DefaultBottomTabBarStyle`    | Bottom navigation on phones, as the Fluent mobile tab bar: a flat bar with a divider on top, a 24 icon above a 12 label, and the selected item in the accent color. There is no pill or plate under the selected item.                                  |
+| `DefaultBottomTabBarStyle`    | Bottom navigation on phones, as a mobile tab bar: a flat bar with a divider on top, a 24 icon above a 12 label, and the selected item in the accent color. There is no pill or plate under the selected item.                                           |
 | `DefaultVerticalTabBarStyle`  | Vertical navigation on wide screens, as the left pane of WinUI `NavigationView`: 40 high items stacked at the top with the icon beside the label. The selected item has a subtle fill and an accent pill on its leading edge. Items with only an icon make a 48 wide compact rail. |
 | `DefaultTopTabBarStyle`       | Tabs that switch the content of a page, as the WinUI `SelectorBar`: tabs are as wide as their content, with an accent pill under the selected one.                                                                                                      |
 | `DefaultSegmentedTabBarStyle` | A switcher between a few views of the same content: a boxed bar of equal-width segments, with the selected segment raised.                                                                                                                              |
@@ -669,11 +669,11 @@ xmlns:muxc="using:Microsoft.UI.Xaml.Controls"
 
 ## Lightweight Styling
 
-### Default (Fluent)
+### Default
 
 All brushes are defined for the Light, Dark, and High Contrast themes. The keys are grouped by the style that uses them:
 
-- `TabBarItem*`, `TabBarSelectionIndicator*`, and `DefaultBottomTabBar*`: the bottom navigation items and bar. The `TabBarItem*` brush keys keep the names they had before the Fluent styles.
+- `TabBarItem*`, `TabBarSelectionIndicator*`, and `DefaultBottomTabBar*`: the bottom navigation items and bar. The `TabBarItem*` brush keys keep the names they had before these styles.
 - `DefaultVerticalTabBar*`: the vertical bar, its items, and its selection pill.
 - `DefaultTopTabBar*` and `TabBarSelectionIndicator*`: the top tabs and their pill.
 - `DefaultSegmentedTabBar*`: the segmented bar.

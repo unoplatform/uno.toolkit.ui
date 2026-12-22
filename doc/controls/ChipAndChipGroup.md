@@ -72,7 +72,7 @@ sealed class ChipRemovingEventArgs : EventArgs
 
 ### Usage
 
-Without a design-system package, `Chip` uses its default Fluent style (`DefaultChipStyle`): a pill-shaped toggle that follows the WinUI `ToggleButton` fills and text colors, with an optional leading icon and remove button.
+Without a design-system package, `Chip` uses its default style (`DefaultChipStyle`): a pill-shaped toggle that follows the WinUI `ToggleButton` fills and text colors, with an optional leading icon and remove button.
 
 ```xml
 xmlns:utu="using:Uno.Toolkit.UI"
@@ -113,7 +113,7 @@ With the Material or Simple Toolkit libraries, the following style keys are also
 
 The default, Material, and Simple styles share the `Chip*` key names, so an override applies to whichever style is active. The default values differ per design system.
 
-### Default (Fluent)
+### Default
 
 The default style follows the Pill in the [Windows UI Kit](https://www.figma.com/community/file/1440832812269040007). Fills and text use the WinUI `ToggleButton` resources of the same state; the border is a flat stroke that disappears when the chip is checked. In High Contrast, every brush is the system brush that the `ToggleButton` uses there, so the values in the table below apply to the Light and Dark themes.
 
