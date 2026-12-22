@@ -18,19 +18,9 @@ namespace Uno.Toolkit.Samples.Content.Controls
 			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialTopBarSampleNestedPage>(clearStack: true);
 		}
 
-		private void ShowMaterialTopBarSampleInNestedFrame(object sender, RoutedEventArgs e)
-		{
-			Shell.GetForCurrentView()?.ShowNestedSample<MaterialTopBarSampleNestedPage>(clearStack: true);
-		}
-
 		private void ShowM3MaterialBottomBarSampleInNestedFrame(object sender, RoutedEventArgs e)
 		{
 			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialBottomBarSampleNestedPage>(clearStack: true);
-		}
-
-		private void ShowMaterialBottomBarSampleInNestedFrame(object sender, RoutedEventArgs e)
-		{
-			Shell.GetForCurrentView()?.ShowNestedSample<MaterialBottomBarSampleNestedPage>(clearStack: true);
 		}
 
 		private void ShowCupertinoBottomBarSampleInNestedFrame(object sender, RoutedEventArgs e)

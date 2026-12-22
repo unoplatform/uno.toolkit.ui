@@ -127,21 +127,6 @@ namespace Uno.Toolkit.Samples
 		}
 
 		#endregion
-		#region Property: MaterialTemplate
-
-		public static DependencyProperty MaterialTemplateProperty { get; } = DependencyProperty.Register(
-			nameof(MaterialTemplate),
-			typeof(DataTemplate),
-			typeof(SamplePageLayout),
-			new PropertyMetadata(default));
-
-		public DataTemplate MaterialTemplate
-		{
-			get => (DataTemplate)GetValue(MaterialTemplateProperty);
-			set => SetValue(MaterialTemplateProperty, value);
-		}
-
-		#endregion
 		#region Property: M3MaterialTemplate
 
 		public static DependencyProperty M3MaterialTemplateProperty { get; } = DependencyProperty.Register(

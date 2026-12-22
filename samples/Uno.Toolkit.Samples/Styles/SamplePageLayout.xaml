@@ -197,34 +197,13 @@
                                     <Grid x:Name="SampleContainer">
 
                                         <!--  Material Content  -->
-                                        <StackPanel x:Name="MaterialContentPanel" Visibility="Collapsed">
-
-                                            <ComboBox
-                                                x:Name="MaterialVersionComboBox"
-                                                Margin="0,20,0,0"
-                                                Header="Material Design Version:">
-                                                <x:String>M2</x:String>
-                                                <x:String>M3</x:String>
-                                            </ComboBox>
-
-                                            <!--  Material M2 Content  -->
-                                            <ContentPresenter
-                                                x:Name="M2MaterialContentPresenter"
-                                                HorizontalAlignment="Stretch"
-                                                VerticalAlignment="Stretch"
-                                                Content="{TemplateBinding Content}"
-                                                ContentTemplate="{TemplateBinding MaterialTemplate}"
-                                                Visibility="{Binding SelectedItem, ElementName=MaterialVersionComboBox, Converter={StaticResource SelectedItemToVisible}, ConverterParameter='M2', Mode=OneWay}" />
-
-                                            <!--  Material M3 Content  -->
-                                            <ContentPresenter
-                                                x:Name="M3MaterialContentPresenter"
-                                                HorizontalAlignment="Stretch"
-                                                VerticalAlignment="Stretch"
-                                                Content="{TemplateBinding Content}"
-                                                ContentTemplate="{TemplateBinding M3MaterialTemplate}"
-                                                Visibility="{Binding SelectedItem, ElementName=MaterialVersionComboBox, Converter={StaticResource SelectedItemToVisible}, ConverterParameter='M3', Mode=OneWay}" />
-                                        </StackPanel>
+                                        <ContentPresenter
+                                            x:Name="MaterialContentPresenter"
+                                            HorizontalAlignment="Stretch"
+                                            VerticalAlignment="Stretch"
+                                            Content="{TemplateBinding Content}"
+                                            ContentTemplate="{TemplateBinding M3MaterialTemplate}"
+                                            Visibility="Collapsed" />
 
                                         <!--  Cupertino Content  -->
                                         <ContentPresenter
@@ -405,7 +384,7 @@
 
                                 <VisualState x:Name="Material">
                                     <VisualState.Setters>
-                                        <Setter Target="MaterialContentPanel.Visibility" Value="Visible" />
+                                        <Setter Target="MaterialContentPresenter.Visibility" Value="Visible" />
                                     </VisualState.Setters>
                                 </VisualState>
                                 <VisualState x:Name="Cupertino">

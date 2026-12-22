@@ -10,43 +10,6 @@
 	  mc:Ignorable="d">
 
 	<sample:SamplePageLayout x:Name="NavBarSamplePageLayout">
-		<sample:SamplePageLayout.MaterialTemplate>
-			<DataTemplate>
-				<StackPanel Margin="50"
-							Spacing="8">
-					<Button AutomationProperties.AutomationId="Material_NavigationBar_Launch_Sample_Button"
-							Click="LaunchFullScreenMaterialSample"
-							Content="Show Sample"
-							Style="{StaticResource MaterialContainedButtonStyle}" />
-
-					<Button AutomationProperties.AutomationId="Material_NavigationBar_Launch_DataContext_Sample_Button"
-							Click="LaunchFullScreenMaterialDataContextSample"
-							Content="Show DataContext Sample"
-							Style="{StaticResource MaterialContainedButtonStyle}" />
-
-					<Button x:Name="ModalButton"
-							Content="Show Modal Sample"
-							Style="{StaticResource MaterialContainedButtonStyle}">
-						<Button.Flyout>
-							<Flyout x:Name="ModalFlyout"
-									Opened="ModalFlyout_Opened"
-									Placement="Bottom">
-								<Flyout.FlyoutPresenterStyle>
-									<Style TargetType="FlyoutPresenter">
-										<Setter Property="MinWidth" Value="200" />
-										<Setter Property="MinHeight" Value="200" />
-									</Style>
-								</Flyout.FlyoutPresenterStyle>
-
-								<Grid>
-									<Frame x:Name="ModalFrame" />
-								</Grid>
-							</Flyout>
-						</Button.Flyout>
-					</Button>
-				</StackPanel>
-			</DataTemplate>
-		</sample:SamplePageLayout.MaterialTemplate>
 		<sample:SamplePageLayout.FluentTemplate>
 			<DataTemplate>
 				<ScrollViewer>
