@@ -35,6 +35,13 @@ references style keys that don't resolve (for example `MaterialFilledInputChipSt
   - [x] Replace the v1 loading test with a guard that v1 keys are gone
   - [x] Re-base the implicit `Chip` style guard on the v2 and Simple chip styles
 - [x] Docs: 11.2 upgrade notes and `material-migration.md`
+- [x] Remove the remaining version names
+  - [x] Move `Styles/Controls/v2/*` to `Styles/Controls/` and merge into `Generated/mergedpages.xaml`
+        (was `mergedpages.v2.xaml`), as in the Simple library
+  - [x] Remove `MaterialToolkitResourcesV2`; `MaterialToolkitResources` takes its constructor
+  - [x] Samples: drop the `M3`/`M3_` prefixes from nested pages, resource keys and automation IDs,
+        and delete the Material Design 2 resources left in the Card and Divider pages
+  - [x] Docs: 11.2 note for the removed type and the renamed dictionary URI
 - [x] Verification
   - [x] Release build, zero warnings
   - [x] Material and Simple desktop sample builds
@@ -49,11 +56,13 @@ ignore entry.
 - **Release build** (`src/Uno.Toolkit.sln`, desktop): 0 errors. All warnings are the sample
   projects' existing nullable warnings; libraries and runtime tests build clean.
 - **Sample builds**: Material and Simple desktop heads, and the Material WebAssembly head, build.
-- **Runtime tests** (Material desktop head, full suite, `Attempts: 1`): 1,263 passed, 0 failed,
-  57 skipped (layout tests skipped on this platform, unrelated). The new and changed tests pass:
-  - `When_MaterialStylesLoaded_V1_Styles_AreGone` (`MaterialToolkitTheme`,
-    `MaterialToolkitResources`, `MaterialToolkitResourcesV2`). Each row first finds a v2 style
-    with the same lookup, so the absence check can't pass by default.
+- **Runtime tests** (Material desktop head, full suite, `Attempts: 1`): 1,261 passed, 0 failed,
+  57 skipped (layout tests skipped on this platform, unrelated). Two fewer than before the version
+  names went, which are the two removed `MaterialToolkitResourcesV2` cases. The new and changed
+  tests pass:
+  - `When_MaterialStylesLoaded_MaterialDesign2_Styles_AreGone` (`MaterialToolkitTheme`,
+    `MaterialToolkitResources`). Each row first finds a current style with the same lookup, so the
+    absence check can't pass by default.
   - `When_ToolkitResourcesLoaded_ImplicitChipStyleSetsOnlyWhatDesignSystemChipsSet` (Material,
     Simple). It now reads the allow-list from `MaterialChipStyle` and `SimpleChipStyle` instead of
     a hard-coded v1 list. `FontFamily` joined the ignored list: the v2 Material chip style doesn't
@@ -63,6 +72,9 @@ ignore entry.
   render their v2 content, with no M2/M3 selector. The console has no resource-lookup errors. It
   does log `Image.Source` binding errors from the Chip page's `ChipGroup` icon templates
   (`{Binding Image}`), which come from the unchanged M3 template.
+- **Version names**: no `v1`/`v2`/`M2`/`M3` naming is left in `src/` or `samples/`, except
+  `MaterialToolkitStyles.xaml`'s reference to Uno.Material's own `mergedpages.v2.xaml`, which
+  belongs to Uno.Themes.
 - **Docs**: markdownlint and cspell, with the CI configuration, pass on the changed files.
 - **XamlStyler not applied**: `Settings.XamlStyler` doesn't set `IndentWithTabs`, so the styler
   re-indents whole files with spaces, against the tab indentation of the repo's XAML.
