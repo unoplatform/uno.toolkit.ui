@@ -54,6 +54,7 @@ namespace Uno.Toolkit.UI
 
 		private readonly SerialDisposable _indicatorSubscriptions = new SerialDisposable();
 		private readonly SerialDisposable _ownerSubscriptions = new SerialDisposable();
+		private (int Index, UIElement Container, TabBarItem Item)? _selection;
 		private (Vector3 Panel, Vector3 Container, Vector3 Item, Vector3 Indicator, Thickness Padding, Vector2 BarSize)? _lastLayout;
 		private Point? _lastItemPosition;
 
@@ -141,6 +142,7 @@ namespace Uno.Toolkit.UI
 			var property = args.Property;
 			if (property == OwnerProperty)
 			{
+				_selection = null;
 				SetupOwner(forceRewire: true);
 				UpdateIndicator();
 			}
@@ -148,6 +150,7 @@ namespace Uno.Toolkit.UI
 
 		private void ResetIndicator()
 		{
+			_selection = null;
 			StopStoryboards();
 			ResetPosition();
 			_indicatorSubscriptions.Disposable = null;
@@ -196,7 +199,27 @@ namespace Uno.Toolkit.UI
 
 		private void OnTabBarItemsChanged(Windows.Foundation.Collections.IObservableVector<object> sender, Windows.Foundation.Collections.IVectorChangedEventArgs @event)
 		{
+			_selection = null;
 			UpdateIndicator();
+		}
+
+		private (int Index, UIElement Container, TabBarItem Item)? GetSelection(TabBar tabBar)
+		{
+			var index = tabBar.SelectedIndex;
+			// ContainerFromIndex writes a new weak reference on Uno. Reuse the pair until
+			// the selection changes or a template replaces the inner TabBarItem.
+			if (_selection is { Item.IsLoaded: true } cached && cached.Index == index)
+			{
+				return cached;
+			}
+
+			// A generated container or its template child may only appear on a later layout.
+			_selection = index >= 0 && index < tabBar.Items.Count &&
+				tabBar.ContainerFromIndex(index) is UIElement container &&
+				tabBar.GetInnerContainer(container) is TabBarItem item
+					? (index, container, item)
+					: null;
+			return _selection;
 		}
 
 		private void UpdateIndicator()
@@ -207,11 +230,10 @@ namespace Uno.Toolkit.UI
 			}
 
 			if ((Content ?? ContentTemplate) is null ||
-				Owner is not { SelectedIndex: >= 0 } tabBar ||
-				tabBar.ContainerFromIndex(tabBar.SelectedIndex) is not UIElement container ||
-				tabBar.GetInnerContainer(container) is not TabBarItem { Visibility: Visibility.Visible } item)
+				Owner is not { } tabBar ||
+				GetSelection(tabBar) is not { Container: var container, Item: { Visibility: Visibility.Visible } item })
 			{
-				if (Opacity != 0)
+				if (Opacity > 0)
 				{
 					Opacity = 0;
 				}
@@ -225,7 +247,7 @@ namespace Uno.Toolkit.UI
 				TemplateSettings.IndicatorMaxSize = size;
 			}
 
-			if (indicator.ActualWidth == 0 || indicator.ActualHeight == 0)
+			if (indicator is not { ActualWidth: > 0, ActualHeight: > 0 })
 			{
 				return;
 			}
@@ -300,6 +322,7 @@ namespace Uno.Toolkit.UI
 
 		private void OnTabBarSelectionChanged(TabBar sender, TabBarSelectionChangedEventArgs args)
 		{
+			_selection = null;
 			UpdateIndicator();
 		}
 
@@ -368,8 +391,7 @@ namespace Uno.Toolkit.UI
 
 		private void UpdateSelectionIndicatorPosition(Point destination)
 		{
-			if (GetSelectionIndicator() is not { } indicator ||
-				(indicator.ActualHeight == 0d || indicator.ActualWidth == 0d) ||
+			if (GetSelectionIndicator() is not { ActualWidth: > 0, ActualHeight: > 0 } ||
 				GetStoryboardForCurrentOrientation() is not { } storyboard ||
 				TemplateSettings is not { } templateSettings)
 			{

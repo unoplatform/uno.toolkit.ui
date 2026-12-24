@@ -127,6 +127,79 @@ public sealed class TabBarDefaultStyleTests
 	}
 
 	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
+	public async Task When_UnrelatedLayoutChanges_CustomIndicatorReusesContainer(bool useItemTemplate)
+	{
+		var indicator = new Border();
+		var tabBar = new CountingTabBar { SelectionIndicatorContent = indicator };
+		if (useItemTemplate)
+		{
+			tabBar.ItemTemplate = XamlHelper.LoadXaml<DataTemplate>("""
+				<DataTemplate>
+					<utu:TabBarItem Content="{Binding}" />
+				</DataTemplate>
+				""");
+			tabBar.Items.Add("Home");
+		}
+		else
+		{
+			tabBar.Items.Add(new TabBarItem { Content = "Home" });
+		}
+		tabBar.SelectedIndex = 0;
+		var root = await Load(tabBar, TopStyle);
+		Assert.IsTrue(indicator.ActualWidth > 0);
+		var initialCount = tabBar.ContainerChecks;
+
+		for (var i = 0; i < 5; i++)
+		{
+			root.Children.Add(new Border());
+			await UnitTestsUIContentHelper.WaitForIdle();
+		}
+
+		Assert.AreEqual(initialCount, tabBar.ContainerChecks, "Unrelated layouts should reuse the selected container.");
+	}
+
+	[TestMethod]
+	public async Task When_ItemTemplateChanges_CustomIndicatorFollowsReplacementAtSameIndex()
+	{
+		var indicator = new Border();
+		var tabBar = new TabBar
+		{
+			SelectionIndicatorContent = indicator,
+			ItemsSource = new[] { "Home" },
+			SelectedIndex = 0,
+		};
+		await Load(tabBar, TopStyle);
+		var original = Item(tabBar, 0);
+		Assert.AreEqual(original.ActualWidth, indicator.ActualWidth, 0.5);
+
+		tabBar.ItemTemplate = XamlHelper.LoadXaml<DataTemplate>("""
+			<DataTemplate>
+				<utu:TabBarItem Width="180" Content="{Binding}" />
+			</DataTemplate>
+			""");
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		var replacement = Item(tabBar, 0);
+		Assert.AreNotSame(original, replacement);
+		Assert.AreNotEqual(original.ActualWidth, replacement.ActualWidth);
+		Assert.AreEqual(replacement.ActualWidth, indicator.ActualWidth, 0.5);
+	}
+
+	private sealed partial class CountingTabBar : TabBar
+	{
+		public int ContainerChecks { get; private set; }
+
+		// Uno calls this for both direct and generated containers on every ContainerFromIndex lookup.
+		protected override bool IsItemItsOwnContainerOverride(object? item)
+		{
+			ContainerChecks++;
+			return base.IsItemItsOwnContainerOverride(item);
+		}
+	}
+
+	[TestMethod]
 	[DataRow(TopStyle, FlowDirection.LeftToRight)]
 	[DataRow(TopStyle, FlowDirection.RightToLeft)]
 	[DataRow(VerticalStyle, FlowDirection.LeftToRight)]
