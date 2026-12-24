@@ -127,6 +127,44 @@ public sealed class TabBarDefaultStyleTests
 	}
 
 	[TestMethod]
+	[DataRow(1)]
+	[DataRow(-1)]
+	public async Task When_SelectionIsRejected_CustomIndicatorFollowsAcceptedSelection(int initialIndex)
+	{
+		var indicator = new Border();
+		var tabBar = CreateTabBar(selectedIndex: initialIndex);
+		((TabBarItem)tabBar.Items[0]).IsSelectable = false;
+		tabBar.SelectionIndicatorContent = indicator;
+		tabBar.SelectionIndicatorTransitionMode = IndicatorTransitionMode.Snap;
+		var root = await Load(tabBar, BottomStyle);
+		var presenter = tabBar.GetDescendants().OfType<TabBarSelectionIndicatorPresenter>().Single(x => x.Visibility == Visibility.Visible);
+
+		tabBar.SelectedIndex = 0;
+		root.Children.Add(new Border());
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		Assert.IsFalse(Item(tabBar, 0).IsSelected);
+		if (initialIndex < 0)
+		{
+			Assert.IsNull(tabBar.SelectedItem);
+			Assert.AreEqual(0d, presenter.Opacity);
+		}
+		else
+		{
+			var selected = Item(tabBar, initialIndex);
+			Assert.AreSame(selected, tabBar.SelectedItem);
+			Assert.IsTrue(selected.IsSelected);
+			Assert.AreEqual(1d, presenter.Opacity);
+			Assert.AreEqual(Bounds(selected, tabBar).X, Bounds(indicator, tabBar).X, 0.5);
+		}
+
+		tabBar.SelectedIndex = 2;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		Assert.AreEqual(1d, presenter.Opacity);
+		Assert.AreEqual(Bounds(Item(tabBar, 2), tabBar).X, Bounds(indicator, tabBar).X, 0.5);
+	}
+
+	[TestMethod]
 	[DataRow(false)]
 	[DataRow(true)]
 	public async Task When_UnrelatedLayoutChanges_CustomIndicatorReusesContainer(bool useItemTemplate)

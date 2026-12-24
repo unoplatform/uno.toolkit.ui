@@ -146,7 +146,9 @@ class TabBarSelectionChangedEventArgs : EventArgs
 
 ## Selection Indicator
 
-To display a custom selection indicator, set `SelectionIndicatorContent`, `SelectionIndicatorContentTemplate`, or both on the `TabBar`. The indicator follows the position and size of the selected `TabBarItem`, including when a `StackPanel` gives each tab a different width or height. Use `SelectionIndicatorTransitionMode` to choose how the indicator moves between tabs.
+To display a custom selection indicator, set `SelectionIndicatorContent`, `SelectionIndicatorContentTemplate`, or both on the `TabBar`. The indicator follows the position and size of the selected `TabBarItem`, including when a `StackPanel` gives each tab a different width or height. If you set `SelectedIndex` to a tab with `IsSelectable="False"`, the indicator stays on the selected tab. If no tab is selected, the indicator stays hidden.
+
+Use `SelectionIndicatorTransitionMode` to choose how the indicator moves between tabs.
 
 As an example, given the following `TabBar`:
 

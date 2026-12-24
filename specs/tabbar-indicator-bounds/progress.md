@@ -31,3 +31,17 @@
 - All 28 checks passed on the published commit `e3a25ae7`. No failed jobs needed a retry.
 - All 124 WebAssembly TabBar cases passed in Chromium. The trimmed publish discovered zero cases. Validation used an untrimmed Release publish with fresh WebAssembly intermediates and the temporary browser guard described above. No runner or build configuration changes are included.
 - The Release library built with zero warnings and errors. The Desktop sample produced the same 98 warnings as the published commit. All 124 Desktop TabBar cases passed.
+
+## Rejected selection follow-up
+
+- [x] Compare all five resolved threads with the published code at `76584df7`.
+- [x] Reproduce an indicator moving to a tab with `IsSelectable="False"` after an unrelated layout, with and without a previous selection.
+- [x] Keep the indicator on the accepted tab, hide it when none is selected and preserve container reuse.
+- [x] Verify Release builds and TabBar runtime tests on Desktop and WebAssembly, then check the documentation and PR state.
+
+### Verification
+
+- Both rows of `When_SelectionIsRejected_CustomIndicatorFollowsAcceptedSelection` failed on the published commit. Adding a sibling moved the indicator from X=133 to X=0 with the second tab selected. With no selected tab, the presenter became visible.
+- The presenter shares the selection lookup used by automation and reuses the container while its tab remains loaded and selected. Both rows also verify that a subsequent valid selection displays the indicator at the new position.
+- The Release library built with zero warnings and errors. The Desktop sample produced the same 98 warnings as the previous build. All 126 Desktop TabBar cases passed, including template replacement and reuse of direct and generated containers.
+- All 126 WebAssembly TabBar cases passed in Chromium after rebuilding the test assembly with the temporary browser guard described above. The untrimmed Release publish showed the same 98 sample warnings. Markdown lint and spelling checks passed for both changed documents.

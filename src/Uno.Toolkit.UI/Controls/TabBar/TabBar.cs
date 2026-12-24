@@ -530,21 +530,21 @@ namespace Uno.Toolkit.UI
 			return container as TabBarItem;
 		}
 
-		internal TabBarItem? FindTabBarItem(object? item) =>
-			GetInnerContainer(this.FindContainer<DependencyObject>(item));
+		internal TabBarItem? GetSelectedTabBarItem() => GetSelectedContainer()?.Item;
 
-		internal TabBarItem? GetSelectedTabBarItem()
+		internal (UIElement Container, TabBarItem Item)? GetSelectedContainer()
 		{
-			if (FindTabBarItem(SelectedItem) is { IsSelected: true } selectedItem)
+			if (this.FindContainer<UIElement>(SelectedItem) is { } selectedContainer &&
+				GetInnerContainer(selectedContainer) is { IsSelected: true } selectedItem)
 			{
-				return selectedItem;
+				return (selectedContainer, selectedItem);
 			}
 
 			foreach (var container in this.GetItemContainers<UIElement>())
 			{
-				if (GetInnerContainer(container) is { IsSelected: true } selectedContainer)
+				if (GetInnerContainer(container) is { IsSelected: true } item)
 				{
-					return selectedContainer;
+					return (container, item);
 				}
 			}
 

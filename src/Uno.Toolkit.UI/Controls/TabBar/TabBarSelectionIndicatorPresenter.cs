@@ -54,7 +54,7 @@ namespace Uno.Toolkit.UI
 
 		private readonly SerialDisposable _indicatorSubscriptions = new SerialDisposable();
 		private readonly SerialDisposable _ownerSubscriptions = new SerialDisposable();
-		private (int Index, UIElement Container, TabBarItem Item)? _selection;
+		private (UIElement Container, TabBarItem Item)? _selection;
 		private (Vector3 Panel, Vector3 Container, Vector3 Item, Vector3 Indicator, Thickness Padding, Vector2 BarSize)? _lastLayout;
 		private Point? _lastItemPosition;
 
@@ -203,22 +203,17 @@ namespace Uno.Toolkit.UI
 			UpdateIndicator();
 		}
 
-		private (int Index, UIElement Container, TabBarItem Item)? GetSelection(TabBar tabBar)
+		private (UIElement Container, TabBarItem Item)? GetSelection(TabBar tabBar)
 		{
-			var index = tabBar.SelectedIndex;
-			// ContainerFromIndex writes a new weak reference on Uno. Reuse the pair until
-			// the selection changes or a template replaces the inner TabBarItem.
-			if (_selection is { Item.IsLoaded: true } cached && cached.Index == index)
+			// SelectedIndex can retain a rejected request. Keep the accepted tab until it
+			// is deselected or its template replaces it, avoiding lookups on unrelated layouts.
+			if (_selection is { Item: { IsLoaded: true, IsSelected: true } } cached)
 			{
 				return cached;
 			}
 
 			// A generated container or its template child may only appear on a later layout.
-			_selection = index >= 0 && index < tabBar.Items.Count &&
-				tabBar.ContainerFromIndex(index) is UIElement container &&
-				tabBar.GetInnerContainer(container) is TabBarItem item
-					? (index, container, item)
-					: null;
+			_selection = tabBar.SelectedItem is null ? null : tabBar.GetSelectedContainer();
 			return _selection;
 		}
 
