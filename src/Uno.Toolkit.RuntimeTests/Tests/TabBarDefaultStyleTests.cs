@@ -127,6 +127,53 @@ public sealed class TabBarDefaultStyleTests
 	}
 
 	[TestMethod]
+	[DataRow(TopStyle, FlowDirection.LeftToRight)]
+	[DataRow(TopStyle, FlowDirection.RightToLeft)]
+	[DataRow(VerticalStyle, FlowDirection.LeftToRight)]
+	[DataRow(BottomStyle, FlowDirection.LeftToRight)]
+	public async Task When_CustomIndicator_FollowsSelectedItemBounds(string styleKey, FlowDirection direction)
+	{
+		var indicator = new Border();
+		var tabBar = CreateTabBar(selectedIndex: 2);
+		tabBar.SelectionIndicatorContent = indicator;
+		tabBar.SelectionIndicatorTransitionMode = IndicatorTransitionMode.Snap;
+		tabBar.Padding = new Thickness(12, 8, 4, 2);
+		if (styleKey == VerticalStyle)
+		{
+			tabBar.Height = 280;
+			((TabBarItem)tabBar.Items[2]).Height = 72;
+		}
+
+		await Load(tabBar, styleKey, flowDirection: direction);
+		AssertIndicatorBounds();
+
+		tabBar.SelectedIndex = 1;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		AssertIndicatorBounds();
+
+		Item(tabBar, 0).Visibility = Visibility.Collapsed;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		AssertIndicatorBounds();
+
+		if (styleKey == TopStyle)
+		{
+			tabBar.ItemsPanelRoot.HorizontalAlignment = HorizontalAlignment.Center;
+			await UnitTestsUIContentHelper.WaitForIdle();
+			AssertIndicatorBounds();
+		}
+
+		void AssertIndicatorBounds()
+		{
+			var expected = Bounds(Item(tabBar, tabBar.SelectedIndex), tabBar);
+			var actual = Bounds(indicator, tabBar);
+			Assert.AreEqual(expected.Width, actual.Width, 0.5, "Width");
+			Assert.AreEqual(expected.Height, actual.Height, 0.5, "Height");
+			Assert.AreEqual(expected.X, actual.X, 0.5, "Left");
+			Assert.AreEqual(expected.Y, actual.Y, 0.5, "Top");
+		}
+	}
+
+	[TestMethod]
 	[DataRow(TopStyle)]
 	[DataRow(SegmentedStyle)]
 	public async Task When_TopStyle_IconSitsBesideLabel(string styleKey)
