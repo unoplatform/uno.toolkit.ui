@@ -146,7 +146,9 @@ class TabBarSelectionChangedEventArgs : EventArgs
 
 ## Selection Indicator
 
-By default, the `TabBar` does not display an indicator for the currently selected item. If a selection indicator is needed, it can be defined by setting the `SelectionIndicatorContent` and/or `SelectionIndicatorContentTemplate` properties on `TabBar`. If the content for the indicator is defined, the `TabBar` will automatically display and position the indicator based on the `SelectionIndicatorTransitionMode`.
+To display a custom selection indicator, set `SelectionIndicatorContent`, `SelectionIndicatorContentTemplate`, or both on the `TabBar`. The indicator follows the position and size of the selected `TabBarItem`, including when a `StackPanel` gives each tab a different width or height. If you set `SelectedIndex` to a tab with `IsSelectable="False"`, the indicator stays on the selected tab. If no tab is selected, the indicator stays hidden.
+
+Use `SelectionIndicatorTransitionMode` to choose how the indicator moves between tabs.
 
 As an example, given the following `TabBar`:
 
@@ -313,7 +315,7 @@ A few things to know about these styles:
 
 - A `TabBar` without a `Style` gets the bottom navigation items, but not the bar background and divider. Set `DefaultBottomTabBarStyle` for those. The implicit `TabBar` style stays free of them because on Uno an implicit style also shows through underneath an explicit `Style` for the properties that style does not set (WinUI replaces it), so a background there would reach the Material and Simple styles too.
 - The vertical and top styles replace the `TabBar` items panel with a `StackPanel`, so items are as wide (or as high) as they need to be instead of splitting the bar equally. The panel's orientation is part of the style, so setting `TabBar.Orientation` on a bar with one of these styles does not turn it around: pick the style that matches. A vertical bar is as wide as its widest item: put it in an `Auto` column, or give it a `HorizontalAlignment`, because in a star column it stretches.
-- The accent pill and the segmented plate are part of the `TabBarItem` template, as in WinUI's `SelectorBar` and `NavigationView`. They are separate from the [selection indicator](#selection-indicator), which positions its content from the `TabBar` size divided by the number of items, so it only lines up with equal-width items: the bottom and segmented styles. To hide a pill, override `TabBarSelectionIndicatorFill` (top) or `DefaultVerticalTabBarSelectionIndicatorFill` (vertical) with a transparent brush, and `TabBarSelectionIndicatorFillDisabled` for a disabled selected item.
+- The accent pill and the segmented plate are part of the `TabBarItem` template, as in WinUI's `SelectorBar` and `NavigationView`. They are separate from the [selection indicator](#selection-indicator), which you can customize on all four styles. To hide a pill, override `TabBarSelectionIndicatorFill` (top) or `DefaultVerticalTabBarSelectionIndicatorFill` (vertical) with a transparent brush, and `TabBarSelectionIndicatorFillDisabled` for a disabled selected item.
 
 To get a Material or Cupertino look, use either:
 

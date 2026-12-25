@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Numerics;
 using Uno.Disposables;
 using Windows.Foundation;
-using System.Reflection;
 using Uno.Extensions;
 
 #if IS_WINUI
@@ -58,7 +54,9 @@ namespace Uno.Toolkit.UI
 
 		private readonly SerialDisposable _indicatorSubscriptions = new SerialDisposable();
 		private readonly SerialDisposable _ownerSubscriptions = new SerialDisposable();
-		private readonly SerialDisposable _tabBarItemSizeChangedRevoker = new SerialDisposable();
+		private (UIElement Container, TabBarItem Item)? _selection;
+		private (Vector3 Panel, Vector3 Container, Vector3 Item, Vector3 Indicator, Thickness Padding, Vector2 BarSize)? _lastLayout;
+		private Point? _lastItemPosition;
 
 		/// <summary>
 		/// Returns the view within the presenter being used as the selection indicator
@@ -95,7 +93,6 @@ namespace Uno.Toolkit.UI
 
 			ResetOwner();
 			ResetIndicator();
-			_tabBarItemSizeChangedRevoker.Disposable = null;
 		}
 
 		protected override void OnApplyTemplate()
@@ -109,11 +106,9 @@ namespace Uno.Toolkit.UI
 			_verticalStoryboard = GetTemplateChild(TemplateParts.VerticalStoryboardName) as Storyboard;
 			_horizontalStoryboard = GetTemplateChild(TemplateParts.HorizontalStoryboardName) as Storyboard;
 
-			SizeChanged += OnSizeChanged;
-
 			_isTemplateApplied = true;
 
-			if (IsReady && _ownerSubscriptions.Disposable == null)
+			if (IsReady)
 			{
 				SetupOwner();
 				SetupIndicator();
@@ -131,13 +126,14 @@ namespace Uno.Toolkit.UI
 
 			if (_contentPresenter is { } selectionIndicator)
 			{
-				selectionIndicator.SizeChanged += OnSizeChanged;
-				_indicatorSubscriptions.Disposable = Disposable.Create(() => selectionIndicator.SizeChanged -= OnSizeChanged);
+				selectionIndicator.LayoutUpdated += OnIndicatorLayoutUpdated;
+				_indicatorSubscriptions.Disposable = Disposable.Create(() => selectionIndicator.LayoutUpdated -= OnIndicatorLayoutUpdated);
 			}
 		}
 
-		private void OnSizeChanged(object sender, SizeChangedEventArgs args)
+		private void OnIndicatorLayoutUpdated(object? sender, object e)
 		{
+			// A sibling can move the selected tab without changing the size of the tab or the bar.
 			UpdateIndicator();
 		}
 
@@ -146,6 +142,7 @@ namespace Uno.Toolkit.UI
 			var property = args.Property;
 			if (property == OwnerProperty)
 			{
+				_selection = null;
 				SetupOwner(forceRewire: true);
 				UpdateIndicator();
 			}
@@ -153,8 +150,16 @@ namespace Uno.Toolkit.UI
 
 		private void ResetIndicator()
 		{
+			_selection = null;
 			StopStoryboards();
+			ResetPosition();
 			_indicatorSubscriptions.Disposable = null;
+		}
+
+		private void ResetPosition()
+		{
+			_lastLayout = null;
+			_lastItemPosition = null;
 		}
 
 		private void ResetOwner()
@@ -185,11 +190,6 @@ namespace Uno.Toolkit.UI
 					.Create(() => tabBar.SelectionChanged -= OnTabBarSelectionChanged)
 					.DisposeWith(disposables);
 
-				tabBar.SizeChanged += OnTabBarSizeChanged;
-				Disposable
-					.Create(() => tabBar.SizeChanged -= OnTabBarSizeChanged)
-					.DisposeWith(disposables);
-
 				tabBar.Items.VectorChanged += OnTabBarItemsChanged;
 				Disposable
 					.Create(() => tabBar.Items.VectorChanged -= OnTabBarItemsChanged)
@@ -199,60 +199,98 @@ namespace Uno.Toolkit.UI
 
 		private void OnTabBarItemsChanged(Windows.Foundation.Collections.IObservableVector<object> sender, Windows.Foundation.Collections.IVectorChangedEventArgs @event)
 		{
+			_selection = null;
 			UpdateIndicator();
 		}
 
-		private void OnTabBarSizeChanged(object sender, SizeChangedEventArgs args)
+		private (UIElement Container, TabBarItem Item)? GetSelection(TabBar tabBar)
 		{
-			UpdateIndicator();
+			// SelectedIndex can retain a rejected request. Keep the accepted tab until it
+			// is deselected or its template replaces it, avoiding lookups on unrelated layouts.
+			if (_selection is { Item: { IsLoaded: true, IsSelected: true } } cached)
+			{
+				return cached;
+			}
+
+			// A generated container or its template child may only appear on a later layout.
+			_selection = tabBar.SelectedItem is null ? null : tabBar.GetSelectedContainer();
+			return _selection;
 		}
 
 		private void UpdateIndicator()
 		{
-			if (!IsReady)
+			if (!IsReady || Visibility != Visibility.Visible || _contentPresenter is not { } indicator)
 			{
 				return;
 			}
 
-			SynchronizeSelection();
-			UpdateSelectionIndicatorMaxSize();
-			UpdateSelectionIndicatorPosition();
-		}
-
-		private void UpdateSelectionIndicatorMaxSize()
-		{
-			if (Owner is { } tabBar
-				&& GetSelectionIndicator() is { } indicator)
+			if ((Content ?? ContentTemplate) is null ||
+				Owner is not { } tabBar ||
+				GetSelection(tabBar) is not { Container: var container, Item: { Visibility: Visibility.Visible } item })
 			{
-				var tabBarItems = tabBar.GetItemContainers<UIElement>()
-					.Select(tabBar.GetInnerContainer) // see comment on GetInnerContainer
-					.OfType<TabBarItem>();
-				var visibleItems = tabBarItems.Count(x => x.Visibility == Visibility.Visible);
-				if (visibleItems is 0)
+				if (Opacity > 0)
 				{
-					return;
+					Opacity = 0;
 				}
+				ResetPosition();
+				return;
+			}
 
-				var maxSize = new Size();
-				if (tabBar.Orientation == Orientation.Vertical)
+			var size = new Size(item.ActualWidth, item.ActualHeight);
+			if (TemplateSettings.IndicatorMaxSize != size)
+			{
+				TemplateSettings.IndicatorMaxSize = size;
+			}
+
+			if (indicator is not { ActualWidth: > 0, ActualHeight: > 0 })
+			{
+				return;
+			}
+
+			// LayoutUpdated also fires for unrelated changes. Avoid allocating a transform on
+			// those passes, accounting for an ItemTemplate wrapping the tab in a ContentPresenter.
+			var offset = indicator.ActualOffset;
+			var layout = (tabBar.ItemsPanelRoot?.ActualOffset ?? default, container.ActualOffset,
+				item.ActualOffset, offset, tabBar.Padding, tabBar.ActualSize);
+			if (_lastLayout is { } previous && previous.Equals(layout))
+			{
+				return;
+			}
+			_lastLayout = layout;
+
+			// The presenter may center the indicator on the cross axis. Account for its arranged
+			// origin before applying the translation, including when the bar has uneven padding.
+			var origin = item.TransformToVisual(_root ?? (UIElement)this).TransformPoint(default);
+			var position = new Point(origin.X - offset.X, origin.Y - offset.Y);
+			if (_lastItemPosition == position)
+			{
+				return;
+			}
+
+			_lastItemPosition = position;
+			Opacity = 1;
+			if (indicator.RenderTransform is CompositeTransform transform)
+			{
+				// The storyboard animates only the primary axis.
+				if (tabBar.Orientation == Orientation.Horizontal)
 				{
-					maxSize.Height = tabBar.ActualHeight / visibleItems;
-					maxSize.Width = tabBar.ActualWidth;
+					transform.TranslateY = position.Y;
 				}
 				else
 				{
-					maxSize.Width = tabBar.ActualWidth / visibleItems;
-					maxSize.Height = tabBar.ActualHeight;
+					transform.TranslateX = position.X;
 				}
-
-				TemplateSettings.IndicatorMaxSize = maxSize;
 			}
+
+			UpdateSelectionIndicatorPosition(position);
 		}
 
 		private void OnTabBarOrientationChanged(DependencyObject sender, DependencyProperty dp)
 		{
 			if (Owner is { } tabBar)
 			{
+				StopStoryboards();
+				ResetPosition();
 				VisualStateManager.GoToState(this, tabBar.Orientation == Orientation.Vertical ? "Vertical" : "Horizontal", false);
 			}
 		}
@@ -277,34 +315,10 @@ namespace Uno.Toolkit.UI
 			}
 		}
 
-		private void OnSelectedTabBarItemSizeChanged(object sender, object e)
-		{
-			UpdateIndicator();
-		}
-
 		private void OnTabBarSelectionChanged(TabBar sender, TabBarSelectionChangedEventArgs args)
 		{
+			_selection = null;
 			UpdateIndicator();
-		}
-
-		private void SynchronizeSelection()
-		{
-			_tabBarItemSizeChangedRevoker.Disposable = null;
-
-			if (Owner is not { } tabBar ||
-				tabBar.SelectedIndex == -1)
-			{
-				Opacity = 0f;
-				return;
-			}
-
-			if (tabBar.InnerContainerFromIndex(tabBar.SelectedIndex) is TabBarItem newSelectedItem)
-			{
-				newSelectedItem.SizeChanged += OnSelectedTabBarItemSizeChanged;
-				_tabBarItemSizeChangedRevoker.Disposable = Disposable.Create(() => newSelectedItem.SizeChanged -= OnSelectedTabBarItemSizeChanged);
-
-				Opacity = (Content ?? ContentTemplate) is { } ? 1f : 0f;
-			}
 		}
 
 		private Storyboard? GetStoryboardForCurrentOrientation()
@@ -370,21 +384,9 @@ namespace Uno.Toolkit.UI
 			return false;
 		}
 
-		private void UpdateSelectionIndicatorPosition(Point? destination = null)
+		private void UpdateSelectionIndicatorPosition(Point destination)
 		{
-			if (Owner is not { } tabBar)
-			{
-				return;
-			}
-
-			if (destination == null && tabBar.SelectedIndex != -1)
-			{
-				destination = GetRelativePosition(tabBar.InnerContainerFromIndex(tabBar.SelectedIndex) as TabBarItem);
-			}
-
-			if (destination == null ||
-				GetSelectionIndicator() is not { } indicator ||
-				(indicator.ActualHeight == 0d || indicator.ActualWidth == 0d) ||
+			if (GetSelectionIndicator() is not { ActualWidth: > 0, ActualHeight: > 0 } ||
 				GetStoryboardForCurrentOrientation() is not { } storyboard ||
 				TemplateSettings is not { } templateSettings)
 			{
@@ -394,7 +396,7 @@ namespace Uno.Toolkit.UI
 			TemplateSettings.IndicatorTransitionFrom = TryStopRunningAnimation(out var animatedOffset)
 				? animatedOffset
 				: TemplateSettings.IndicatorTransitionTo;
-			templateSettings.IndicatorTransitionTo = destination.Value;
+			templateSettings.IndicatorTransitionTo = destination;
 
 			storyboard.BeginTime = TimeSpan.FromMilliseconds(0);
 
@@ -404,9 +406,6 @@ namespace Uno.Toolkit.UI
 				storyboard.SkipToFill();
 			}
 		}
-
-		private Point? GetRelativePosition(UIElement? element) =>
-			element?.TransformToVisual(Owner).TransformPoint(default);
 
 		private bool IsReady => _isLoaded && _isTemplateApplied;
 	}

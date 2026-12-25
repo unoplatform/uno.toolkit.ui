@@ -127,6 +127,164 @@ public sealed class TabBarDefaultStyleTests
 	}
 
 	[TestMethod]
+	[DataRow(1)]
+	[DataRow(-1)]
+	public async Task When_SelectionIsRejected_CustomIndicatorFollowsAcceptedSelection(int initialIndex)
+	{
+		var indicator = new Border();
+		var tabBar = CreateTabBar(selectedIndex: initialIndex);
+		((TabBarItem)tabBar.Items[0]).IsSelectable = false;
+		tabBar.SelectionIndicatorContent = indicator;
+		tabBar.SelectionIndicatorTransitionMode = IndicatorTransitionMode.Snap;
+		var root = await Load(tabBar, BottomStyle);
+		var presenter = tabBar.GetDescendants().OfType<TabBarSelectionIndicatorPresenter>().Single(x => x.Visibility == Visibility.Visible);
+
+		tabBar.SelectedIndex = 0;
+		root.Children.Add(new Border());
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		Assert.IsFalse(Item(tabBar, 0).IsSelected);
+		if (initialIndex < 0)
+		{
+			Assert.IsNull(tabBar.SelectedItem);
+			Assert.AreEqual(0d, presenter.Opacity);
+		}
+		else
+		{
+			var selected = Item(tabBar, initialIndex);
+			Assert.AreSame(selected, tabBar.SelectedItem);
+			Assert.IsTrue(selected.IsSelected);
+			Assert.AreEqual(1d, presenter.Opacity);
+			Assert.AreEqual(Bounds(selected, tabBar).X, Bounds(indicator, tabBar).X, 0.5);
+		}
+
+		tabBar.SelectedIndex = 2;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		Assert.AreEqual(1d, presenter.Opacity);
+		Assert.AreEqual(Bounds(Item(tabBar, 2), tabBar).X, Bounds(indicator, tabBar).X, 0.5);
+	}
+
+	[TestMethod]
+	[DataRow(false)]
+	[DataRow(true)]
+	public async Task When_UnrelatedLayoutChanges_CustomIndicatorReusesContainer(bool useItemTemplate)
+	{
+		var indicator = new Border();
+		var tabBar = new CountingTabBar { SelectionIndicatorContent = indicator };
+		if (useItemTemplate)
+		{
+			tabBar.ItemTemplate = XamlHelper.LoadXaml<DataTemplate>("""
+				<DataTemplate>
+					<utu:TabBarItem Content="{Binding}" />
+				</DataTemplate>
+				""");
+			tabBar.Items.Add("Home");
+		}
+		else
+		{
+			tabBar.Items.Add(new TabBarItem { Content = "Home" });
+		}
+		tabBar.SelectedIndex = 0;
+		var root = await Load(tabBar, TopStyle);
+		Assert.IsTrue(indicator.ActualWidth > 0);
+		var initialCount = tabBar.ContainerChecks;
+
+		for (var i = 0; i < 5; i++)
+		{
+			root.Children.Add(new Border());
+			await UnitTestsUIContentHelper.WaitForIdle();
+		}
+
+		Assert.AreEqual(initialCount, tabBar.ContainerChecks, "Unrelated layouts should reuse the selected container.");
+	}
+
+	[TestMethod]
+	public async Task When_ItemTemplateChanges_CustomIndicatorFollowsReplacementAtSameIndex()
+	{
+		var indicator = new Border();
+		var tabBar = new TabBar
+		{
+			SelectionIndicatorContent = indicator,
+			ItemsSource = new[] { "Home" },
+			SelectedIndex = 0,
+		};
+		await Load(tabBar, TopStyle);
+		var original = Item(tabBar, 0);
+		Assert.AreEqual(original.ActualWidth, indicator.ActualWidth, 0.5);
+
+		tabBar.ItemTemplate = XamlHelper.LoadXaml<DataTemplate>("""
+			<DataTemplate>
+				<utu:TabBarItem Width="180" Content="{Binding}" />
+			</DataTemplate>
+			""");
+		await UnitTestsUIContentHelper.WaitForIdle();
+
+		var replacement = Item(tabBar, 0);
+		Assert.AreNotSame(original, replacement);
+		Assert.AreNotEqual(original.ActualWidth, replacement.ActualWidth);
+		Assert.AreEqual(replacement.ActualWidth, indicator.ActualWidth, 0.5);
+	}
+
+	private sealed partial class CountingTabBar : TabBar
+	{
+		public int ContainerChecks { get; private set; }
+
+		// Uno calls this for both direct and generated containers on every ContainerFromIndex lookup.
+		protected override bool IsItemItsOwnContainerOverride(object? item)
+		{
+			ContainerChecks++;
+			return base.IsItemItsOwnContainerOverride(item);
+		}
+	}
+
+	[TestMethod]
+	[DataRow(TopStyle, FlowDirection.LeftToRight)]
+	[DataRow(TopStyle, FlowDirection.RightToLeft)]
+	[DataRow(VerticalStyle, FlowDirection.LeftToRight)]
+	[DataRow(BottomStyle, FlowDirection.LeftToRight)]
+	public async Task When_CustomIndicator_FollowsSelectedItemBounds(string styleKey, FlowDirection direction)
+	{
+		var indicator = new Border();
+		var tabBar = CreateTabBar(selectedIndex: 2);
+		tabBar.SelectionIndicatorContent = indicator;
+		tabBar.SelectionIndicatorTransitionMode = IndicatorTransitionMode.Snap;
+		tabBar.Padding = new Thickness(12, 8, 4, 2);
+		if (styleKey == VerticalStyle)
+		{
+			tabBar.Height = 280;
+			((TabBarItem)tabBar.Items[2]).Height = 72;
+		}
+
+		await Load(tabBar, styleKey, flowDirection: direction);
+		AssertIndicatorBounds();
+
+		tabBar.SelectedIndex = 1;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		AssertIndicatorBounds();
+
+		Item(tabBar, 0).Visibility = Visibility.Collapsed;
+		await UnitTestsUIContentHelper.WaitForIdle();
+		AssertIndicatorBounds();
+
+		if (styleKey == TopStyle)
+		{
+			tabBar.ItemsPanelRoot.HorizontalAlignment = HorizontalAlignment.Center;
+			await UnitTestsUIContentHelper.WaitForIdle();
+			AssertIndicatorBounds();
+		}
+
+		void AssertIndicatorBounds()
+		{
+			var expected = Bounds(Item(tabBar, tabBar.SelectedIndex), tabBar);
+			var actual = Bounds(indicator, tabBar);
+			Assert.AreEqual(expected.Width, actual.Width, 0.5, "Width");
+			Assert.AreEqual(expected.Height, actual.Height, 0.5, "Height");
+			Assert.AreEqual(expected.X, actual.X, 0.5, "Left");
+			Assert.AreEqual(expected.Y, actual.Y, 0.5, "Top");
+		}
+	}
+
+	[TestMethod]
 	[DataRow(TopStyle)]
 	[DataRow(SegmentedStyle)]
 	public async Task When_TopStyle_IconSitsBesideLabel(string styleKey)
