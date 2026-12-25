@@ -21,7 +21,6 @@ namespace Uno.Toolkit.Samples
 		private const string StickyTabsPartName = "PART_StickyTabs";
 		private const string ScrollViewerPartName = "PART_ScrollViewer";
 		private const string TopPartName = "PART_MobileTopBar";
-		private const string MaterialVersionComboBoxName = "MaterialVersionComboBox";
 		private const string SampleContainerName = "SampleContainer";
 
 		private static Design _design =
@@ -51,7 +50,6 @@ namespace Uno.Toolkit.Samples
 		private FrameworkElement _stickyTabs;
 		private FrameworkElement _top;
 		private ScrollViewer _scrollViewer;
-		private ComboBox _materialVersionComboBox;
 		private Grid _sampleContainer;
 
 		private readonly SerialDisposable _subscriptions = new SerialDisposable();
@@ -90,7 +88,6 @@ namespace Uno.Toolkit.Samples
 			_stickyTabs = (FrameworkElement)GetTemplateChild(StickyTabsPartName);
 			_scrollViewer = (ScrollViewer)GetTemplateChild(ScrollViewerPartName);
 			_top = (FrameworkElement)GetTemplateChild(TopPartName);
-			_materialVersionComboBox = (ComboBox)GetTemplateChild(MaterialVersionComboBoxName);
 			_sampleContainer = (Grid)GetTemplateChild(SampleContainerName);
 
 			// ensure previous subscriptions is removed before adding new ones, in case OnApplyTemplate is called multiple times
@@ -100,11 +97,6 @@ namespace Uno.Toolkit.Samples
 			_scrollViewer.ViewChanged += OnScrolled;
 			Disposable
 				.Create(() => _scrollViewer.ViewChanged -= OnScrolled)
-				.DisposeWith(disposables);
-
-			_materialVersionComboBox.Loaded += OnMaterialVersionComboBoxLoaded;
-			Disposable
-				.Create(() => _materialVersionComboBox.Loaded -= OnMaterialVersionComboBoxLoaded)
 				.DisposeWith(disposables);
 
 			BindOnClick(_materialRadioButton);
@@ -166,20 +158,14 @@ namespace Uno.Toolkit.Samples
 		private void ApplySimpleThemeOverrides()
 		{
 			// For pages with Material/Cupertino templates, remap to design-agnostic
-			// so no "Material"/"Cupertino" tabs or M2/M3 dropdowns appear
+			// so no "Material"/"Cupertino" tabs appear
 			if (!IsDesignAgnostic && DesignAgnosticTemplate == null)
 			{
-				DesignAgnosticTemplate = M3MaterialTemplate ?? MaterialTemplate ?? CupertinoTemplate;
+				DesignAgnosticTemplate = MaterialTemplate ?? CupertinoTemplate;
 			}
 			if (DesignAgnosticTemplate != null)
 			{
 				IsDesignAgnostic = true;
-			}
-
-			// Hide the M2/M3 ComboBox entirely
-			if (_materialVersionComboBox != null)
-			{
-				_materialVersionComboBox.Visibility = Visibility.Collapsed;
 			}
 		}
 #endif
@@ -196,11 +182,6 @@ namespace Uno.Toolkit.Samples
 			{
 				_sampleContainer.ClearValue(Grid.DataContextProperty);
 			}
-		}
-
-		private void OnMaterialVersionComboBoxLoaded(object sender, RoutedEventArgs e)
-		{
-			_materialVersionComboBox.SelectedIndex = 1;
 		}
 
 		private void UpdateLayoutRadioButtons()
@@ -272,14 +253,7 @@ namespace Uno.Toolkit.Samples
 		public T GetSampleChild<T>(Design mode, string name)
 			where T : FrameworkElement
 		{
-			var presenter = mode switch
-			{
-				Design.Material => this
-					.GetFirstDescendant<ContentPresenter>(x =>
-						x.Name is "M2MaterialContentPresenter" or "M3MaterialContentPresenter" &&
-						x.Visibility == Visibility.Visible),
-				_ => GetTemplateChild($"{mode}ContentPresenter"),
-			};
+			var presenter = GetTemplateChild($"{mode}ContentPresenter");
 
 			return presenter.GetFirstDescendant<T>(x => x.Name == name);
 		}
@@ -291,14 +265,7 @@ namespace Uno.Toolkit.Samples
 		public ContentPresenter GetActivePresenter()
 		{
 			var mode = (IsDesignAgnostic ? Design.Agnostic : _design);
-			return mode switch
-			{
-				Design.Material => this
-					.GetFirstDescendant<ContentPresenter>(x =>
-						x.Name is "M2MaterialContentPresenter" or "M3MaterialContentPresenter" &&
-						x.Visibility == Visibility.Visible),
-				_ => (ContentPresenter)GetTemplateChild($"{mode}ContentPresenter"),
-			};
+			return (ContentPresenter)GetTemplateChild($"{mode}ContentPresenter");
 		}
 
 		private class LayoutModeMapping

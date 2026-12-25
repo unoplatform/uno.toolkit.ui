@@ -473,7 +473,7 @@ public partial class NavigationBarTests
 		var mainCommand = CommandBarExtensions.GetMainCommand(GetPresenterCommandBar(navBar!));
 		Assert.IsNotNull(mainCommand, "CommandBar does not host a MainCommand");
 
-		// Styles decide whether Label/Content is drawn (the Material v2 and Simple back buttons are icon-only),
+		// Styles decide whether Label/Content is drawn (the Material and Simple back buttons are icon-only),
 		// so assert the name it resolves to for assistive technologies instead
 		var peer = FrameworkElementAutomationPeer.CreatePeerForElement(mainCommand!);
 		Assert.AreEqual(expectedName, peer?.GetName(), "MainCommand automation name does not reflect its Label or Content");

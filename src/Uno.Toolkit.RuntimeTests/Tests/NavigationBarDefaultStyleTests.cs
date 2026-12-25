@@ -317,9 +317,8 @@ public sealed class NavigationBarDefaultStyleTests
 	public void When_ToolkitResourcesLoaded_ImplicitNavigationBarStyleSetsOnlyKnownProperties()
 	{
 		// On Uno the implicit NavigationBar style sits under every explicit design-system style. The first group is what it set
-		// before the Fluent style. The second is new: Material v1 sets the title and glyph fonts on its own template parts and
-		// its command bar sets its own alignment, and Material v2 defines its own implicit style, so none of them reach a
-		// design-system bar. A property outside both groups would, so it has to go in the template instead.
+		// before the Fluent style. The second is new: Material and Simple define their own implicit style, so none of them
+		// reach a design-system bar. A property outside both groups would, so it has to go in the template instead.
 		// DefaultLabelPosition is the exception: it does reach design-system bars, but their command templates have no label states.
 		var setBeforeFluent = new[]
 		{

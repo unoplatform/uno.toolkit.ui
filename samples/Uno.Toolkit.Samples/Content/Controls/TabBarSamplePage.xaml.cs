@@ -15,20 +15,10 @@ namespace Uno.Toolkit.Samples.Content.Controls
 
 		private void ShowM3MaterialTopBarSampleInNestedFrame(object sender, RoutedEventArgs e)
 		{
-			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialTopBarSampleNestedPage>(clearStack: true);
-		}
-
-		private void ShowMaterialTopBarSampleInNestedFrame(object sender, RoutedEventArgs e)
-		{
 			Shell.GetForCurrentView()?.ShowNestedSample<MaterialTopBarSampleNestedPage>(clearStack: true);
 		}
 
 		private void ShowM3MaterialBottomBarSampleInNestedFrame(object sender, RoutedEventArgs e)
-		{
-			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialBottomBarSampleNestedPage>(clearStack: true);
-		}
-
-		private void ShowMaterialBottomBarSampleInNestedFrame(object sender, RoutedEventArgs e)
 		{
 			Shell.GetForCurrentView()?.ShowNestedSample<MaterialBottomBarSampleNestedPage>(clearStack: true);
 		}
@@ -40,12 +30,12 @@ namespace Uno.Toolkit.Samples.Content.Controls
 
 		private void ShowM3MaterialVerticalBarSampleInNestedFrame(object sender, RoutedEventArgs e)
 		{
-			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialVerticalBarSampleNestedPage>(clearStack: true);
+			Shell.GetForCurrentView()?.ShowNestedSample<MaterialVerticalBarSampleNestedPage>(clearStack: true);
 		}
 
 		private void ShowM3MaterialIOSVerticalBarSampleInNestedFrame(object sender, RoutedEventArgs e)
 		{
-			Shell.GetForCurrentView()?.ShowNestedSample<M3MaterialIOSVerticalBarSampleNestedPage>(clearStack: true);
+			Shell.GetForCurrentView()?.ShowNestedSample<MaterialIOSVerticalBarSampleNestedPage>(clearStack: true);
 		}
 	}
 

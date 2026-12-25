@@ -47,14 +47,14 @@
 									  SubHeaderContent="With supporting text"
 									  Style="{StaticResource MaterialFilledCardStyle}">
 								<TextBlock Text="Card content goes here."
-										   Style="{StaticResource MaterialBody2}" />
+										   Style="{StaticResource MaterialBodyMedium}" />
 							</utu:Card>
 
 							<utu:Card HeaderContent="Outlined Card"
 									  SubHeaderContent="With supporting text"
 									  Style="{StaticResource MaterialOutlinedCardStyle}">
 								<TextBlock Text="Card content goes here."
-										   Style="{StaticResource MaterialBody2}" />
+										   Style="{StaticResource MaterialBodyMedium}" />
 							</utu:Card>
 						</StackPanel>
 					</sample:OverviewSampleView>
@@ -63,15 +63,15 @@
 					<sample:OverviewSampleView SamplePageType="controls:ChipSamplePage">
 						<StackPanel Spacing="8">
 							<utu:ChipGroup SelectionMode="Single"
-										   Style="{StaticResource MaterialFilledInputChipGroupStyle}">
+										   Style="{StaticResource MaterialInputChipGroupStyle}">
 								<utu:Chip Content="Input"
-										  Style="{StaticResource MaterialFilledInputChipStyle}" />
+										  Style="{StaticResource MaterialInputChipStyle}" />
 								<utu:Chip Content="Selected"
 										  IsChecked="True"
-										  Style="{StaticResource MaterialFilledInputChipStyle}" />
+										  Style="{StaticResource MaterialInputChipStyle}" />
 								<utu:Chip Content="Disabled"
 										  IsEnabled="False"
-										  Style="{StaticResource MaterialFilledInputChipStyle}" />
+										  Style="{StaticResource MaterialInputChipStyle}" />
 							</utu:ChipGroup>
 						</StackPanel>
 					</sample:OverviewSampleView>
@@ -80,10 +80,10 @@
 					<sample:OverviewSampleView SamplePageType="controls:DividerSamplePage">
 						<StackPanel Spacing="12">
 							<TextBlock Text="Above divider"
-									   Style="{StaticResource MaterialBody2}" />
+									   Style="{StaticResource MaterialBodyMedium}" />
 							<utu:Divider Style="{StaticResource MaterialDividerStyle}" />
 							<TextBlock Text="Below divider"
-									   Style="{StaticResource MaterialBody2}" />
+									   Style="{StaticResource MaterialBodyMedium}" />
 							<utu:Divider SubHeader="With subheader"
 										 Style="{StaticResource MaterialDividerStyle}" />
 						</StackPanel>

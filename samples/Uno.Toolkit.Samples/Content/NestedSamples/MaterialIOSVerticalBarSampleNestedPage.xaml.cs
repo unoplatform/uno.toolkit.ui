@@ -10,9 +10,9 @@ namespace Uno.Toolkit.Samples.Content.NestedSamples
 	/// <summary>
 	/// Shows the TabBar in the iOS 27.1 vertical bar, following the TabBar how-to.
 	/// </summary>
-	public sealed partial class M3MaterialIOSVerticalBarSampleNestedPage : Page
+	public sealed partial class MaterialIOSVerticalBarSampleNestedPage : Page
 	{
-		public M3MaterialIOSVerticalBarSampleNestedPage()
+		public MaterialIOSVerticalBarSampleNestedPage()
 		{
 			this.InitializeComponent();
 #if IOS27_1_OR_GREATER

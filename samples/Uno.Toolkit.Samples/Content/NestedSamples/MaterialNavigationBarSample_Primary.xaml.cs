@@ -1,8 +1,8 @@
 namespace Uno.Toolkit.Samples.Content.NestedSamples
 {
-	public sealed partial class M3MaterialNavigationBarSample_Primary : Page
+	public sealed partial class MaterialNavigationBarSample_Primary : Page
 	{
-		public M3MaterialNavigationBarSample_Primary()
+		public MaterialNavigationBarSample_Primary()
 		{
 			this.InitializeComponent();
 		}

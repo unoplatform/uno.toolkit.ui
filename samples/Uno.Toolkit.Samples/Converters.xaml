@@ -7,11 +7,6 @@
                                            FalseValue="Visible"
                                            TrueValue="Collapsed" />
 
-    <converters:FromStringToValueConverter x:Key="SelectedItemToVisible"
-                                           Check="IsEqualToParameterValue"
-                                           FalseValue="Collapsed"
-                                           TrueValue="Visible" />
-
     <converters:EnumDescriptionConverter x:Name="EnumToDescription" />
 
     <converters:FromBoolToValueConverter x:Key="NotTrue"

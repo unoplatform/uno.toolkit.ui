@@ -12,6 +12,6 @@
 		<!-- Toolkit base control styles -->
 		<ResourceDictionary Source="ms-appx:///Uno.Toolkit.WinUI/Generated/mergedpages.xaml" />
 		<!-- Toolkit Material control styles (override the layers above) -->
-		<ResourceDictionary Source="ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.v2.xaml" />
+		<ResourceDictionary Source="ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.xaml" />
 	</ResourceDictionary.MergedDictionaries>
 </ResourceDictionary>

@@ -6,6 +6,27 @@ uid: Toolkit.Migration
 
 **UnoFeatures:** `Toolkit` (add to `<UnoFeatures>` in your `.csproj`)
 
+## Upgrading to Uno Toolkit 11.2
+
+### Material v1 (Material Design 2) styles removed
+
+The v1 (Material Design 2) styles of `Uno.Toolkit.WinUI.Material` have been removed, along with the `MaterialToolkitResourcesV1` dictionary that loaded them. `<MaterialToolkitTheme/>` and `MaterialToolkitResources` only ever loaded the v2 (Material Design 3) styles, so apps using them are unaffected.
+
+If your app merges `MaterialToolkitResourcesV1`, replace it with `<MaterialToolkitTheme/>`. Replace the v1 style keys it used, such as `MaterialFilledInputChipStyle` or `MaterialBottomTabBarItemFabStyle`, with the v2 styles listed in the [Uno Toolkit Controls](xref:Toolkit.ControlsHelpersStyles) style tables. See [Upgrading Material Toolkit to Uno Material v2](xref:Toolkit.Migration.Material2.0#upgrading-material-toolkit-to-uno-material-v2) for the differences between the two style sets.
+
+### `MaterialToolkitResourcesV2` removed and Material styles dictionary renamed
+
+With a single Material style set left, the remaining version names are gone too:
+
+- The deprecated `MaterialToolkitResourcesV2` dictionary has been removed. Replace it with `<MaterialToolkitTheme/>`, or with the deprecated `MaterialToolkitResources`, which loads the same styles.
+- The generated Material styles dictionary is renamed. If your app merges it directly by URI, update the URI:
+
+    | Before                                                                | After                                                              |
+    |-----------------------------------------------------------------------|--------------------------------------------------------------------|
+    | `ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.v2.xaml` | `ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.xaml` |
+
+Apps using `<MaterialToolkitTheme/>` are unaffected.
+
 ## Upgrading to Uno Toolkit 11.1
 
 Uno Toolkit 11.1 requires Uno Platform 7.1 and Uno Themes 9.1.
@@ -70,7 +91,7 @@ Uno Toolkit 9.0 takes a dependency on Uno Themes 7.0, which introduces seed-base
     | `ms-appx:///Uno.Toolkit.WinUI/Generated/mergedpages.WinUI.xaml`               | `ms-appx:///Uno.Toolkit.WinUI/Generated/mergedpages.xaml`             |
     | `ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.WinUI.v2.xaml`   | `ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.v2.xaml` |
 
-    This breaks code that merged these dictionaries directly by URI. From 9.0 through 11.0 it also broke the deprecated `MaterialToolkitResources`, `MaterialToolkitResourcesV1` and `MaterialToolkitResourcesV2` dictionaries, which kept the old URIs internally and failed at startup with `Cannot locate resource from 'ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.WinUI.v2.xaml'`; they load again from 11.1. They remain deprecated, so replace them with `<MaterialToolkitTheme/>`. Apps already using `<MaterialToolkitTheme/>` or `<SimpleToolkitTheme/>` are unaffected.
+    This breaks code that merged these dictionaries directly by URI. From 9.0 through 11.0 it also broke the deprecated `MaterialToolkitResources`, `MaterialToolkitResourcesV1` and `MaterialToolkitResourcesV2` dictionaries, which kept the old URIs internally and failed at startup with `Cannot locate resource from 'ms-appx:///Uno.Toolkit.WinUI.Material/Generated/mergedpages.WinUI.v2.xaml'`; they load again from 11.1. `MaterialToolkitResourcesV1` and `MaterialToolkitResourcesV2` were removed in 11.2, and `MaterialToolkitResources` remains deprecated, so replace it with `<MaterialToolkitTheme/>`. Apps already using `<MaterialToolkitTheme/>` or `<SimpleToolkitTheme/>` are unaffected.
 
 3. `MaterialToolkitTheme` and new `SimpleToolkitTheme` inherit from their underlying theme
 

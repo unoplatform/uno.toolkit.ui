@@ -14,20 +14,17 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
         <utu:NavigationBar AutomationProperties.AutomationId="Page1DataContextNavBar"
-                           MainCommandMode="Action"
-                           Content="{Binding ViewModelName}">
-            <utu:NavigationBar.ContentTemplate>
-                <DataTemplate>
-                    <Grid VerticalAlignment="Center">
-                        <TextBlock Foreground="Black"
-                                   Text="{Binding}" />
-                    </Grid>
-                </DataTemplate>
-            </utu:NavigationBar.ContentTemplate>
+                            MainCommandMode="Action">
+            <utu:NavigationBar.Content>
+                <Grid VerticalAlignment="Center">
+                    <TextBlock Foreground="Black"
+                                Text="{Binding ViewModelName}" />
+                </Grid>
+            </utu:NavigationBar.Content>
             <utu:NavigationBar.MainCommand>
                 <AppBarButton AutomationProperties.AutomationId="NavBar_DataContext_Close_Button"
-                              Click="NavigateBack"
-                              Label="Close">
+                                Click="NavigateBack"
+                                Label="Close">
                     <AppBarButton.Icon>
                         <BitmapIcon ShowAsMonochrome="False"
                                     UriSource="ms-appx:///Assets/CloseIcon.png" />
@@ -37,20 +34,20 @@
             <utu:NavigationBar.PrimaryCommands>
                 <AppBarButton AutomationProperties.AutomationId="DataContext_AppBarButton">
                     <TextBlock Foreground="Black"
-                               AutomationProperties.AutomationId="DataContext_TextBlock"
-                               Text="{Binding ViewModelName}" />
+                                AutomationProperties.AutomationId="DataContext_TextBlock"
+                                Text="{Binding ViewModelName}" />
                 </AppBarButton>
             </utu:NavigationBar.PrimaryCommands>
         </utu:NavigationBar>
-        <StackPanel Grid.Row="1"
-                    Padding="16,0"
-                    VerticalAlignment="Center"
-                    Spacing="8">
-            <Button Click="NavigateBack"
-                    Content="Exit sample" />
-            <TextBlock HorizontalAlignment="Center"
-                       Text="Right side button should contain a TextBlock with Text=Page1VM" />
+                <StackPanel Grid.Row="1"
+                            Padding="16,0"
+                            VerticalAlignment="Center"
+                            Spacing="8">
+                    <Button Click="NavigateBack"
+                            Content="Exit sample" />
+			    <TextBlock HorizontalAlignment="Center"
+                               Text="Right side button should contain a TextBlock with Text=Page1VM" /> 
 
-        </StackPanel>
+		</StackPanel>
     </Grid>
 </Page>

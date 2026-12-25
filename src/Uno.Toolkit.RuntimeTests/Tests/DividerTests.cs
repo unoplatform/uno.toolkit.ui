@@ -102,7 +102,7 @@ public sealed class DividerTests
 	[TestMethod]
 	public void When_ToolkitResourcesLoaded_ImplicitDividerStyleSetsOnlyKnownProperties()
 	{
-		// On Uno the implicit Divider style sits under every explicit design-system style (Material v1/v2, Simple), which set only
+		// On Uno the implicit Divider style sits under every explicit design-system style (Material, Simple), which set only
 		// Foreground, SubHeaderForeground and Template. So IsTabStop=False also reaches those dividers (intended: a divider is not
 		// focusable). Any other property would too, so it has to go in the template instead.
 		var known = new[]

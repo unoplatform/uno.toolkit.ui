@@ -9,46 +9,46 @@
 	  Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
 
 
-	<Grid>
-		<Grid.RowDefinitions>
-			<RowDefinition Height="Auto" />
-			<RowDefinition Height="*" />
-		</Grid.RowDefinitions>
-		<utu:NavigationBar Style="{StaticResource MaterialModalNavigationBarStyle}"
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <utu:NavigationBar Style="{StaticResource MaterialModalNavigationBarStyle}"
 						   Content="Second Page"
                            AutomationProperties.AutomationId="Page2NavBar"
 						   MainCommandMode="Back">
-			<utu:NavigationBar.MainCommand>
+            <utu:NavigationBar.MainCommand>
 				<AppBarButton Click="NavigateBack"
-                              Label="Back">
-				</AppBarButton>
+							  Label="Return" />
 			</utu:NavigationBar.MainCommand>
-			<utu:NavigationBar.PrimaryCommands>
-				<AppBarButton Style="{StaticResource MaterialAppBarButton}"
+            <utu:NavigationBar.PrimaryCommands>
+                <AppBarButton Style="{StaticResource MaterialAppBarButtonStyle}"
 							  Label="More" />
-				<AppBarButton Style="{StaticResource MaterialAppBarButton}"
+                <AppBarButton Style="{StaticResource MaterialAppBarButtonStyle}"
 							  Label="More" />
-			</utu:NavigationBar.PrimaryCommands>
-			<utu:NavigationBar.SecondaryCommands>
-				<AppBarButton Style="{StaticResource MaterialAppBarButton}"
+            </utu:NavigationBar.PrimaryCommands>
+            <utu:NavigationBar.SecondaryCommands>
+                <AppBarButton Style="{StaticResource MaterialAppBarButtonStyle}"
 							  Label="More" />
-				<AppBarButton Style="{StaticResource MaterialAppBarButton}"
+                <AppBarButton Style="{StaticResource MaterialAppBarButtonStyle}"
 							  Label="More" />
-				<AppBarButton Style="{StaticResource MaterialAppBarButton}"
+                <AppBarButton Style="{StaticResource MaterialAppBarButtonStyle}"
 							  Label="More" />
-			</utu:NavigationBar.SecondaryCommands>
-		</utu:NavigationBar>
-		<StackPanel Grid.Row="1"
+            </utu:NavigationBar.SecondaryCommands>
+        </utu:NavigationBar>
+        <StackPanel Grid.Row="1"
 					Spacing="8"
 					VerticalAlignment="Center"
 					Padding="16,0">
-			<TextBlock>
+            <TextBlock>
 				You can use the back button located on the left side of the CommandBar
 				to navigate back.
-			</TextBlock>
+            </TextBlock>
 
-			<Button Content="Navigate Back"
+            <Button Content="Navigate Back"
 					Click="NavigateBack" />
-		</StackPanel>
-	</Grid>
+        </StackPanel>
+    </Grid>
 </Page>
+

@@ -37,494 +37,7 @@
 			<sample:SamplePageLayout.MaterialTemplate>
 				<DataTemplate>
 					<StackPanel>
-						<!--  MaterialFilledInputChipStyle  -->
-						<TextBlock Margin="0,20,0,0"
-						           Style="{StaticResource MaterialSubtitle1}"
-						           Text="Input - Filled" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialFilledInputChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialFilledInputChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialFilledInputChipStyle}" />
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  MaterialOutlinedInputChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Input - Outlined" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialOutlinedInputChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialOutlinedInputChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialOutlinedInputChipStyle}" />
-							</StackPanel>
-						</ScrollViewer>
-
-
-						<!--  MaterialFilledChoiceChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Choice - Filled" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialFilledChoiceChipStyle}" />
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialFilledChoiceChipStyle}" />
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialFilledChoiceChipStyle}" />
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  MaterialOutlinedChoiceChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Choice - Outlined" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialOutlinedChoiceChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialOutlinedChoiceChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialOutlinedChoiceChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  MaterialFilledFilterChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Filter - Filled" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialFilledFilterChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialFilledFilterChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialFilledFilterChipStyle}" />
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  MaterialOutlinedFilterChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Filter - Outlined" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialOutlinedFilterChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialOutlinedFilterChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Selected"
-								          IsChecked="True"
-								          Style="{StaticResource MaterialOutlinedFilterChipStyle}" />
-							</StackPanel>
-						</ScrollViewer>
-
-
-						<!--  MaterialFilledActionChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Action - Filled" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialFilledActionChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialFilledActionChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  MaterialOutlinedActionChipStyle  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Action - Outlined" />
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-							<StackPanel Orientation="Horizontal"
-							            Spacing="8">
-								<utu:Chip Content="Enabled"
-								          Style="{StaticResource MaterialOutlinedActionChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-
-								<utu:Chip Content="Disabled"
-								          IsEnabled="False"
-								          Style="{StaticResource MaterialOutlinedActionChipStyle}">
-									<utu:Chip.Icon>
-										<Image Source="ms-appx:///Assets/Avatar.png" />
-									</utu:Chip.Icon>
-								</utu:Chip>
-							</StackPanel>
-						</ScrollViewer>
-
-						<!--  ### ChipGroup  -->
-						<TextBlock Margin="0,36,0,20"
-						           Style="{StaticResource MaterialHeadline6}"
-						           Text="ChipGroup" />
-
-						<!--  ChipGroup Input  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Input" />
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemRemoved="RemoveChipItem"
-							               ItemsSource="{Binding Data.MutableTestCollection}"
-							               Style="{StaticResource MaterialFilledInputChipGroupStyle}">
-								<utu:ChipGroup.IconTemplate>
-									<DataTemplate>
-										<Image Source="{Binding Image}" />
-									</DataTemplate>
-								</utu:ChipGroup.IconTemplate>
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemRemoved="RemoveChipItem"
-							               ItemsSource="{Binding Data.MutableTestCollection}"
-							               Style="{StaticResource MaterialOutlinedInputChipGroupStyle}">
-
-								<utu:ChipGroup.IconTemplate>
-									<DataTemplate>
-										<Image Source="{Binding Image}" />
-									</DataTemplate>
-								</utu:ChipGroup.IconTemplate>
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<Button Margin="0,10,0,20"
-						        Click="ResetChipItems"
-						        Content="Reset chip items" />
-
-						<!--  ChipGroup Choice  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Choice" />
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               Style="{StaticResource MaterialFilledChoiceChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               SelectionMode="Single"
-							               Style="{StaticResource MaterialOutlinedChoiceChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<!--  ChipGroup Filter  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Filter" />
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               Style="{StaticResource MaterialFilledFilterChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               Style="{StaticResource MaterialOutlinedFilterChipGroupStyle}">
-
-								<utu:ChipGroup.IconTemplate>
-									<DataTemplate>
-										<Border Background="{StaticResource MaterialSecondaryBrush}" />
-									</DataTemplate>
-								</utu:ChipGroup.IconTemplate>
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<!--  ChipGroup Action  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Action" />
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               Style="{StaticResource MaterialFilledActionChipGroupStyle}">
-								<utu:ChipGroup.IconTemplate>
-									<DataTemplate>
-										<Image Source="{Binding Image}" />
-									</DataTemplate>
-								</utu:ChipGroup.IconTemplate>
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestCollection}"
-							               Style="{StaticResource MaterialOutlinedActionChipGroupStyle}">
-
-								<utu:ChipGroup.IconTemplate>
-									<DataTemplate>
-										<Image Source="{Binding Image}" />
-									</DataTemplate>
-								</utu:ChipGroup.IconTemplate>
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<!--  ChipGroup Selection  -->
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Single Selection with Choice chips" />
-						<TextBlock Style="{StaticResource MaterialSubtitle2}">
-							<Run Text="{Binding ElementName=SingleSelectionChipGroup, Path=SelectedItem, Mode=TwoWay, Converter={StaticResource SingleSelectionToValueConverter}}" /><Run Text="{Binding ElementName=SingleSelectionChipGroup, Path=SelectedItem.Index, Mode=TwoWay}" />
-						</TextBlock>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup x:Name="SingleSelectionChipGroup"
-							               Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestArray}"
-							               SelectedItem="{Binding Data.TestItem}"
-							               Style="{StaticResource MaterialFilledChoiceChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Single Selection with Enum and Choice chips" />
-						<TextBlock Style="{StaticResource MaterialSubtitle2}">
-							<Run Text="{Binding ElementName=SingleEnumSelectionChipGroup, Path=SelectedItem, Mode=TwoWay, Converter={StaticResource SingleSelectionToValueConverter}}" /><Run Text="{Binding ElementName=SingleEnumSelectionChipGroup, Path=SelectedItem, Mode=TwoWay}" />
-						</TextBlock>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup x:Name="SingleEnumSelectionChipGroup"
-							               Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestEnumArray}"
-							               SelectedItem="{Binding Data.TestEnumItem}"
-							               Style="{StaticResource MaterialFilledChoiceChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}"
-										           Text="{Binding}" />
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-
-						<TextBlock Style="{StaticResource MaterialSubtitle1}"
-						           Text="Multiple selection with Filter chips" />
-						<StackPanel Orientation="Horizontal">
-							<TextBlock Margin="0,0,4,0"
-							           VerticalAlignment="Center"
-							           Style="{StaticResource MaterialSubtitle2}"
-							           Text="{Binding ElementName=MultipleSelectionChipGroup, Path=SelectedItems, Mode=TwoWay, Converter={StaticResource MultipleSelectionToValueConverter}}" />
-							<ItemsControl VerticalAlignment="Center"
-							              ItemsSource="{Binding ElementName=MultipleSelectionChipGroup, Path=SelectedItems, Mode=TwoWay}">
-								<ItemsControl.ItemsPanel>
-									<ItemsPanelTemplate>
-										<StackPanel Orientation="Horizontal" />
-									</ItemsPanelTemplate>
-								</ItemsControl.ItemsPanel>
-								<ItemsControl.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Margin="0,0,2,0"
-										           Style="{StaticResource MaterialSubtitle2}">
-											<Run Text="#" /><Run Text="{Binding Index}" /><Run Text="," />
-										</TextBlock>
-									</DataTemplate>
-								</ItemsControl.ItemTemplate>
-							</ItemsControl>
-						</StackPanel>
-
-						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
-
-							<utu:ChipGroup x:Name="MultipleSelectionChipGroup"
-							               Margin="8,0,8,8"
-							               ItemsSource="{Binding Data.TestArray}"
-							               SelectedItems="{Binding Data.TestSelectedItems}"
-							               Style="{StaticResource MaterialFilledFilterChipGroupStyle}">
-
-								<utu:ChipGroup.ItemTemplate>
-									<DataTemplate>
-										<TextBlock Style="{StaticResource MaterialBody1}">
-											<Run Text="Item #" /><Run Text="{Binding Index}" />
-										</TextBlock>
-									</DataTemplate>
-								</utu:ChipGroup.ItemTemplate>
-							</utu:ChipGroup>
-						</ScrollViewer>
-					</StackPanel>
-				</DataTemplate>
-			</sample:SamplePageLayout.MaterialTemplate>
-			<sample:SamplePageLayout.M3MaterialTemplate>
-				<DataTemplate>
-					<StackPanel>
-						<!--  M3MaterialInputChipStyle  -->
+						<!--  MaterialInputChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Input" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -552,7 +65,7 @@
 						</ScrollViewer>
 
 
-						<!--  M3MaterialElevatedSuggestionChipStyle  -->
+						<!--  MaterialElevatedSuggestionChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Suggestion - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -571,7 +84,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialSuggestionChipStyle  -->
+						<!--  MaterialSuggestionChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Suggestion" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -602,7 +115,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialElevatedFilterChipStyle  -->
+						<!--  MaterialElevatedFilterChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Filter - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -629,7 +142,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialFilterChipStyle  -->
+						<!--  MaterialFilterChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Filter" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -657,7 +170,7 @@
 						</ScrollViewer>
 
 
-						<!--  M3MaterialElevatedAssistChipStyle  -->
+						<!--  MaterialElevatedAssistChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Assist - Elevated" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -680,7 +193,7 @@
 							</StackPanel>
 						</ScrollViewer>
 
-						<!--  M3MaterialAssistChipStyle  -->
+						<!--  MaterialAssistChipStyle  -->
 						<TextBlock Style="{StaticResource TitleSmall}"
 						           Text="Assist" />
 						<ScrollViewer Style="{StaticResource HorizontalScrollViewerStyle}">
@@ -959,7 +472,7 @@
 						</ScrollViewer>
 					</StackPanel>
 				</DataTemplate>
-			</sample:SamplePageLayout.M3MaterialTemplate>
+			</sample:SamplePageLayout.MaterialTemplate>
 
 			<sample:SamplePageLayout.FluentTemplate>
 				<DataTemplate>
