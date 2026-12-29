@@ -245,12 +245,12 @@
 		<Setter Property="CanRemove" Value="True" />
 	</Style>
 
-	<!--  Filter = Tag with remove  -->
+	<!--  Filter = Tag without remove  -->
 	<Style
 		x:Key="SimpleFilterChipStyle"
 		BasedOn="{StaticResource SimpleChipStyle}"
 		TargetType="utu:Chip">
-		<Setter Property="CanRemove" Value="True" />
+		<Setter Property="CanRemove" Value="False" />
 	</Style>
 
 	<Style

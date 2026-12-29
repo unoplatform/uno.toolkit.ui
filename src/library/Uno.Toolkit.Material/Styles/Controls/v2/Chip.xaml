@@ -473,14 +473,14 @@
 	<Style x:Key="MaterialFilterChipStyle" BasedOn="{StaticResource MaterialChipStyle}" TargetType="utu:Chip">
 		<Setter Property="BorderBrush" Value="{ThemeResource ChipBorderBrush}" />
 		<Setter Property="BorderThickness" Value="{ThemeResource ChipBorderThickness}" />
-		<Setter Property="CanRemove" Value="True" />
+		<Setter Property="CanRemove" Value="False" />
 	</Style>
 
 	<Style x:Key="MaterialElevatedFilterChipStyle" BasedOn="{StaticResource MaterialChipStyle}" TargetType="utu:Chip">
 		<Setter Property="BorderThickness" Value="{ThemeResource ChipElevationBorderThickness}" />
 		<Setter Property="Elevation" Value="{ThemeResource ChipElevation}" />
 		<Setter Property="Background" Value="{ThemeResource ElevatedChipBackground}" />
-		<Setter Property="CanRemove" Value="True" />
+		<Setter Property="CanRemove" Value="False" />
 	</Style>
 
 
