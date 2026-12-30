@@ -1,0 +1,15 @@
+@* Root component of the BlazorWebView sample. *@
+<Router AppAssembly="@typeof(Main).Assembly">
+	<Found Context="routeData">
+		<nav class="links">
+			<NavLink href="" Match="NavLinkMatch.All">Counter</NavLink>
+			<NavLink href="info">Host info</NavLink>
+		</nav>
+		<main>
+			<RouteView RouteData="@routeData" />
+		</main>
+	</Found>
+	<NotFound>
+		<p role="alert">Nothing at this address.</p>
+	</NotFound>
+</Router>

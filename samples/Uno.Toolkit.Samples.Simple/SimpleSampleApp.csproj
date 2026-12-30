@@ -1,4 +1,6 @@
 <Project Sdk="Uno.Sdk.Private">
+	<!-- Razor SDK: packages the BlazorWebView sample's static web assets (see samples/Blazor.props). -->
+	<Sdk Name="Microsoft.NET.Sdk.Razor" />
 	<!--
 		Expand platform suffix overrides to versioned TFMs for sample app (net10.0).
 		This allows crosstargeting_override.props to use platform suffixes (e.g., 'ios', 'android')
@@ -29,6 +31,7 @@
 
 		<UnoFeatures>
 			SkiaRenderer;
+			WebView;
 		</UnoFeatures>
 	</PropertyGroup>
 
@@ -53,6 +56,7 @@
 	</ItemGroup>
 
 	<Import Project="..\Uno.Toolkit.Samples\Uno.Toolkit.Samples.projitems" Label="Shared" />
+	<Import Project="..\Blazor.props" />
 
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\library\Uno.Toolkit.Simple\Uno.Toolkit.WinUI.Simple.csproj" />

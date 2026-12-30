@@ -1,0 +1,23 @@
+@page "/"
+@implements IDisposable
+@inject BlazorSampleState State
+
+<h1>Counter</h1>
+
+<p role="status">Count: <strong id="count">@State.Count</strong></p>
+@if (State.LastChangedBy is { } source)
+{
+	<p class="hint">Last changed by: @source</p>
+}
+
+<button id="increment" class="btn" @onclick="@(() => State.Increment("Blazor"))">Increment from Blazor</button>
+
+<p class="hint">The native button above the web view updates the same <code>BlazorSampleState</code> service.</p>
+
+@code {
+	protected override void OnInitialized() => State.Changed += OnStateChanged;
+
+	private void OnStateChanged() => _ = InvokeAsync(StateHasChanged);
+
+	public void Dispose() => State.Changed -= OnStateChanged;
+}
