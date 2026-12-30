@@ -44,7 +44,7 @@ xmlns:utu="using:Uno.Toolkit.UI"
 
 | Property                  | Type           | Description                                                                    |
 |---------------------------|----------------|--------------------------------------------------------------------------------|
-| `CanRemove`               | `bool`         | Gets or sets whether the remove button is visible.                             |
+| `CanRemove`               | `bool`         | Gets or sets whether the remove button is visible. Defaults to `false`.        |
 | `Elevation`               | `double`       | Gets or sets the elevation of the `Chip`.                                      |
 | `Icon`                    | `object`       | Gets or sets the icon of the `Chip`.                                           |
 | `IconTemplate`            | `DataTemplate` | Gets or sets the data template that is used to display the icon of the `Chip`. |
@@ -108,6 +108,9 @@ With the Material or Simple Toolkit libraries, the following style keys are also
     </utu:Chip.Icon>
 </utu:Chip>
 ```
+
+> [!NOTE]
+> Among the Material and Simple variant styles, `InputChipStyle` (and `InputChipGroupStyle`) sets `CanRemove="True"` by default. `FilterChipStyle`, `AssistChipStyle`, `SuggestionChipStyle`, and their elevated and `ChipGroup` counterparts keep `CanRemove="False"` unless explicitly set.
 
 ## Lightweight Styling
 
