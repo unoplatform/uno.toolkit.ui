@@ -4,6 +4,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Uno.Toolkit.RuntimeTests.Helpers;
@@ -123,6 +124,30 @@ public class LoadingViewTests
 		// Assert: transitions to Loaded → content visible
 		cp.Opacity.Should().Be(1,
 			"ContentPresenter should become visible after Source is set with IsExecuting=false");
+	}
+
+	[TestMethod]
+	public async Task When_HotReload_RestoresContent_Then_ReplacedViewReleasesIt()
+	{
+		// Hot reload rebuilds the page and hands the Content set from code to the new view. The replaced view, already out
+		// of the tree, has to let go of it: an element can't have two parents.
+		var content = new Border { Width = 20, Height = 20 };
+		var oldView = new LoadingView { Source = new TestLoadable(isExecuting: false), Content = content };
+		var newView = new LoadingView();
+		var host = new ContentControl { Content = oldView };
+		await UnitTestUIContentHelperEx.SetContentAndWait(host);
+
+		var state = new Dictionary<string, object>();
+		LoadingViewElementMetadataUpdateHandler.CaptureState(oldView, state, null);
+		host.Content = newView;
+		await UnitTestUIContentHelperEx.WaitForIdle();
+		await LoadingViewElementMetadataUpdateHandler.RestoreState(newView, state, null);
+		await UnitTestUIContentHelperEx.WaitForIdle();
+
+		// Not FluentAssertions: it prints the whole element graph when it fails on an element, which never ends.
+		Assert.AreSame(content, newView.Content);
+		Assert.IsNull(oldView.Content, "The replaced view should have released the content.");
+		Assert.AreSame(newView, content.GetFirstAncestor<LoadingView>());
 	}
 
 	[TestMethod]

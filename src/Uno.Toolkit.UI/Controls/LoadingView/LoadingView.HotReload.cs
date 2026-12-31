@@ -14,6 +14,7 @@ internal static class LoadingViewElementMetadataUpdateHandler
 {
 	private const string SourceKey = nameof(LoadingView) + "." + nameof(LoadingView.Source);
 	private const string ContentKey = nameof(LoadingView) + "." + nameof(LoadingView.Content);
+	private const string ViewKey = nameof(LoadingView);
 
 	public static void CaptureState(FrameworkElement element, IDictionary<string, object> stateDictionary, Type[]? updatedTypes)
 	{
@@ -21,6 +22,7 @@ internal static class LoadingViewElementMetadataUpdateHandler
 		{
 			stateDictionary[SourceKey] = lv.Source;
 			stateDictionary[ContentKey] = lv.Content;
+			stateDictionary[ViewKey] = lv;
 		}
 	}
 
@@ -34,6 +36,12 @@ internal static class LoadingViewElementMetadataUpdateHandler
 			}
 			if (lv.Content is null && lv.GetBindingExpression(LoadingView.ContentProperty) is null && state.TryGetValue(ContentKey, out var savedContent) && savedContent is { } content)
 			{
+				// An element can't have two parents: the replaced view has to let go of it first.
+				if (state.TryGetValue(ViewKey, out var savedView) && savedView is LoadingView oldView)
+				{
+					oldView.ClearValue(LoadingView.ContentProperty);
+				}
+
 				lv.Content = content;
 			}
 		}

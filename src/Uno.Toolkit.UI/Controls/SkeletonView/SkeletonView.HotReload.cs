@@ -16,6 +16,7 @@ internal static class SkeletonViewElementMetadataUpdateHandler
 {
 	private const string SourceKey = nameof(SkeletonView) + "." + nameof(SkeletonView.Source);
 	private const string ContentKey = nameof(SkeletonView) + "." + nameof(SkeletonView.Content);
+	private const string ViewKey = nameof(SkeletonView);
 
 	public static void CaptureState(FrameworkElement element, IDictionary<string, object> stateDictionary, Type[]? updatedTypes)
 	{
@@ -28,6 +29,7 @@ internal static class SkeletonViewElementMetadataUpdateHandler
 			if (view.Content is { } content)
 			{
 				stateDictionary[ContentKey] = content;
+				stateDictionary[ViewKey] = view;
 			}
 		}
 	}
@@ -42,6 +44,12 @@ internal static class SkeletonViewElementMetadataUpdateHandler
 			}
 			if (view.Content is null && view.GetBindingExpression(SkeletonView.ContentProperty) is null && state.TryGetValue(ContentKey, out var savedContent) && savedContent is { } content)
 			{
+				// An element can't have two parents: the replaced view has to let go of it first.
+				if (state.TryGetValue(ViewKey, out var savedView) && savedView is SkeletonView oldView)
+				{
+					oldView.ClearValue(SkeletonView.ContentProperty);
+				}
+
 				view.Content = content;
 			}
 		}
