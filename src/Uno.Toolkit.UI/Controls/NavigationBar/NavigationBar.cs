@@ -82,6 +82,9 @@ namespace Uno.Toolkit.UI
 		{
 			base.OnApplyTemplate();
 
+			// The presenter of the previous template still has our commands in its CommandBar.
+			(_presenter as NavigationBarPresenter)?.ReleaseOwner();
+
 			GetTemplatePart(NavigationBarPresenter, out _presenter);
 
 			_presenter?.SetOwner(this);
