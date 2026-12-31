@@ -52,6 +52,15 @@ namespace Uno.Toolkit.UI
 			SetBindings();
 			RegisterEvents();
 		}
+
+		internal void ReleaseOwner()
+		{
+			UnregisterEvents();
+			ReleaseCommands();
+
+			_weakNavBar = null;
+		}
+
 		protected override void OnApplyTemplate()
 		{
 			base.OnApplyTemplate();
@@ -62,11 +71,76 @@ namespace Uno.Toolkit.UI
 		private void InitializeCommandBar()
 		{
 			UnregisterEvents();
+			ReleaseCommands();
 
 			_commandBar = GetTemplateChild(XamlNavigationBarCommandBar) as CommandBar;
 			SetBindings();
 
 			RegisterEvents();
+		}
+
+		/// <summary>
+		/// Takes the commands of the NavigationBar out of the current CommandBar, so that another one can show them.
+		/// </summary>
+		private void ReleaseCommands()
+		{
+			if (_commandBar != null
+				&& GetNavBar() is { } navigationBar)
+			{
+#if HAS_UNO
+				// Temporary workaround, remove once the minimum Uno has the fix: Uno's ItemsControl sets a null DataContext on every
+				// item it lets go of, and the overflow menu also clears its Style. Removing one command makes the CommandBar let go
+				// of all of them, so read them all before the first removal, and put them back afterwards.
+				var savedValues = navigationBar.PrimaryCommands
+					.Concat(navigationBar.SecondaryCommands)
+					.OfType<FrameworkElement>()
+					.Select(x => (Command: x, DataContext: x.ReadLocalValue(FrameworkElement.DataContextProperty), Style: GetOwnStyle(x)))
+					.ToArray();
+#endif
+
+				foreach (var command in navigationBar.PrimaryCommands)
+				{
+					_commandBar.PrimaryCommands.Remove(command);
+				}
+
+				foreach (var command in navigationBar.SecondaryCommands)
+				{
+					_commandBar.SecondaryCommands.Remove(command);
+				}
+
+#if HAS_UNO
+				foreach (var (command, dataContext, style) in savedValues)
+				{
+					if (style != null && command.Style != style)
+					{
+						command.Style = style;
+					}
+
+					// Nothing to put back when Uno left it alone. Setting it anyway could replace a binding.
+					if (ReferenceEquals(command.ReadLocalValue(FrameworkElement.DataContextProperty), dataContext))
+					{
+						continue;
+					}
+
+					// Uno keeps a binding when a value is set, but not when it is cleared.
+					if (dataContext != DependencyProperty.UnsetValue)
+					{
+						command.DataContext = dataContext;
+					}
+					else if (command.GetBindingExpression(FrameworkElement.DataContextProperty) is null)
+					{
+						command.ClearValue(FrameworkElement.DataContextProperty);
+					}
+				}
+
+				// Not the style that the overflow menu gives to the commands without one: it belongs to the old template.
+				static Style? GetOwnStyle(FrameworkElement command)
+					=> command.ReadLocalValue(FrameworkElement.StyleProperty) is Style style
+						&& style != ItemsControl.ItemsControlFromItemContainer(command)?.ItemContainerStyle
+						? style
+						: null;
+#endif
+			}
 		}
 
 		private void SetBindings()

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
@@ -701,6 +702,30 @@ public class SkeletonViewTests
 		await UnitTestUIContentHelperEx.WaitForIdle();
 
 		inner.IsShimmerRunning.Should().BeTrue("the content slot is active once loaded");
+	}
+
+	[TestMethod]
+	public async Task When_HotReload_RestoresContent_Then_ReplacedViewReleasesIt()
+	{
+		// Hot reload rebuilds the page and hands the Content set from code to the new view. The replaced view, already out
+		// of the tree, has to let go of it: an element can't have two parents.
+		var content = new Border { Width = 20, Height = 20 };
+		var oldView = new SkeletonView { Source = new TestLoadable(isExecuting: false), Content = content };
+		var newView = new SkeletonView();
+		var host = new ContentControl { Content = oldView };
+		await UnitTestUIContentHelperEx.SetContentAndWait(host);
+
+		var state = new Dictionary<string, object>();
+		SkeletonViewElementMetadataUpdateHandler.CaptureState(oldView, state, null);
+		host.Content = newView;
+		await UnitTestUIContentHelperEx.WaitForIdle();
+		await SkeletonViewElementMetadataUpdateHandler.RestoreState(newView, state, null);
+		await UnitTestUIContentHelperEx.WaitForIdle();
+
+		// Not FluentAssertions: it prints the whole element graph when it fails on an element, which never ends.
+		Assert.AreSame(content, newView.Content);
+		Assert.IsNull(oldView.Content, "The replaced view should have released the content.");
+		Assert.AreSame(newView, content.GetFirstAncestor<SkeletonView>());
 	}
 
 	private static DataTemplate FixedRowTemplate() => XamlHelper.LoadXaml<DataTemplate>("""
